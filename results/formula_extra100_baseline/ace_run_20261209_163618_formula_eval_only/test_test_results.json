@@ -1,0 +1,168 @@
+{
+  "test_results": {
+    "accuracy": 0.69,
+    "correct": 69,
+    "total": 100,
+    "no_answer": 1
+  },
+  "error_log": {
+    "accuracy": 0.69,
+    "errors": [
+      {
+        "index": 21,
+        "prediction": "0.07",
+        "ground_truth": "6.63"
+      },
+      {
+        "index": 70,
+        "prediction": "0.10",
+        "ground_truth": "9.6"
+      },
+      {
+        "index": 31,
+        "prediction": "0.25",
+        "ground_truth": "25.0"
+      },
+      {
+        "index": 34,
+        "prediction": "0.2",
+        "ground_truth": "20.0"
+      },
+      {
+        "index": 6,
+        "prediction": "0.25",
+        "ground_truth": "25.0"
+      },
+      {
+        "index": 66,
+        "prediction": "0.07",
+        "ground_truth": "6.67"
+      },
+      {
+        "index": 16,
+        "prediction": "0.38",
+        "ground_truth": "37.5"
+      },
+      {
+        "index": 76,
+        "prediction": "17.45",
+        "ground_truth": "0.17"
+      },
+      {
+        "index": 37,
+        "prediction": "0.2",
+        "ground_truth": "20.0"
+      },
+      {
+        "index": 96,
+        "prediction": "0.40",
+        "ground_truth": "40.0"
+      },
+      {
+        "index": 44,
+        "prediction": "3.0",
+        "ground_truth": "0.03"
+      },
+      {
+        "index": 79,
+        "prediction": "36.07",
+        "ground_truth": "35.71"
+      },
+      {
+        "index": 3,
+        "prediction": "637.05",
+        "ground_truth": "637.07"
+      },
+      {
+        "index": 91,
+        "prediction": "51.1",
+        "ground_truth": "0.51"
+      },
+      {
+        "index": 90,
+        "prediction": "31.94",
+        "ground_truth": "0.32"
+      },
+      {
+        "index": 52,
+        "prediction": "2.16",
+        "ground_truth": "0.02"
+      },
+      {
+        "index": 8,
+        "prediction": "82207.76",
+        "ground_truth": "89606.94"
+      },
+      {
+        "index": 25,
+        "prediction": "974.49",
+        "ground_truth": "15092.44"
+      },
+      {
+        "index": 13,
+        "prediction": "300.0",
+        "ground_truth": "3.0"
+      },
+      {
+        "index": 51,
+        "prediction": "9.69",
+        "ground_truth": "0.1"
+      },
+      {
+        "index": 65,
+        "prediction": "0.0564",
+        "ground_truth": "0.06"
+      },
+      {
+        "index": 72,
+        "prediction": "13.18",
+        "ground_truth": "0.13"
+      },
+      {
+        "index": 86,
+        "prediction": "90.0",
+        "ground_truth": "107.61"
+      },
+      {
+        "index": 71,
+        "prediction": "500.0",
+        "ground_truth": "-1499.76"
+      },
+      {
+        "index": 60,
+        "prediction": "125484.40",
+        "ground_truth": "125482.47"
+      },
+      {
+        "index": 15,
+        "prediction": "1.79",
+        "ground_truth": "94.29"
+      },
+      {
+        "index": 78,
+        "prediction": "0.1045",
+        "ground_truth": "0.1"
+      },
+      {
+        "index": 40,
+        "prediction": "The unemployment rate decreases, but the exact numerical change cannot be determined without knowing the initial labor force size and number of unemployed. The change is negative (the rate goes down).",
+        "ground_truth": "0.0"
+      },
+      {
+        "index": 45,
+        "prediction": "118.52",
+        "ground_truth": "326.04"
+      },
+      {
+        "index": 93,
+        "prediction": "10.60",
+        "ground_truth": "10.61"
+      },
+      {
+        "index": 17,
+        "prediction": "No final answer found",
+        "ground_truth": "18.45"
+      }
+    ]
+  }
+}

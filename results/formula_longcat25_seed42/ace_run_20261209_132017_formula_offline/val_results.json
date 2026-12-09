@@ -1,0 +1,112 @@
+[
+  {
+    "epoch": 1,
+    "step": 100,
+    "val_results": {
+      "accuracy": 0.8333333333333334,
+      "correct": 25,
+      "total": 30,
+      "no_answer": 1
+    },
+    "error_log": {
+      "accuracy": 0.8333333333333334,
+      "errors": [
+        {
+          "index": 4,
+          "prediction": "0.2",
+          "ground_truth": "20.0"
+        },
+        {
+          "index": 12,
+          "prediction": "18252.40",
+          "ground_truth": "18252.05"
+        },
+        {
+          "index": 15,
+          "prediction": "11398.87",
+          "ground_truth": "11398.77"
+        },
+        {
+          "index": 27,
+          "prediction": "0.2",
+          "ground_truth": "20.0"
+        },
+        {
+          "index": 13,
+          "prediction": "No final answer found",
+          "ground_truth": "0.14"
+        }
+      ]
+    }
+  },
+  {
+    "epoch": 2,
+    "step": 100,
+    "val_results": {
+      "accuracy": 0.8333333333333334,
+      "correct": 25,
+      "total": 30,
+      "no_answer": 0
+    },
+    "error_log": {
+      "accuracy": 0.8333333333333334,
+      "errors": [
+        {
+          "index": 4,
+          "prediction": "0.2",
+          "ground_truth": "20.0"
+        },
+        {
+          "index": 7,
+          "prediction": "0.33",
+          "ground_truth": "33.29"
+        },
+        {
+          "index": 12,
+          "prediction": "18252.40",
+          "ground_truth": "18252.05"
+        },
+        {
+          "index": 9,
+          "prediction": "0.03",
+          "ground_truth": "0.04"
+        },
+        {
+          "index": 27,
+          "prediction": "0.2",
+          "ground_truth": "20.0"
+        }
+      ]
+    }
+  },
+  {
+    "epoch": 3,
+    "step": 100,
+    "val_results": {
+      "accuracy": 0.9,
+      "correct": 27,
+      "total": 30,
+      "no_answer": 1
+    },
+    "error_log": {
+      "accuracy": 0.9,
+      "errors": [
+        {
+          "index": 4,
+          "prediction": "0.2",
+          "ground_truth": "20.0"
+        },
+        {
+          "index": 7,
+          "prediction": "0.33",
+          "ground_truth": "33.29"
+        },
+        {
+          "index": 13,
+          "prediction": "No final answer found",
+          "ground_truth": "0.14"
+        }
+      ]
+    }
+  }
+]

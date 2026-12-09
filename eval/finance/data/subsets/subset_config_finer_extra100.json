@@ -1,0 +1,5 @@
+{
+  "finer": {
+    "test_data": "./eval/finance/data/subsets/finer_test_extra100_seed42.jsonl"
+  }
+}

@@ -1,3 +1,20 @@
+# ACE-Plus: Agentic Context Engineering Reproduction & PR-Driven Improvements
+
+> 本仓库基于官方 [ace-agent/ace](https://github.com/ace-agent/ace)（ICLR 2026, [arXiv:2510.04618](https://arxiv.org/abs/2510.04618)），完成了 **美团 LongCat-2.5 API** 接入、**Formula 全量 200 题 & FiNER 全量 441 题** 的 Offline / Online 双模式完整复现与消融诊断，并作为后续通过 PR 持续验证 ACE 改进机制（按需检索、反向修正、单调门控等）的实验平台。
+
+### 🔬 核心文档与复现战绩
+* 📊 **完整复现报告（Offline / Online / 消融 / 并发压测）**：[docs/EXPERIMENTS.md](docs/EXPERIMENTS.md)
+* 🧠 **实证瓶颈诊断 & 2026 后续工作模块级调研**：[docs/ACE_LIMITATIONS_AND_SURVEY.md](docs/ACE_LIMITATIONS_AND_SURVEY.md)
+* 🛠️ **复现辅助脚本**：[scripts/prepare_subset.py](scripts/prepare_subset.py)（固定随机种子抽样）、[scripts/summarize_run.py](scripts/summarize_run.py)（Token 与准确率统计）
+
+| 方法 (`LongCat-2.5`) | Formula 全量 (200/200) | FiNER 全量逐标签 (441 题 / 1,764 标签) | FiNER 全量 4/4 全对 |
+| :--- | :---: | :---: | :---: |
+| **Base LLM** | 71.00% | 77.04% | 46.26% |
+| **ACE Offline** *(100 Train × 3 Epochs)* | **84.00% (+13.00%)** 🏆 | 77.32% (+0.28%) | **50.57% (+4.31%)** 🏆 |
+| **ACE Online** *(0 Train)* | 82.00% *(后半段 **84.00%**)* | **78.23% (+1.19%)** 🏆 | 48.53% (+2.27%) |
+
+---
+
 # Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models
 
 <div align="left">

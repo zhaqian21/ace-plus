@@ -37,9 +37,15 @@ def initialize_clients(api_provider):
         api_key = os.getenv('COMMONSTACK_API_KEY', '')
         if not api_key:
             raise ValueError("Commonstack api key not found in environment variables")
+    elif api_provider == "longcat":
+        # Use Meituan LongCat OpenAI-compatible API
+        base_url = "https://api.longcat.chat/openai/v1"
+        api_key = os.getenv('LONGCAT_API_KEY', '')
+        if not api_key:
+            raise ValueError("LongCat api key not found in environment variables")
     else:
         raise ValueError(
-            f"Invalid api_provider name: {api_provider}. Must be 'sambanova', 'together', 'openai', or 'commonstack'"
+            f"Invalid api_provider name: {api_provider}. Must be 'sambanova', 'together', 'openai', 'commonstack', or 'longcat'"
         )
         
     generator_client = openai.OpenAI(api_key=api_key, base_url=base_url)

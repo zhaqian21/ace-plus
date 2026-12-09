@@ -30,7 +30,9 @@ def parse_args():
     
     # Model configuration
     parser.add_argument("--api_provider", type=str, default="sambanova",
-                        choices=["sambanova", "together", "openai", "commonstack"], help="API provider")
+                        choices=["sambanova", "together", "openai", "commonstack", "longcat"], help="API provider")
+    parser.add_argument("--config_path", type=str, default="./eval/finance/data/sample_config.json",
+                        help="Path to dataset config JSON file")
     parser.add_argument("--generator_model", type=str, 
                         default="DeepSeek-V3.1",
                         help="Model for generator")
@@ -189,7 +191,7 @@ def main():
     print(f"{'='*60}\n")
     
     # Load data
-    with open("./eval/finance/data/sample_config.json", 'r') as f:
+    with open(args.config_path, 'r', encoding='utf-8') as f:
         task_config = json.load(f)
 
     train_samples, val_samples, test_samples, data_processor = preprocess_data(

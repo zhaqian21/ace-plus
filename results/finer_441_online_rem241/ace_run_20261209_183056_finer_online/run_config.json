@@ -1,0 +1,30 @@
+{
+  "task_name": "finer",
+  "mode": "online",
+  "generator_model": "LongCat-2.5",
+  "reflector_model": "LongCat-2.5",
+  "curator_model": "LongCat-2.5",
+  "config": {
+    "num_epochs": 1,
+    "max_num_rounds": 1,
+    "curator_frequency": 1,
+    "eval_steps": 100,
+    "online_eval_frequency": 50,
+    "save_steps": 50,
+    "playbook_token_budget": 12000,
+    "task_name": "finer",
+    "mode": "online",
+    "json_mode": false,
+    "no_ground_truth": false,
+    "save_dir": "./results/finer_441_online_rem241",
+    "test_workers": 100,
+    "initial_playbook_path": "./results/finer_200_online_resume_141_200/ace_run_20261209_181109_finer_online/final_playbook.txt",
+    "use_bulletpoint_analyzer": false,
+    "bulletpoint_analyzer_threshold": 0.9,
+    "api_provider": "longcat",
+    "batch_size": 50,
+    "curator_batch_size": null,
+    "curator_num_groups": null,
+    "augmented_shuffling": true
+  }
+}

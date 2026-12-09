@@ -1,0 +1,7 @@
+{
+  "formula": {
+    "train_data": "./eval/finance/data/subsets/formula_train_5_seed42_smoke.jsonl",
+    "val_data": "./eval/finance/data/subsets/formula_val_5_seed42_smoke.jsonl",
+    "test_data": "./eval/finance/data/subsets/formula_test_5_seed42_smoke.jsonl"
+  }
+}

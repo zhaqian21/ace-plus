@@ -1,0 +1,22 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+[calc-00001] helpful=0 harmful=0 :: Key financial formulas: Put-Call Parity P = C + X·e^(-rt) - S; Jensen's Alpha α = R_i - [R_f + β_i(R_m - R_f)]; Treynor Ratio = (R_p - R_f) / β; Gordon Growth Model P₀ = D₁ / (r - g); EPS = (Net Income - Preferred Dividends) / Weighted Avg Shares; NPV = Σ CF_t / (1+r)^t; Compound Interest A = P(1 + r/n)^(nt); Current Ratio = Current Assets / Current Liabilities; P/B = Market Price / Book Value per Share; EV/EBITDA = Enterprise Value / EBITDA; Operating Margin = (Operating Income / Revenue) × 100; ROE = (Net Income / Shareholders' Equity) × 100; Dividend Yield = Annual DPS / Price per Share; Inflation Rate = ((CPI_cur - CPI_prev) / CPI_prev) × 100.
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00002] helpful=0 harmful=0 :: NPV cash flow timing: 'initial', 'immediately', 'upfront', 'at the start', 'today' → t=0 (undiscounted). 'At the end of year N' or 'annually for N years' without qualifiers → t=1,...,N. 'At the beginning of year N' → t=N-1. Treating an initial cash flow as t=1 will produce an incorrect NPV (off by a factor of (1+r)).
+[err-00003] helpful=0 harmful=0 :: Unit consistency: Once you convert percentage inputs to decimals for calculation, keep the output in decimal form unless the problem explicitly asks for a percentage. Do not switch units mid-stream. If alpha computes to 0.022, the answer is 0.02 (not 2.2) when rounding to hundredths. Trust your initial unit choice throughout.
+[err-00004] helpful=0 harmful=0 :: Rounding vs truncation at exact .5 boundary: When a computed value ends in exactly 5 at the rounding boundary (e.g., 0.475 to hundredths), standard round-half-up gives 0.48 but truncation gives 0.47. In financial problem sets, truncation may be the expected convention. When the result is exactly at a .xx5 boundary, consider truncation before defaulting to standard rounding.
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+[ctx-00008] helpful=0 harmful=0 :: Timing language indicators: 'initial', 'immediately', 'upfront', 'at the start', 'today' → t=0 (no discounting). 'Annual', 'each year', 'per year' without qualifiers → typically t=1,...,N (end-of-year convention). 'At the beginning of year N' → t=N-1. 'At the end of year N' → t=N. When ambiguous, check which interpretation produces a result consistent with expected answer choices.
+[ctx-00009] helpful=0 harmful=0 :: Percentage input handling: When a problem provides percentage inputs (2%, 8%, 12%), convert to decimals (0.02, 0.08, 0.12) for calculation. For compound interest, 'compounded monthly at X% annually' means r = X% per year with n=12. For whole-number results, still express as floating point (e.g., 15.0 rather than 15). 'Round to nearest hundredth' means two decimal places applied to the final computed value in its current unit.
+## OTHERS
+[misc-00005] helpful=0 harmful=0 :: Output format by ratio type: When a question asks for a 'plain floating point number', match the convention for that specific ratio. Percentage-type ratios (ROE, Operating Margin, Net Profit Margin, Inflation Rate) → report as percentage number (e.g., 25.0 for 25%). Decimal-type ratios (Dividend Yield, Treynor Ratio, P/B, EV/EBITDA, Current Ratio) → report as decimal (e.g., 0.05, 2.0, 18.0). Do not assume all ratios use the same format.
+[misc-00006] helpful=0 harmful=0 :: When an NPV result doesn't match expectations, try shifting all cash flows one period earlier (t=0,...,N-1 instead of t=1,...,N). This 'annuity due' interpretation is common when the problem uses 'initial' or describes cash flows starting immediately. The difference is a factor of (1+r) on the entire NPV.
+[misc-00007] helpful=0 harmful=0 :: Ignore distractor information: Historical or outdated values (old stock prices, previous-period ratios) are often included but irrelevant when calculating current metrics. Use only the most recent/current inputs provided in the problem.

@@ -1,0 +1,93 @@
+{
+  "test_results": {
+    "accuracy": 0.84,
+    "correct": 84,
+    "total": 100,
+    "no_answer": 4
+  },
+  "error_log": {
+    "accuracy": 0.84,
+    "errors": [
+      {
+        "index": 44,
+        "prediction": "3.0",
+        "ground_truth": "0.03"
+      },
+      {
+        "index": 23,
+        "prediction": "5.0",
+        "ground_truth": "0.05"
+      },
+      {
+        "index": 79,
+        "prediction": "36.07",
+        "ground_truth": "35.71"
+      },
+      {
+        "index": 6,
+        "prediction": "0.25",
+        "ground_truth": "25.0"
+      },
+      {
+        "index": 31,
+        "prediction": "0.25",
+        "ground_truth": "25.0"
+      },
+      {
+        "index": 71,
+        "prediction": "500.0",
+        "ground_truth": "-1499.76"
+      },
+      {
+        "index": 25,
+        "prediction": "974.49",
+        "ground_truth": "15092.44"
+      },
+      {
+        "index": 97,
+        "prediction": "99367.27",
+        "ground_truth": "133735.27"
+      },
+      {
+        "index": 60,
+        "prediction": "125482.02",
+        "ground_truth": "125482.47"
+      },
+      {
+        "index": 8,
+        "prediction": "82208.20",
+        "ground_truth": "89606.94"
+      },
+      {
+        "index": 93,
+        "prediction": "10.65",
+        "ground_truth": "10.61"
+      },
+      {
+        "index": 3,
+        "prediction": "No final answer found",
+        "ground_truth": "637.07"
+      },
+      {
+        "index": 15,
+        "prediction": "4047.62",
+        "ground_truth": "94.29"
+      },
+      {
+        "index": 17,
+        "prediction": "No final answer found",
+        "ground_truth": "18.45"
+      },
+      {
+        "index": 86,
+        "prediction": "No final answer found",
+        "ground_truth": "107.61"
+      },
+      {
+        "index": 65,
+        "prediction": "No final answer found",
+        "ground_truth": "0.06"
+      }
+    ]
+  }
+}

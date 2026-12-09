@@ -1,0 +1,5 @@
+{
+  "formula": {
+    "test_data": "./eval/finance/data/subsets/formula_test_141_200.jsonl"
+  }
+}

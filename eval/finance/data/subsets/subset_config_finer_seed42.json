@@ -1,0 +1,7 @@
+{
+  "finer": {
+    "train_data": "./eval/finance/data/subsets/finer_train_100_seed42.jsonl",
+    "val_data": "./eval/finance/data/subsets/finer_val_30_seed42.jsonl",
+    "test_data": "./eval/finance/data/subsets/finer_test_100_seed42.jsonl"
+  }
+}
