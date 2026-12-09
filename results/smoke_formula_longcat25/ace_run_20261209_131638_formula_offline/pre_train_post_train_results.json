@@ -1,0 +1,87 @@
+[
+  {
+    "epoch": 1,
+    "step": 1,
+    "target": "37.5",
+    "pre_train_result": {
+      "final_answer": "37.5",
+      "is_correct": true,
+      "playbook_num_tokens": 61,
+      "playbook_length": 184
+    },
+    "post_train_result": {
+      "final_answer": "37.5",
+      "is_correct": true,
+      "playbook_num_tokens": 856,
+      "playbook_length": 2736
+    }
+  },
+  {
+    "epoch": 1,
+    "step": 2,
+    "target": "2976.26",
+    "pre_train_result": {
+      "final_answer": "2976.25",
+      "is_correct": false,
+      "playbook_num_tokens": 61,
+      "playbook_length": 184
+    },
+    "post_train_result": {
+      "final_answer": "2976.26",
+      "is_correct": true,
+      "playbook_num_tokens": 856,
+      "playbook_length": 2736
+    }
+  },
+  {
+    "epoch": 1,
+    "step": 3,
+    "target": "0.05",
+    "pre_train_result": {
+      "final_answer": "4.96",
+      "is_correct": false,
+      "playbook_num_tokens": 61,
+      "playbook_length": 184
+    },
+    "post_train_result": {
+      "final_answer": "0.05",
+      "is_correct": true,
+      "playbook_num_tokens": 856,
+      "playbook_length": 2736
+    }
+  },
+  {
+    "epoch": 1,
+    "step": 4,
+    "target": "4.62",
+    "pre_train_result": {
+      "final_answer": "0.05",
+      "is_correct": false,
+      "playbook_num_tokens": 61,
+      "playbook_length": 184
+    },
+    "post_train_result": {
+      "final_answer": "4.62",
+      "is_correct": true,
+      "playbook_num_tokens": 856,
+      "playbook_length": 2736
+    }
+  },
+  {
+    "epoch": 1,
+    "step": 5,
+    "target": "105000.0",
+    "pre_train_result": {
+      "final_answer": "105000.0",
+      "is_correct": true,
+      "playbook_num_tokens": 61,
+      "playbook_length": 184
+    },
+    "post_train_result": {
+      "final_answer": "105000.0",
+      "is_correct": true,
+      "playbook_num_tokens": 856,
+      "playbook_length": 2736
+    }
+  }
+]
