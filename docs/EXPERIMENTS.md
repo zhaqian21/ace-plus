@@ -119,3 +119,17 @@
 | **FiNER (441/441)** | Full ACE (`k=102`) | 77.32% (1,364/1,764) | ~6.22M | — |
 | **FiNER (441/441)** | **ACE-Plus (`Hybrid+Q k=5, cand=15`)** | **77.27%** *(Exact 203/441)* | **1.414M** | **精度持平 (-0.05%)，Token -77.3% (4.4× 省钱)** |
 
+### 7.3 全量 Online + `k=5` 检索对比结果
+
+| 基准 | 方法（0 Train，流式 1 遍） | 全量准确率 | 总 Token 消耗 | 相对原版 Full Online 变化 |
+| :--- | :--- | :---: | :---: | :--- |
+| **Formula (200/200)** | 原版 Full ACE Online | 82.00% (164/200) | 5.231M | — |
+| **Formula (200/200)** | **ACE-Plus Online (`Semantic k=5`)** | **84.00% (168/200)** 🏆 | **2.025M** | **精度 +2.00%，Token -61.3%**（追平 Offline 3 Epochs 且省 82% Token） |
+| **FiNER (441/441)** | 原版 Full ACE Online *(200+241)* | **78.23%** *(Exact 214/441)* | ~15M+ *(预估全量)* | — |
+| **FiNER (441/441)** | ACE-Plus Online (`Hybrid+Q k=5, batch=40`) | 76.08% *(Exact 198/441)* | **9.160M** | Token 大幅下降，但精度回落 -2.15% |
+
+> **关键机理洞察（正反对比）**：
+> - **Formula 双线大胜（Offline 86.0% / Online 84.0%）**：公式类任务的语义边界清晰（如 `WACC` / `ROA` / `Sharpe`），轻量 `all-MiniLM-L6-v2` 的 Top-5 召回精准度极高；
+> - **FiNER Online 略降的原因**：在 Online 冷启动/稀疏期，由于默认 `min_similarity=0.0` 未设相似度拒识门槛，面对未覆盖的冷门 XBRL 标签仍强行凑满 5 条低相关规则注入小上下文，反而放大了误导权重。后续 PR 应重点加入 **`min_similarity` 动态拒识门槛** 与 **ReHarness 引用链原位 `UPDATE`**。
+
+
