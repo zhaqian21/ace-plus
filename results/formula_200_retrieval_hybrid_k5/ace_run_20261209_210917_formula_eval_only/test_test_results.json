@@ -1,0 +1,168 @@
+{
+  "test_results": {
+    "accuracy": 0.845,
+    "correct": 169,
+    "total": 200,
+    "no_answer": 0
+  },
+  "error_log": {
+    "accuracy": 0.845,
+    "errors": [
+      {
+        "index": 13,
+        "prediction": "0.25",
+        "ground_truth": "25.0"
+      },
+      {
+        "index": 14,
+        "prediction": "0.48",
+        "ground_truth": "0.47"
+      },
+      {
+        "index": 40,
+        "prediction": "0.08",
+        "ground_truth": "0.07"
+      },
+      {
+        "index": 42,
+        "prediction": "147652.97",
+        "ground_truth": "147651.39"
+      },
+      {
+        "index": 7,
+        "prediction": "10652.59",
+        "ground_truth": "11717.85"
+      },
+      {
+        "index": 77,
+        "prediction": "0.2",
+        "ground_truth": "20.0"
+      },
+      {
+        "index": 19,
+        "prediction": "82208.2",
+        "ground_truth": "89606.94"
+      },
+      {
+        "index": 28,
+        "prediction": "37165.14",
+        "ground_truth": "37161.62"
+      },
+      {
+        "index": 55,
+        "prediction": "974.49",
+        "ground_truth": "15092.44"
+      },
+      {
+        "index": 87,
+        "prediction": "136842.11",
+        "ground_truth": "2600000.0"
+      },
+      {
+        "index": 57,
+        "prediction": "70.39",
+        "ground_truth": "69.49"
+      },
+      {
+        "index": 93,
+        "prediction": "3.0",
+        "ground_truth": "0.03"
+      },
+      {
+        "index": 68,
+        "prediction": "18758.66",
+        "ground_truth": "18761.26"
+      },
+      {
+        "index": 84,
+        "prediction": "Cannot be determined without initial labor force and unemployment values.",
+        "ground_truth": "0.0"
+      },
+      {
+        "index": 121,
+        "prediction": "0.3",
+        "ground_truth": "30.0"
+      },
+      {
+        "index": 29,
+        "prediction": "C = 3.96, P = 0.00",
+        "ground_truth": "18.45"
+      },
+      {
+        "index": 116,
+        "prediction": "0.17",
+        "ground_truth": "0.18"
+      },
+      {
+        "index": 122,
+        "prediction": "125484.65",
+        "ground_truth": "125482.47"
+      },
+      {
+        "index": 146,
+        "prediction": "500.0",
+        "ground_truth": "-1499.76"
+      },
+      {
+        "index": 165,
+        "prediction": "36.07",
+        "ground_truth": "35.71"
+      },
+      {
+        "index": 37,
+        "prediction": "Call price increases by approximately $0.14; Put price decreases by approximately $0.04.",
+        "ground_truth": "18.45"
+      },
+      {
+        "index": 167,
+        "prediction": "230.26",
+        "ground_truth": "2297.17"
+      },
+      {
+        "index": 34,
+        "prediction": "4047.62",
+        "ground_truth": "94.29"
+      },
+      {
+        "index": 184,
+        "prediction": "66666.67",
+        "ground_truth": "61027.09"
+      },
+      {
+        "index": 152,
+        "prediction": "69332.28",
+        "ground_truth": "9615.38"
+      },
+      {
+        "index": 191,
+        "prediction": "10.62",
+        "ground_truth": "10.61"
+      },
+      {
+        "index": 159,
+        "prediction": "1.65",
+        "ground_truth": "1.64"
+      },
+      {
+        "index": 173,
+        "prediction": "14.12",
+        "ground_truth": "14.14"
+      },
+      {
+        "index": 196,
+        "prediction": "6.91",
+        "ground_truth": "6.9"
+      },
+      {
+        "index": 141,
+        "prediction": "0.01",
+        "ground_truth": "0.03"
+      },
+      {
+        "index": 178,
+        "prediction": "111.11",
+        "ground_truth": "107.61"
+      }
+    ]
+  }
+}
