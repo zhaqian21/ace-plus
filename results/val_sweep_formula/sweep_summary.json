@@ -1,0 +1,82 @@
+[
+  {
+    "config": "Baseline (k=0)",
+    "tag_acc": 70.0,
+    "exact_4_4": "21/30",
+    "no_answer": 0,
+    "tokens_k": 18.7,
+    "sec": 13.8
+  },
+  {
+    "config": "Full ACE (k=102)",
+    "tag_acc": 93.33,
+    "exact_4_4": "28/30",
+    "no_answer": 0,
+    "tokens_k": 422.1,
+    "sec": 19.8
+  },
+  {
+    "config": "Semantic k=5",
+    "tag_acc": 96.67,
+    "exact_4_4": "29/30",
+    "no_answer": 0,
+    "tokens_k": 37.8,
+    "sec": 32.6
+  },
+  {
+    "config": "Semantic k=10",
+    "tag_acc": 86.67,
+    "exact_4_4": "26/30",
+    "no_answer": 0,
+    "tokens_k": 58.0,
+    "sec": 27.3
+  },
+  {
+    "config": "Semantic k=15",
+    "tag_acc": 86.67,
+    "exact_4_4": "26/30",
+    "no_answer": 1,
+    "tokens_k": 76.1,
+    "sec": 31.6
+  },
+  {
+    "config": "Semantic k=20",
+    "tag_acc": 93.33,
+    "exact_4_4": "28/30",
+    "no_answer": 1,
+    "tokens_k": 94.7,
+    "sec": 32.8
+  },
+  {
+    "config": "Hybrid+Q k=5 (cand=15)",
+    "tag_acc": 86.67,
+    "exact_4_4": "26/30",
+    "no_answer": 1,
+    "tokens_k": 38.1,
+    "sec": 24.9
+  },
+  {
+    "config": "Hybrid+Q k=10 (cand=20)",
+    "tag_acc": 90.0,
+    "exact_4_4": "27/30",
+    "no_answer": 1,
+    "tokens_k": 56.8,
+    "sec": 32.5
+  },
+  {
+    "config": "Hybrid+Q k=15 (cand=30)",
+    "tag_acc": 90.0,
+    "exact_4_4": "27/30",
+    "no_answer": 0,
+    "tokens_k": 72.0,
+    "sec": 24.5
+  },
+  {
+    "config": "Hybrid+Q k=20 (cand=40)",
+    "tag_acc": 90.0,
+    "exact_4_4": "27/30",
+    "no_answer": 1,
+    "tokens_k": 91.2,
+    "sec": 32.5
+  }
+]

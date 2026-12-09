@@ -15,7 +15,7 @@ class Generator:
     from a playbook and previous reflections.
     """
     
-    def __init__(self, api_client, api_provider, model: str, max_tokens: int = 4096):
+    def __init__(self, api_client, api_provider, model: str, max_tokens: int = 4096, retriever=None):
         """
         Initialize the Generator agent.
         
@@ -24,11 +24,13 @@ class Generator:
             api_provider: API provider for LLM calls
             model: Model name to use for generation
             max_tokens: Maximum tokens for generation
+            retriever: Optional PlaybookRetriever for scoped Top-K / Q-value retrieval
         """
         self.api_client = api_client
         self.api_provider = api_provider
         self.model = model
         self.max_tokens = max_tokens
+        self.retriever = retriever
     
     def generate(
         self,
@@ -55,8 +57,14 @@ class Generator:
         Returns:
             Tuple of (full_response, bullet_ids_used, call_info)
         """
+        # Apply scoped retrieval if configured
+        effective_playbook = (
+            self.retriever.retrieve(playbook, question=question, context=context)
+            if self.retriever is not None
+            else playbook
+        )
         # Format the prompt
-        prompt = GENERATOR_PROMPT.format(playbook, reflection, question, context)
+        prompt = GENERATOR_PROMPT.format(effective_playbook, reflection, question, context)
         
         response, call_info = timed_llm_call(
             self.api_client,

@@ -91,3 +91,31 @@
 * **FiNER 静态剪枝消融**：[finer_pruned_noharm](../results/finer_pruned_noharm) / [finer_pruned_verified](../results/finer_pruned_verified)
 * **Formula & FiNER Online**：[formula_200_online_longcat25](../results/formula_200_online_longcat25)、[finer_200_online_longcat25](../results/finer_200_online_longcat25)、[finer_441_online_rem241](../results/finer_441_online_rem241)
 * **深度问题诊断与 2026 后续工作调研**：[ACE_LIMITATIONS_AND_SURVEY.md](./ACE_LIMITATIONS_AND_SURVEY.md)
+
+---
+
+## 7. PR #2 改进实验：Scoped Top-K + Q-value 按需检索（`PlaybookRetriever`）
+
+针对前述“全量注入 102 条 Playbook 导致 Generator 占 ~80% Token 且容易干扰冷门样本”的痛点，实现本地线程安全检索模块 [ace/core/retriever.py](../ace/core/retriever.py)（基于 `sentence-transformers/all-MiniLM-L6-v2` + 有界效用重排 `q = (helpful - harmful) / (helpful + harmful + 1.0)`），先在双基准 **30 题 Val** 上系统扫参 `k ∈ {5, 10, 15, 20}`，再以 Val 最优配置在官方全量测试集上做最终盲测。
+
+### 7.1 双基准 30 题 Val 超参扫描（10 组对比）
+
+| 配置 | Formula Val (30 题) | Formula 30 题 Token | FiNER Val (30 题) | FiNER 30 题 Token |
+| :--- | :---: | :---: | :---: | :---: |
+| Baseline (`k=0`) | 70.00% (21/30) | 18.7K | 70.00% (13/30) | 78.3K |
+| Full ACE (`k=102`) | 93.33% (28/30) | 422.1K | **77.50%** (16/30) | 423.3K |
+| **`Semantic k=5`** | **96.67% (29/30)** 🏆 | **37.8K (-91.0%)** | 72.50% (15/30) | 99.4K |
+| **`Hybrid+Q k=5 (cand=15)`** | 86.67% (26/30) | 38.1K | **75.83% (17/30)** 🏆 | **95.8K (-77.4%)** |
+| `k=10 / 15 / 20` (Semantic & Hybrid) | 86.7% – 93.3% | 57K – 95K | 63.3% – 70.8% | 119K – 156K |
+
+### 7.2 官方全量测试集最终盲测结果（Formula 200 & FiNER 441）
+
+| 基准 | 方法 | 全量准确率 | 评测总 Token | 相对 Full ACE 变化 |
+| :--- | :--- | :---: | :---: | :---: |
+| **Formula (200/200)** | Base LLM | 71.00% (142/200) | ~0.15M | — |
+| **Formula (200/200)** | Full ACE (`k=102`) | 84.00% (168/200) | ~2.82M | — |
+| **Formula (200/200)** | **ACE-Plus (`Semantic k=5`)** | **86.00% (172/200)** 🏆 | **0.260M** | **精度 +2.00%，Token -90.8% (10.8× 省钱)** |
+| **FiNER (441/441)** | Base LLM | 77.04% (1,359/1,764) | ~1.18M | — |
+| **FiNER (441/441)** | Full ACE (`k=102`) | 77.32% (1,364/1,764) | ~6.22M | — |
+| **FiNER (441/441)** | **ACE-Plus (`Hybrid+Q k=5, cand=15`)** | **77.27%** *(Exact 203/441)* | **1.414M** | **精度持平 (-0.05%)，Token -77.3% (4.4× 省钱)** |
+
