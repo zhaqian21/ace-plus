@@ -1,0 +1,87 @@
+[
+  {
+    "epoch": 1,
+    "step": 1,
+    "target": "NumberOfReportableSegments,IncomeTaxExpenseBenefit,IncomeTaxExpenseBenefit,EffectiveIncomeTaxRateContinuingOperations",
+    "pre_train_result": {
+      "final_answer": "NumberOfReportableSegments, IncomeTaxExpenseBenefit, IncomeTaxExpenseBenefit, EffectiveIncomeTaxRateContinuingOperations",
+      "is_correct": true,
+      "playbook_num_tokens": 61,
+      "playbook_length": 184
+    },
+    "post_train_result": {
+      "final_answer": "NumberOfReportableSegments,IncomeTaxExpenseBenefit,IncomeTaxExpenseBenefit,EffectiveIncomeTaxRateContinuingOperations",
+      "is_correct": true,
+      "playbook_num_tokens": 838,
+      "playbook_length": 3830
+    }
+  },
+  {
+    "epoch": 1,
+    "step": 2,
+    "target": "ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,ConcentrationRiskPercentage1",
+    "pre_train_result": {
+      "final_answer": "ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,ConcentrationRiskPercentage1",
+      "is_correct": true,
+      "playbook_num_tokens": 61,
+      "playbook_length": 184
+    },
+    "post_train_result": {
+      "final_answer": "ConcentrationRiskPercentage1, ConcentrationRiskPercentage1, ConcentrationRiskPercentage1, ConcentrationRiskPercentage1",
+      "is_correct": true,
+      "playbook_num_tokens": 838,
+      "playbook_length": 3830
+    }
+  },
+  {
+    "epoch": 1,
+    "step": 3,
+    "target": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentRedemptionPricePercentage",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentRedemptionPricePercentage",
+      "is_correct": true,
+      "playbook_num_tokens": 61,
+      "playbook_length": 184
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentRedemptionPricePercentage",
+      "is_correct": true,
+      "playbook_num_tokens": 838,
+      "playbook_length": 3830
+    }
+  },
+  {
+    "epoch": 1,
+    "step": 4,
+    "target": "LossContingencyAccrualAtCarryingValue,LossContingencyAccrualAtCarryingValue,LossContingencyAccrualAtCarryingValue,LossContingencyAccrualAtCarryingValue",
+    "pre_train_result": {
+      "final_answer": "LossContingencyAccrualAtCarryingValue,LossContingencyAccrualAtCarryingValue,AccrualForEnvironmentalLossContingencies,AccrualForEnvironmentalLossContingencies",
+      "is_correct": false,
+      "playbook_num_tokens": 61,
+      "playbook_length": 184
+    },
+    "post_train_result": {
+      "final_answer": "LossContingencyAccrualAtCarryingValue, LossContingencyAccrualAtCarryingValue, LossContingencyAccrualAtCarryingValue, LossContingencyAccrualAtCarryingValue",
+      "is_correct": true,
+      "playbook_num_tokens": 838,
+      "playbook_length": 3830
+    }
+  },
+  {
+    "epoch": 1,
+    "step": 5,
+    "target": "LossContingencyAccrualAtCarryingValue,LossContingencyAccrualAtCarryingValue,AccrualForEnvironmentalLossContingencies,LossContingencyEstimateOfPossibleLoss",
+    "pre_train_result": {
+      "final_answer": "LossContingencyAccrualAtCarryingValue,LossContingencyAccrualAtCarryingValue,AccrualForEnvironmentalLossContingencies,LossContingencyEstimateOfPossibleLoss",
+      "is_correct": true,
+      "playbook_num_tokens": 61,
+      "playbook_length": 184
+    },
+    "post_train_result": {
+      "final_answer": "LossContingencyAccrualAtCarryingValue,LossContingencyAccrualAtCarryingValue,AccrualForEnvironmentalLossContingencies,LossContingencyEstimateOfPossibleLoss",
+      "is_correct": true,
+      "playbook_num_tokens": 838,
+      "playbook_length": 3830
+    }
+  }
+]

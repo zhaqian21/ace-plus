@@ -1,0 +1,27 @@
+[
+  {
+    "epoch": 1,
+    "step": 5,
+    "val_results": {
+      "accuracy": 0.85,
+      "correct": 3,
+      "total": 5,
+      "no_answer": 0
+    },
+    "error_log": {
+      "accuracy": 0.85,
+      "errors": [
+        {
+          "index": 0,
+          "prediction": "FiniteLivedIntangibleAssetUsefulLife, NumberOfReportableSegments, NumberOfReportableSegments, IncomeLossFromEquityMethodInvestments",
+          "ground_truth": "FiniteLivedIntangibleAssetUsefulLife,NumberOfOperatingSegments,NumberOfOperatingSegments,IncomeLossFromEquityMethodInvestments"
+        },
+        {
+          "index": 2,
+          "prediction": "DebtInstrumentMaturityDate,DebtInstrumentMaturityDate,,DebtInstrumentInterestRateStatedPercentage",
+          "ground_truth": "DebtInstrumentMaturityDate,DebtInstrumentMaturityDate,DebtInstrumentMaturityDate,DebtInstrumentInterestRateStatedPercentage"
+        }
+      ]
+    }
+  }
+]

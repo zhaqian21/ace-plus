@@ -1,0 +1,22 @@
+[
+  {
+    "epoch": 1,
+    "step": 5,
+    "val_results": {
+      "accuracy": 0.8,
+      "correct": 4,
+      "total": 5,
+      "no_answer": 0
+    },
+    "error_log": {
+      "accuracy": 0.8,
+      "errors": [
+        {
+          "index": 1,
+          "prediction": "1.07",
+          "ground_truth": "1.06"
+        }
+      ]
+    }
+  }
+]
