@@ -91,3 +91,48 @@
 * **FiNER 静态剪枝消融**：[finer_pruned_noharm](../results/finer_pruned_noharm) / [finer_pruned_verified](../results/finer_pruned_verified)
 * **Formula & FiNER Online**：[formula_200_online_longcat25](../results/formula_200_online_longcat25)、[finer_200_online_longcat25](../results/finer_200_online_longcat25)、[finer_441_online_rem241](../results/finer_441_online_rem241)
 * **深度问题诊断与 2026 后续工作调研**：[ACE_LIMITATIONS_AND_SURVEY.md](./ACE_LIMITATIONS_AND_SURVEY.md)
+
+---
+
+## 7. PR #2 改进实验：Scoped Top-K + Q-value 按需检索（`PlaybookRetriever`）
+
+针对前述“全量注入 102 条 Playbook 导致 Generator 占 ~80% Token 且容易干扰冷门样本”的痛点，实现本地线程安全检索模块 [ace/core/retriever.py](../ace/core/retriever.py)（基于 `sentence-transformers/all-MiniLM-L6-v2` + 有界效用重排 `q = (helpful - harmful) / (helpful + harmful + 1.0)`），先在双基准 **30 题 Val** 上系统扫参 `k ∈ {5, 10, 15, 20}`，再以 Val 最优配置在官方全量测试集上做最终盲测。
+
+### 7.1 双基准 30 题 Val 超参扫描（10 组对比）
+
+| 配置 | Formula Val (30 题) | Formula 30 题 Token | FiNER Val (30 题) | FiNER 30 题 Token |
+| :--- | :---: | :---: | :---: | :---: |
+| Baseline (`k=0`) | 70.00% (21/30) | 18.7K | 70.00% (13/30) | 78.3K |
+| Full ACE (`k=102`) | 93.33% (28/30) | 422.1K | **77.50%** (16/30) | 423.3K |
+| **`Semantic k=5`** | **96.67% (29/30)** 🏆 | **37.8K (-91.0%)** | 72.50% (15/30) | 99.4K |
+| **`Hybrid+Q k=5 (cand=15)`** | 86.67% (26/30) | 38.1K | **75.83% (17/30)** 🏆 | **95.8K (-77.4%)** |
+| `k=10 / 15 / 20` (Semantic & Hybrid) | 86.7% – 93.3% | 57K – 95K | 63.3% – 70.8% | 119K – 156K |
+
+### 7.2 官方全量测试集最终盲测结果（Formula 200 & FiNER 441）
+
+| 基准 | 方法 | 全量准确率 | 评测总 Token | 相对 Full ACE 变化 |
+| :--- | :--- | :---: | :---: | :---: |
+| **Formula (200/200)** | Base LLM | 71.00% (142/200) | ~0.15M | — |
+| **Formula (200/200)** | Full ACE (`k=102`) | 84.00% (168/200) | ~2.82M | — |
+| **Formula (200/200)** | **ACE-Plus (`Hybrid+Q k=5, cand=15`)** | **84.50% (169/200)** | **0.254M** | **精度 +0.50%，Token -91.0% (11.1× 省钱)** |
+| **Formula (200/200)** | **ACE-Plus (`Semantic k=5`)** | **86.00% (172/200)** 🏆 | **0.260M** | **精度 +2.00%，Token -90.8% (10.8× 省钱)** |
+| **FiNER (441/441)** | Base LLM | 77.04% (1,359/1,764) | ~1.18M | — |
+| **FiNER (441/441)** | Full ACE (`k=102`) | 77.32% (1,364/1,764) | ~6.22M | — |
+| **FiNER (441/441)** | **ACE-Plus (`Hybrid+Q k=5, cand=15`)** | **77.27%** *(Exact 203/441)* | **1.414M** | **精度持平 (-0.05%)，Token -77.3% (4.4× 省钱)** |
+
+> **跨数据集统一配置验证**：不做任何按数据集调参，直接用同一套默认参数 `Hybrid+Q (k=5, cand=15, q_weight=0.15)` 评测双基准，在 Formula 上 `+0.50%` 且省 `91.0%` Token，在 FiNER 上精度持平（`-0.05%`）且省 `77.3%` Token。
+
+### 7.3 全量 Online + `k=5` 检索对比结果
+
+| 基准 | 方法（0 Train，流式 1 遍） | 全量准确率 | 总 Token 消耗 | 相对原版 Full Online 变化 |
+| :--- | :--- | :---: | :---: | :--- |
+| **Formula (200/200)** | 原版 Full ACE Online | 82.00% (164/200) | 5.231M | — |
+| **Formula (200/200)** | **ACE-Plus Online (`Semantic k=5`)** | **84.00% (168/200)** 🏆 | **2.025M** | **精度 +2.00%，Token -61.3%**（追平 Offline 3 Epochs 且省 82% Token） |
+| **FiNER (441/441)** | 原版 Full ACE Online *(200+241)* | **78.23%** *(Exact 214/441)* | ~15M+ *(预估全量)* | — |
+| **FiNER (441/441)** | ACE-Plus Online (`Hybrid+Q k=5, batch=40`) | 76.08% *(Exact 198/441)* | **9.160M** | Token 大幅下降，但精度回落 -2.15% |
+
+> **关键机理洞察（正反对比）**：
+> - **Formula 双线大胜（Offline 86.0% / Online 84.0%）**：公式类任务的语义边界清晰（如 `WACC` / `ROA` / `Sharpe`），轻量 `all-MiniLM-L6-v2` 的 Top-5 召回精准度极高；
+> - **FiNER Online 略降的原因**：在 Online 冷启动/稀疏期，由于默认 `min_similarity=0.0` 未设相似度拒识门槛，面对未覆盖的冷门 XBRL 标签仍强行凑满 5 条低相关规则注入小上下文，反而放大了误导权重。后续 PR 应重点加入 **`min_similarity` 动态拒识门槛** 与 **ReHarness 引用链原位 `UPDATE`**。
+
+

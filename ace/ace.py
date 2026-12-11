@@ -39,7 +39,8 @@ class ACE:
         max_tokens: int = 4096,
         initial_playbook: Optional[str] = None,
         use_bulletpoint_analyzer: bool = False,
-        bulletpoint_analyzer_threshold: float = 0.90
+        bulletpoint_analyzer_threshold: float = 0.90,
+        retriever=None
     ):
         """
         Initialize the ACE system.
@@ -58,7 +59,7 @@ class ACE:
         generator_client, reflector_client, curator_client = initialize_clients(api_provider)
 
         # Initialize the three agents
-        self.generator = Generator(generator_client, api_provider, generator_model, max_tokens)
+        self.generator = Generator(generator_client, api_provider, generator_model, max_tokens, retriever=retriever)
         self.reflector = Reflector(reflector_client, api_provider, reflector_model, max_tokens)
         self.curator = Curator(curator_client, api_provider, curator_model, max_tokens)
         

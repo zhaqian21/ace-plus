@@ -1,0 +1,30 @@
+{
+  "task_name": "formula",
+  "mode": "online",
+  "generator_model": "LongCat-2.5",
+  "reflector_model": "LongCat-2.5",
+  "curator_model": "LongCat-2.5",
+  "config": {
+    "num_epochs": 1,
+    "max_num_rounds": 1,
+    "curator_frequency": 1,
+    "eval_steps": 100,
+    "online_eval_frequency": 20,
+    "save_steps": 50,
+    "playbook_token_budget": 12000,
+    "task_name": "formula",
+    "mode": "online",
+    "json_mode": false,
+    "no_ground_truth": false,
+    "save_dir": "./results/formula_200_online_retrieval_k5",
+    "test_workers": 50,
+    "initial_playbook_path": null,
+    "use_bulletpoint_analyzer": false,
+    "bulletpoint_analyzer_threshold": 0.9,
+    "api_provider": "longcat",
+    "batch_size": 20,
+    "curator_batch_size": null,
+    "curator_num_groups": null,
+    "augmented_shuffling": true
+  }
+}
