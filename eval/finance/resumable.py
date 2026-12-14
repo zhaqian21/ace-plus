@@ -1,7 +1,7 @@
 """
 Resumable, rate-limit-aware LLM evaluation helpers.
 
-- ``CallCache``: append-only JSONL cache of per-call results keyed by
+- ``CallCache``: append-only JSONL cache of per-call scores keyed by
   ``(playbook hash, question hash)``. Every finished call is written (and
   flushed) immediately, so an interrupted run loses at most the calls that
   were in flight. Because keys are content-addressed, a resumed run reuses
@@ -33,12 +33,17 @@ def text_hash(text: str) -> str:
 
 
 class CallCache:
-    """Thread-safe append-only JSONL cache of call results."""
+    """
+    Thread-safe append-only JSONL cache of per-call scores in [0, 1].
+
+    Records are ``{"key": ..., "score": float}``; older ``{"correct": bool}``
+    records are still read (as 1.0 / 0.0).
+    """
 
     def __init__(self, path: str):
         self.path = path
         self._lock = threading.Lock()
-        self._data: Dict[str, bool] = {}
+        self._data: Dict[str, float] = {}
         if os.path.exists(path):
             with open(path, "r", encoding="utf-8") as f:
                 for line in f:
@@ -50,7 +55,10 @@ class CallCache:
                     except json.JSONDecodeError:
                         # A partially written last line from a hard kill is skipped.
                         continue
-                    self._data[rec["key"]] = bool(rec["correct"])
+                    if "score" in rec:
+                        self._data[rec["key"]] = float(rec["score"])
+                    else:
+                        self._data[rec["key"]] = 1.0 if rec["correct"] else 0.0
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         self._fh = open(path, "a", encoding="utf-8")
 
@@ -66,14 +74,15 @@ class CallCache:
         with self._lock:
             return len(self._data)
 
-    def get(self, key: str) -> Optional[bool]:
+    def get(self, key: str) -> Optional[float]:
         with self._lock:
             return self._data.get(key)
 
-    def put(self, key: str, correct: bool) -> None:
+    def put(self, key: str, score: float) -> None:
+        score = float(score)
         with self._lock:
-            self._data[key] = bool(correct)
-            self._fh.write(json.dumps({"key": key, "correct": bool(correct)}) + "\n")
+            self._data[key] = score
+            self._fh.write(json.dumps({"key": key, "score": score}) + "\n")
             self._fh.flush()
             os.fsync(self._fh.fileno())
 
@@ -171,9 +180,15 @@ class AdaptiveConcurrencyLimiter:
 class RateLimitAwareClient:
     """Route ``client.chat.completions.create`` through an adaptive limiter."""
 
-    def __init__(self, client, limiter: AdaptiveConcurrencyLimiter):
+    def __init__(self, client, limiter: AdaptiveConcurrencyLimiter, request_timeout: Optional[float] = None):
+        # A per-request timeout (and no hidden SDK-level retries) turns a stuck
+        # connection into an exception that llm.timed_llm_call retries, instead
+        # of stalling a whole valuation wave.
+        if request_timeout and hasattr(client, "with_options"):
+            client = client.with_options(timeout=request_timeout, max_retries=0)
         self._client = client
         self.limiter = limiter
+        self.request_timeout = request_timeout
         self.chat = SimpleNamespace(completions=SimpleNamespace(create=self._create))
 
     def _create(self, **kwargs):

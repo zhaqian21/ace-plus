@@ -25,9 +25,21 @@ class TestCallCache(unittest.TestCase):
             cache.put(key, True)
             cache.close()
             reloaded = CallCache(path)
-            self.assertEqual(reloaded.get(key), True)
+            self.assertEqual(reloaded.get(key), 1.0)
             self.assertEqual(len(reloaded), 1)
             reloaded.close()
+
+    def test_float_scores_and_legacy_records(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "cache.jsonl")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write('{"key": "old:1", "correct": true}\n{"key": "old:2", "correct": false}\n')
+            cache = CallCache(path)
+            self.assertEqual(cache.get("old:1"), 1.0)
+            self.assertEqual(cache.get("old:2"), 0.0)
+            cache.put("new:1", 0.75)
+            cache.close()
+            self.assertEqual(CallCache(path).get("new:1"), 0.75)
 
     def test_skips_truncated_last_line(self):
         with tempfile.TemporaryDirectory() as d:
@@ -137,6 +149,21 @@ class TestRateLimitAwareClient(unittest.TestCase):
     def test_is_rate_limit_error(self):
         self.assertTrue(is_rate_limit_error(Exception("HTTP 429 Too Many Requests")))
         self.assertFalse(is_rate_limit_error(Exception("connection reset")))
+
+
+class TestWarmupSplit(unittest.TestCase):
+    def test_one_warmup_per_multi_call_playbook(self):
+        from eval.finance.prune_playbook import split_warmup_items
+        todo = [
+            (("a", 0, {}, "pb1"), "k1", "h1"),
+            (("a", 1, {}, "pb1"), "k2", "h1"),
+            (("b", 0, {}, "pb2"), "k3", "h2"),
+            (("b", 1, {}, "pb2"), "k4", "h2"),
+            (("c", 0, {}, "pb3"), "k5", "h3"),  # single call -> no separate warmup
+        ]
+        warm, rest = split_warmup_items(todo)
+        self.assertEqual([x[1] for x in warm], ["k1", "k3"])
+        self.assertEqual([x[1] for x in rest], ["k2", "k4", "k5"])
 
 
 if __name__ == "__main__":

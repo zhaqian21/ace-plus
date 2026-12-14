@@ -48,6 +48,15 @@ class TestPlaybookRuleSet(unittest.TestCase):
         self.assertEqual(PlaybookRuleSet(PLAYBOOK).counter_pruned_ids(),
                          ["sai-00002", "code-00003", "code-00004"])
 
+    def test_plain_bullets_without_counters(self):
+        text = "## STRATEGIES AND HARD RULES\n[shr-00001] Look at API docs first.\n\n[shr-00005] Small code chunks.\n"
+        rs = PlaybookRuleSet(text)
+        self.assertEqual(rs.bullet_ids, ["shr-00001", "shr-00005"])
+        self.assertFalse(rs.bullets["shr-00001"].has_counters)
+        self.assertEqual(rs.counter_pruned_ids(), [])  # no counters -> nothing to prune by counts
+        self.assertNotIn("shr-00001", rs.render(exclude=["shr-00001"]))
+        self.assertEqual(rs.render(), text)
+
 
 class TestUCBRuleValuator(unittest.TestCase):
     def test_default_group_size(self):
@@ -94,6 +103,12 @@ class TestRewardsAndStats(unittest.TestCase):
         reward, delta = leave_out_reward([False], [True])  # removing the group helped
         self.assertAlmostEqual(reward, 0.0)
 
+    def test_leave_out_reward_partial_credit(self):
+        # FiNER-style tag accuracy per question
+        reward, delta = leave_out_reward([1.0, 0.75], [0.5, 0.75])
+        self.assertAlmostEqual(delta, 0.25)
+        self.assertAlmostEqual(reward, 0.625)
+
     def test_select_prune_ids(self):
         ranking = [("a", 0.9), ("b", 0.5), ("c", 0.2)]
         self.assertEqual(select_prune_ids(ranking, 1 / 3, "low"), ["c"])
@@ -110,6 +125,12 @@ class TestRewardsAndStats(unittest.TestCase):
         self.assertGreaterEqual(res["ci_high"], 0.10)
         self.assertEqual(res["wins"], 10)
         self.assertEqual(res["losses"], 0)
+
+    def test_paired_bootstrap_ci_partial_credit(self):
+        res = paired_bootstrap_ci([1.0, 0.5, 0.75], [0.75, 0.5, 1.0], num_resamples=500, seed=0)
+        self.assertAlmostEqual(res["diff"], 0.0)
+        self.assertEqual(res["wins"], 1)
+        self.assertEqual(res["losses"], 1)
 
 
 if __name__ == "__main__":

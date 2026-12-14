@@ -38,6 +38,8 @@ from dataclasses import dataclass, field, asdict
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 _BULLET_RE = re.compile(r"^\[([^\]]+)\]\s*helpful=(\d+)\s*harmful=(\d+)\s*::\s*(.*)$")
+# Bullets without ACE counters, e.g. AppWorld playbooks: "[shr-00001] content"
+_PLAIN_BULLET_RE = re.compile(r"^\[([a-z]{2,}-\d+)\]\s+(.*)$")
 
 
 # ---------------------------------------------------------------------------
@@ -53,6 +55,7 @@ class Bullet:
     helpful: int
     harmful: int
     content: str
+    has_counters: bool = True
 
 
 class PlaybookRuleSet:
@@ -77,12 +80,13 @@ class PlaybookRuleSet:
         for line in self.lines:
             stripped = line.strip()
             match = _BULLET_RE.match(stripped)
+            plain = None if match else _PLAIN_BULLET_RE.match(stripped)
             if stripped.startswith("#"):
                 section = stripped.lstrip("#").strip()
                 current = None
                 self.owner.append(None)
-            elif match:
-                bullet_id = match.group(1)
+            elif match or plain:
+                bullet_id = (match or plain).group(1)
                 if bullet_id in self.bullets:
                     # Duplicate ids are rare; keep the first and treat the rest
                     # as continuation lines so rendering stays lossless.
@@ -91,9 +95,10 @@ class PlaybookRuleSet:
                 self.bullets[bullet_id] = Bullet(
                     bullet_id=bullet_id,
                     section=section,
-                    helpful=int(match.group(2)),
-                    harmful=int(match.group(3)),
-                    content=match.group(4),
+                    helpful=int(match.group(2)) if match else 0,
+                    harmful=int(match.group(3)) if match else 0,
+                    content=match.group(4) if match else plain.group(2),
+                    has_counters=bool(match),
                 )
                 self.order.append(bullet_id)
                 current = bullet_id
@@ -128,7 +133,7 @@ class PlaybookRuleSet:
         """
         return [
             b.bullet_id for b in (self.bullets[i] for i in self.order)
-            if b.harmful > b.helpful or (b.helpful == 0 and b.harmful == 0)
+            if b.has_counters and (b.harmful > b.helpful or (b.helpful == 0 and b.harmful == 0))
         ]
 
 
@@ -250,17 +255,19 @@ class UCBRuleValuator:
         }
 
 
-def leave_out_reward(full_correct: Sequence[bool], sub_correct: Sequence[bool]) -> Tuple[float, float]:
+def leave_out_reward(full_scores: Sequence[float], sub_scores: Sequence[float]) -> Tuple[float, float]:
     """
     Grouped leave-out reward on a batch of questions.
 
-    ``delta`` is the mean accuracy drop caused by removing the group
-    (positive = the group was helping). Returns ``(reward, delta)`` with
-    ``reward = clip(0.5 + 0.5 * delta, 0, 1)`` as in RACE Eq. (4).
+    Scores are per-question values in [0, 1] (0/1 correctness, or partial
+    credit such as FiNER tag accuracy). ``delta`` is the mean score drop
+    caused by removing the group (positive = the group was helping). Returns
+    ``(reward, delta)`` with ``reward = clip(0.5 + 0.5 * delta, 0, 1)`` as in
+    RACE Eq. (4).
     """
-    if len(full_correct) != len(sub_correct) or not full_correct:
-        raise ValueError("full_correct and sub_correct must be non-empty and aligned")
-    delta = sum(int(f) - int(s) for f, s in zip(full_correct, sub_correct)) / len(full_correct)
+    if len(full_scores) != len(sub_scores) or not full_scores:
+        raise ValueError("full_scores and sub_scores must be non-empty and aligned")
+    delta = sum(float(f) - float(s) for f, s in zip(full_scores, sub_scores)) / len(full_scores)
     return min(1.0, max(0.0, 0.5 + 0.5 * delta)), delta
 
 
@@ -298,19 +305,20 @@ def select_prune_ids(
 
 
 def paired_bootstrap_ci(
-    treatment: Sequence[bool],
-    control: Sequence[bool],
+    treatment: Sequence[float],
+    control: Sequence[float],
     num_resamples: int = 10000,
     confidence: float = 0.95,
     seed: int = 42,
 ) -> Dict[str, float]:
     """
-    Paired bootstrap confidence interval for the accuracy difference
-    ``mean(treatment) - mean(control)`` over the same questions.
+    Paired bootstrap confidence interval for the mean score difference
+    ``mean(treatment) - mean(control)`` over the same questions. Scores may be
+    0/1 correctness or partial credit in [0, 1].
     """
     if len(treatment) != len(control) or not treatment:
         raise ValueError("treatment and control must be non-empty and aligned")
-    diffs = [int(t) - int(c) for t, c in zip(treatment, control)]
+    diffs = [float(t) - float(c) for t, c in zip(treatment, control)]
     n = len(diffs)
     rng = random.Random(seed)
     means = []

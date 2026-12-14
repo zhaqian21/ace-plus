@@ -80,6 +80,9 @@ def parse_args():
     p.add_argument("--api_provider", default="longcat",
                    choices=["sambanova", "together", "openai", "commonstack", "longcat"])
     p.add_argument("--model", required=True, help="Generator model name")
+    p.add_argument("--api_key_env", default=None,
+                   help="Read the API key from this environment variable (e.g. LONGCAT_API_KEY_FINER) "
+                        "so parallel runs can use different keys")
     p.add_argument("--playbook_path", required=True)
     p.add_argument("--save_path", required=True)
     p.add_argument("--val_data", nargs="*", default=None, help="Valuation pool JSONL file(s)")
@@ -103,6 +106,10 @@ def parse_args():
                    help="Maximum concurrent API requests (adaptive limiter upper bound)")
     p.add_argument("--min_workers", type=int, default=8,
                    help="Lower bound the adaptive limiter may shrink to on rate limits")
+    p.add_argument("--request_timeout", type=float, default=180.0,
+                   help="Per-request timeout in seconds; timed-out calls are retried")
+    p.add_argument("--no_warmup", action="store_true",
+                   help="Disable 1-call-per-playbook prefix-cache warmup before concurrent fan-out")
     p.add_argument("--max_tokens", type=int, default=4096)
     p.add_argument("--seed", type=int, default=42)
     return p.parse_args()
@@ -128,6 +135,20 @@ def _question_key(sample: Dict) -> str:
     return (sample.get("context") or "").strip()
 
 
+def score_sample(processor: DataProcessor, final_answer: str, target: str) -> float:
+    """
+    Per-question score in [0, 1].
+
+    FiNER: fraction of tags predicted correctly (its mean over questions is
+    the reported tag accuracy, since every question has the same number of
+    tags). Formula: 1.0 if correct else 0.0.
+    """
+    if processor.task_name == "finer":
+        correct, total = processor._finer_answer_is_correct(final_answer, target, return_counts=True)
+        return correct / total if total else 0.0
+    return 1.0 if processor.answer_is_correct(final_answer, target) else 0.0
+
+
 def build_pool(task: str, val_files: Sequence[str], exclude_files: Sequence[str], max_pool: int, seed: int):
     """Held-out valuation pool, deduplicated and disjoint from exclude files."""
     excluded = set()
@@ -145,17 +166,41 @@ def build_pool(task: str, val_files: Sequence[str], exclude_files: Sequence[str]
     return DataProcessor(task).process_task_data(raw)
 
 
+def split_warmup_items(todo: List[Tuple[Tuple[str, int, Dict, str], str, str]]) -> Tuple[List, List]:
+    """
+    Separate 1 warmup call per distinct playbook prefix (only when that prefix
+    has >= 2 pending calls) so the provider's prompt/KV cache is populated
+    before full-concurrency fan-out.
+    """
+    counts: Dict[str, int] = {}
+    for _, _, pb_h in todo:
+        counts[pb_h] = counts.get(pb_h, 0) + 1
+    seen = set()
+    warmup_items, rest = [], []
+    for item in todo:
+        pb_h = item[2]
+        if counts[pb_h] >= 2 and pb_h not in seen:
+            seen.add(pb_h)
+            warmup_items.append(item)
+        else:
+            rest.append(item)
+    return warmup_items, rest
+
+
 def evaluate_jobs(jobs: List[Tuple[str, int, Dict, str]], generator, processor, max_tokens, workers,
-                  cache: CallCache, limiter: AdaptiveConcurrencyLimiter = None) -> Dict[Tuple[str, int], bool]:
+                  cache: CallCache, limiter: AdaptiveConcurrencyLimiter = None,
+                  warmup: bool = True) -> Dict[Tuple[str, int], float]:
     """
     Evaluate (job_key, index, sample, playbook) tuples in parallel.
 
     Results already in ``cache`` are reused without an API call; every new
     result is written to the cache as soon as it finishes. Failed calls are
     retried once; a sample that still fails counts as wrong and is *not*
-    cached, so it is retried on the next run.
+    cached, so it is retried on the next run. When ``warmup`` is True, one
+    request per distinct playbook prefix is completed first to prime the
+    provider's prompt cache before fanning out the rest.
     """
-    results: Dict[Tuple[str, int], bool] = {}
+    results: Dict[Tuple[str, int], float] = {}
     pb_hashes: Dict[int, str] = {}
     todo = []
     for job in jobs:
@@ -166,35 +211,46 @@ def evaluate_jobs(jobs: List[Tuple[str, int, Dict, str]], generator, processor, 
         if cached is not None:
             results[(key, idx)] = cached
         else:
-            todo.append((job, ck))
+            todo.append((job, ck, pb_h))
     if len(todo) < len(jobs):
         print(f"  [cache] reused {len(jobs) - len(todo)}/{len(jobs)} results, {len(todo)} calls to run")
     if not todo:
         return results
 
     def run(item):
-        (key, idx, sample, playbook), ck = item
+        (key, idx, sample, playbook), ck, _ = item
         args = (idx, sample, generator, playbook, max_tokens, None, False)
         for _ in range(2):
             res, err = evaluate_single_test_sample(args, processor)
             if res is not None:
-                ok = bool(res["is_correct"])
-                cache.put(ck, ok)
-                return (key, idx), ok
+                score = score_sample(processor, res["final_answer"], res["target"])
+                cache.put(ck, score)
+                return (key, idx), score
             print(err)
-        return (key, idx), False
+        return (key, idx), 0.0
 
+    batches = [todo]
+    if warmup:
+        warm, rest = split_warmup_items(todo)
+        if warm and rest:
+            print(f"  [warmup] priming prefix cache with {len(warm)} call(s) before {len(rest)} concurrent calls")
+            batches = [warm, rest]
+
+    done_total = 0
+    total_todo = len(todo)
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        futures = [ex.submit(run, item) for item in todo]
-        for done, fut in enumerate(as_completed(futures), 1):
-            k, ok = fut.result()
-            results[k] = ok
-            if done % 100 == 0:
-                extra = ""
-                if limiter is not None:
-                    s = limiter.snapshot()
-                    extra = f" (concurrency={s['limit']}, rate_limited={s['rate_limited']})"
-                print(f"  ... {done}/{len(todo)} calls done{extra}")
+        for batch in batches:
+            futures = [ex.submit(run, item) for item in batch]
+            for fut in as_completed(futures):
+                k, ok = fut.result()
+                results[k] = ok
+                done_total += 1
+                if done_total % 100 == 0:
+                    extra = ""
+                    if limiter is not None:
+                        s = limiter.snapshot()
+                        extra = f" (concurrency={s['limit']}, rate_limited={s['rate_limited']})"
+                    print(f"  ... {done_total}/{total_todo} calls done{extra}")
     return results
 
 
@@ -202,21 +258,22 @@ def evaluate_jobs(jobs: List[Tuple[str, int, Dict, str]], generator, processor, 
 # Phases
 # ---------------------------------------------------------------------------
 
-def phase_full_baseline(save, pool, playbook, generator, processor, args, cache, limiter) -> List[bool]:
+def phase_full_baseline(save, pool, playbook, generator, processor, args, cache, limiter) -> List[float]:
     path = os.path.join(save, "valuation_full_baseline.json")
     if os.path.exists(path):
         cached = _load(path)
         if cached.get("pool_size") == len(pool):
             print(f"[baseline] loaded cached full baseline ({cached['accuracy']:.4f})")
-            return cached["correct"]
+            return [float(x) for x in cached.get("scores", cached.get("correct"))]
     print(f"[baseline] full playbook on {len(pool)} pool questions")
     res = evaluate_jobs([("full", i, s, playbook) for i, s in enumerate(pool)],
-                        generator, processor, args.max_tokens, args.workers, cache, limiter)
-    correct = [res[("full", i)] for i in range(len(pool))]
-    acc = sum(correct) / len(correct)
-    _dump(path, {"pool_size": len(pool), "accuracy": acc, "correct": correct})
-    print(f"[baseline] pool accuracy = {acc:.4f}")
-    return correct
+                        generator, processor, args.max_tokens, args.workers, cache, limiter,
+                        warmup=not args.no_warmup)
+    scores = [res[("full", i)] for i in range(len(pool))]
+    acc = sum(scores) / len(scores)
+    _dump(path, {"pool_size": len(pool), "accuracy": acc, "scores": scores})
+    print(f"[baseline] pool score = {acc:.4f}")
+    return scores
 
 
 def _wave_plan(save, wave, valuator, group_size, pool_size, args):
@@ -274,7 +331,8 @@ def phase_valuation(save, pool, full_correct, ruleset, generator, processor, arg
         for g, group, batch in probes:
             sub_playbook = ruleset.render(exclude=group)
             jobs.extend((f"w{wave}g{g}", i, pool[i], sub_playbook) for i in batch)
-        res = evaluate_jobs(jobs, generator, processor, args.max_tokens, args.workers, cache, limiter)
+        res = evaluate_jobs(jobs, generator, processor, args.max_tokens, args.workers, cache, limiter,
+                            warmup=not args.no_warmup)
 
         with open(log_path, "a", encoding="utf-8") as f:
             for g, group, batch in probes:
@@ -325,15 +383,15 @@ def phase_build_variants(save, ruleset, valuator, args) -> Dict[str, Dict]:
 def phase_test(save, test, variants, generator, processor, args, cache, limiter) -> Dict:
     cache_dir = os.path.join(save, "test_results")
     os.makedirs(cache_dir, exist_ok=True)
-    per_item: Dict[str, List[bool]] = {}
+    per_item: Dict[str, List[float]] = {}
     pending = []
     for name, v in variants.items():
         path = os.path.join(cache_dir, f"{name}.json")
         if os.path.exists(path):
             cached = _load(path)
             if cached.get("n") == len(test) and cached.get("tokens") == v["tokens"]:
-                per_item[name] = cached["correct"]
-                print(f"[test] loaded cached {name}: {sum(cached['correct'])}/{len(test)}")
+                per_item[name] = [float(x) for x in cached.get("scores", cached.get("correct"))]
+                print(f"[test] loaded cached {name}: score {sum(per_item[name]):.1f}/{len(test)}")
                 continue
         pending.append(name)
 
@@ -342,25 +400,30 @@ def phase_test(save, test, variants, generator, processor, args, cache, limiter)
         # finishes, and the call cache covers partially finished variants.
         jobs = [(name, i, s, variants[name]["text"]) for i, s in enumerate(test)]
         print(f"[test] evaluating {name} on {len(test)} questions")
-        res = evaluate_jobs(jobs, generator, processor, args.max_tokens, args.workers, cache, limiter)
-        correct = [res[(name, i)] for i in range(len(test))]
-        per_item[name] = correct
+        res = evaluate_jobs(jobs, generator, processor, args.max_tokens, args.workers, cache, limiter,
+                            warmup=not args.no_warmup)
+        scores = [res[(name, i)] for i in range(len(test))]
+        per_item[name] = scores
         _dump(os.path.join(cache_dir, f"{name}.json"),
-              {"n": len(test), "tokens": variants[name]["tokens"], "correct": correct})
+              {"n": len(test), "tokens": variants[name]["tokens"], "scores": scores})
 
     summary = {"n_test": len(test), "variants": {}}
     full_tokens = variants["full"]["tokens"] if "full" in variants else None
     for name, v in variants.items():
-        correct = per_item[name]
+        scores = per_item[name]
+        exact = [1.0 if s >= 1.0 else 0.0 for s in scores]
         entry = {
-            "accuracy": sum(correct) / len(correct),
-            "correct": sum(correct),
+            "accuracy": sum(scores) / len(scores),
+            "exact_match": sum(exact) / len(exact),
+            "exact_count": int(sum(exact)),
             "num_rules": v["num_rules"],
             "tokens": v["tokens"],
             "token_reduction_vs_full": (1 - v["tokens"] / full_tokens) if full_tokens else None,
         }
         if "full" in per_item and name != "full":
-            entry["vs_full"] = paired_bootstrap_ci(correct, per_item["full"], seed=args.seed)
+            entry["vs_full"] = paired_bootstrap_ci(scores, per_item["full"], seed=args.seed)
+            full_exact = [1.0 if s >= 1.0 else 0.0 for s in per_item["full"]]
+            entry["exact_vs_full"] = paired_bootstrap_ci(exact, full_exact, seed=args.seed)
         summary["variants"][name] = entry
     return summary
 
@@ -368,30 +431,34 @@ def phase_test(save, test, variants, generator, processor, args, cache, limiter)
 def write_report(save, summary, meta) -> None:
     summary = {**meta, **summary}
     _dump(os.path.join(save, "summary.json"), summary)
+    score_name = "TagAcc" if meta["task_name"] == "finer" else "Accuracy"
     lines = [
         f"# Counterfactual pruning: {meta['task_name']} / {meta['model']}",
         "",
         f"- Playbook: `{meta['playbook_path']}` ({meta['num_rules']} rules)",
-        f"- Valuation pool: {meta['pool_size']} held-out questions, full-playbook accuracy {meta['pool_full_acc']:.2%}",
+        f"- Valuation pool: {meta['pool_size']} held-out questions, full-playbook score {meta['pool_full_acc']:.2%}",
         f"- Valuation: {meta['waves']} waves x {meta['groups_per_wave']} groups x {meta['batch_per_group']} questions, "
         f"group size {meta['group_size']}, beta={meta['beta']}, alpha={meta['alpha']}",
         f"- Test: {summary['n_test']} questions; CI = paired bootstrap 95% vs. full",
         "",
-        "| Variant | Rules | Tokens | Token change | Accuracy | Diff vs full | 95% CI | W/L |",
-        "| :--- | ---: | ---: | ---: | ---: | ---: | :---: | :---: |",
+        f"| Variant | Rules | Tokens | Token change | {score_name} | Diff vs full | 95% CI | W/L | Exact match | Exact diff [95% CI] |",
+        "| :--- | ---: | ---: | ---: | ---: | ---: | :---: | :---: | ---: | :---: |",
     ]
     for name, e in summary["variants"].items():
         red = e["token_reduction_vs_full"]
         tok_change = "-" if red is None or name == "full" else f"-{red:.1%}"
         if "vs_full" in e:
             v = e["vs_full"]
-            diff = f"{v['diff'] * 100:+.1f}"
-            ci = f"[{v['ci_low'] * 100:+.1f}, {v['ci_high'] * 100:+.1f}]"
+            diff = f"{v['diff'] * 100:+.2f}"
+            ci = f"[{v['ci_low'] * 100:+.2f}, {v['ci_high'] * 100:+.2f}]"
             wl = f"{v['wins']}/{v['losses']}"
+            x = e["exact_vs_full"]
+            ex_diff = f"{x['diff'] * 100:+.1f} [{x['ci_low'] * 100:+.1f}, {x['ci_high'] * 100:+.1f}]"
         else:
-            diff, ci, wl = "-", "-", "-"
+            diff, ci, wl, ex_diff = "-", "-", "-", "-"
         lines.append(f"| {name} | {e['num_rules']} | {e['tokens']} | {tok_change} | "
-                     f"{e['accuracy']:.2%} ({e['correct']}) | {diff} | {ci} | {wl} |")
+                     f"{e['accuracy']:.2%} | {diff} | {ci} | {wl} | "
+                     f"{e['exact_match']:.2%} ({e['exact_count']}) | {ex_diff} |")
     with open(os.path.join(save, "summary.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print("\n".join(lines))
@@ -414,21 +481,31 @@ def main():
     pool = build_pool(args.task_name, val_files, exclude_files, args.max_pool, args.seed)
     print(f"Valuation pool: {len(pool)} held-out questions")
 
+    if args.api_key_env:
+        key = os.getenv(args.api_key_env, "")
+        if not key:
+            raise ValueError(f"Environment variable {args.api_key_env} is empty or missing")
+        # initialize_clients reads the provider's default variable (e.g. LONGCAT_API_KEY).
+        default_var = {"longcat": "LONGCAT_API_KEY", "openai": "OPENAI_API_KEY",
+                       "sambanova": "SAMBANOVA_API_KEY", "together": "TOGETHER_API_KEY",
+                       "commonstack": "COMMONSTACK_API_KEY"}[args.api_provider]
+        os.environ[default_var] = key
+        print(f"Using API key from {args.api_key_env}")
     client, _, _ = initialize_clients(args.api_provider)
     limiter = AdaptiveConcurrencyLimiter(max_limit=args.workers, min_limit=args.min_workers)
-    generator = Generator(RateLimitAwareClient(client, limiter), args.api_provider, args.model,
-                          max_tokens=args.max_tokens)
+    generator = Generator(RateLimitAwareClient(client, limiter, request_timeout=args.request_timeout),
+                          args.api_provider, args.model, max_tokens=args.max_tokens)
     cache = CallCache(os.path.join(args.save_path, "call_cache.jsonl"))
     print(f"Call cache: {len(cache)} results loaded; max concurrency {args.workers}")
 
-    full_correct = phase_full_baseline(args.save_path, pool, ruleset.text, generator, processor, args, cache, limiter)
-    valuator = phase_valuation(args.save_path, pool, full_correct, ruleset, generator, processor, args, cache, limiter)
+    full_scores = phase_full_baseline(args.save_path, pool, ruleset.text, generator, processor, args, cache, limiter)
+    valuator = phase_valuation(args.save_path, pool, full_scores, ruleset, generator, processor, args, cache, limiter)
     variants = phase_build_variants(args.save_path, ruleset, valuator, args)
 
     meta = {
         "task_name": args.task_name, "model": args.model, "api_provider": args.api_provider,
         "playbook_path": args.playbook_path, "num_rules": len(ruleset.bullet_ids),
-        "pool_size": len(pool), "pool_full_acc": sum(full_correct) / len(full_correct),
+        "pool_size": len(pool), "pool_full_acc": sum(full_scores) / len(full_scores),
         "waves": args.waves, "groups_per_wave": args.groups_per_wave,
         "batch_per_group": args.batch_per_group,
         "group_size": args.group_size or UCBRuleValuator.default_group_size(len(ruleset.bullet_ids)),
