@@ -5,5 +5,14 @@ __pycache__/
 */__pycache__/
 results/**/detailed_llm_logs/
 results/**/problematic_requests/
+results/**/call_cache.jsonl
+results/**/run*.log
+results/**/run*.err
 results/val_sweep_*/*/*.json
 results/smoke_*/
+# Legacy flat local run directories (curated lightweight copies live in results/finance/)
+results/gpt6_luna_*/
+results/longcat_*/
+results/finance_qwen3_14b/
+results/finance_qwen38_27b/
+results/finer_441_retrieval_semantic_k5/

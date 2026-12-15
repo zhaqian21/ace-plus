@@ -1,0 +1,974 @@
+[
+  {
+    "name": "formula_base",
+    "elapsed_s": 309,
+    "rc": 0,
+    "result_file": "/content/ace/results/finance_qwen38_27b/formula/01_base/ace_run_20261213_095109_formula_eval_only/final_results.json",
+    "test_results": {
+      "accuracy": 0.655,
+      "correct": 131,
+      "total": 200,
+      "no_answer": 10
+    }
+  },
+  {
+    "name": "formula_offline_full",
+    "elapsed_s": 10431,
+    "rc": 0,
+    "result_file": "/content/ace/results/finance_qwen38_27b/formula/02_offline_full/ace_run_20261213_095619_formula_offline/final_results.json",
+    "final_test_results": {
+      "accuracy": 0.865,
+      "correct": 173,
+      "total": 200,
+      "no_answer": 6
+    }
+  },
+  {
+    "name": "formula_offline_pr2",
+    "elapsed_s": 280,
+    "rc": 0,
+    "result_file": "/content/ace/results/finance_qwen38_27b/formula/03_offline_pr2_sem_k5/ace_run_20261213_125012_formula_eval_only/final_results.json",
+    "test_results": {
+      "accuracy": 0.77,
+      "correct": 154,
+      "total": 200,
+      "no_answer": 13
+    }
+  },
+  {
+    "name": "formula_offline_pr3",
+    "elapsed_s": 278,
+    "rc": 0,
+    "result_file": "/content/ace/results/finance_qwen38_27b/formula/04_offline_pr3_adaptive/ace_run_20261213_125012_formula_eval_only/final_results.json",
+    "test_results": {
+      "accuracy": 0.83,
+      "correct": 166,
+      "total": 200,
+      "no_answer": 8
+    }
+  },
+  {
+    "name": "finer_base",
+    "elapsed_s": 509,
+    "rc": 0,
+    "result_file": "/content/ace/results/finance_qwen38_27b/finer/01_base/ace_run_20261213_095109_finer_eval_only/final_results.json",
+    "test_results": {
+      "accuracy": 0.7171201814058957,
+      "correct": 177,
+      "total": 441,
+      "no_answer": 20
+    }
+  },
+  {
+    "name": "finer_offline_full",
+    "elapsed_s": 5877,
+    "rc": 0,
+    "result_file": "/content/ace/results/finance_qwen38_27b/finer/02_offline_full/ace_run_20261213_095938_finer_offline/final_results.json",
+    "final_test_results": {
+      "accuracy": 0.7743764172335601,
+      "correct": 213,
+      "total": 441,
+      "no_answer": 9
+    }
+  },
+  {
+    "name": "finer_offline_pr2",
+    "elapsed_s": 802,
+    "rc": 0,
+    "result_file": "/content/ace/results/finance_qwen38_27b/finer/03_offline_pr2_hyb_k5/ace_run_20261213_113736_finer_eval_only/final_results.json",
+    "test_results": {
+      "accuracy": 0.7097505668934241,
+      "correct": 177,
+      "total": 441,
+      "no_answer": 16
+    }
+  },
+  {
+    "name": "finer_offline_pr3",
+    "elapsed_s": 800,
+    "rc": 0,
+    "result_file": "/content/ace/results/finance_qwen38_27b/finer/04_offline_pr3_adaptive/ace_run_20261213_113736_finer_eval_only/final_results.json",
+    "test_results": {
+      "accuracy": 0.7205215419501134,
+      "correct": 192,
+      "total": 441,
+      "no_answer": 15
+    }
+  },
+  {
+    "name": "formula_online_full",
+    "elapsed_s": 7925,
+    "rc": 0,
+    "result_file": "/content/ace/results/finance_qwen38_27b/formula/05_online_full/ace_run_20261213_125452_formula_online/test_results.json",
+    "test_accuracy": 0.745,
+    "test_results": {
+      "accuracy": 0.745,
+      "correct": 149,
+      "total": 200,
+      "window_results": [
+        {
+          "window": 1,
+          "start_idx": 0,
+          "end_idx": 20,
+          "window_accuracy": 0.6,
+          "window_correct": 12,
+          "window_total": 20
+        },
+        {
+          "window": 2,
+          "start_idx": 20,
+          "end_idx": 40,
+          "window_accuracy": 0.75,
+          "window_correct": 15,
+          "window_total": 20
+        },
+        {
+          "window": 3,
+          "start_idx": 40,
+          "end_idx": 60,
+          "window_accuracy": 0.7,
+          "window_correct": 14,
+          "window_total": 20
+        },
+        {
+          "window": 4,
+          "start_idx": 60,
+          "end_idx": 80,
+          "window_accuracy": 0.75,
+          "window_correct": 15,
+          "window_total": 20
+        },
+        {
+          "window": 5,
+          "start_idx": 80,
+          "end_idx": 100,
+          "window_accuracy": 0.8,
+          "window_correct": 16,
+          "window_total": 20
+        },
+        {
+          "window": 6,
+          "start_idx": 100,
+          "end_idx": 120,
+          "window_accuracy": 0.9,
+          "window_correct": 18,
+          "window_total": 20
+        },
+        {
+          "window": 7,
+          "start_idx": 120,
+          "end_idx": 140,
+          "window_accuracy": 0.8,
+          "window_correct": 16,
+          "window_total": 20
+        },
+        {
+          "window": 8,
+          "start_idx": 140,
+          "end_idx": 160,
+          "window_accuracy": 0.6,
+          "window_correct": 12,
+          "window_total": 20
+        },
+        {
+          "window": 9,
+          "start_idx": 160,
+          "end_idx": 180,
+          "window_accuracy": 0.75,
+          "window_correct": 15,
+          "window_total": 20
+        },
+        {
+          "window": 10,
+          "start_idx": 180,
+          "end_idx": 200,
+          "window_accuracy": 0.8,
+          "window_correct": 16,
+          "window_total": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "formula_online_pr2",
+    "elapsed_s": 7778,
+    "rc": 0,
+    "result_file": "/content/ace/results/finance_qwen38_27b/formula/06_online_pr2_sem_k5/ace_run_20261213_125453_formula_online/test_results.json",
+    "test_accuracy": 0.755,
+    "test_results": {
+      "accuracy": 0.755,
+      "correct": 151,
+      "total": 200,
+      "window_results": [
+        {
+          "window": 1,
+          "start_idx": 0,
+          "end_idx": 20,
+          "window_accuracy": 0.55,
+          "window_correct": 11,
+          "window_total": 20
+        },
+        {
+          "window": 2,
+          "start_idx": 20,
+          "end_idx": 40,
+          "window_accuracy": 0.8,
+          "window_correct": 16,
+          "window_total": 20
+        },
+        {
+          "window": 3,
+          "start_idx": 40,
+          "end_idx": 60,
+          "window_accuracy": 0.75,
+          "window_correct": 15,
+          "window_total": 20
+        },
+        {
+          "window": 4,
+          "start_idx": 60,
+          "end_idx": 80,
+          "window_accuracy": 0.8,
+          "window_correct": 16,
+          "window_total": 20
+        },
+        {
+          "window": 5,
+          "start_idx": 80,
+          "end_idx": 100,
+          "window_accuracy": 0.8,
+          "window_correct": 16,
+          "window_total": 20
+        },
+        {
+          "window": 6,
+          "start_idx": 100,
+          "end_idx": 120,
+          "window_accuracy": 0.85,
+          "window_correct": 17,
+          "window_total": 20
+        },
+        {
+          "window": 7,
+          "start_idx": 120,
+          "end_idx": 140,
+          "window_accuracy": 0.85,
+          "window_correct": 17,
+          "window_total": 20
+        },
+        {
+          "window": 8,
+          "start_idx": 140,
+          "end_idx": 160,
+          "window_accuracy": 0.7,
+          "window_correct": 14,
+          "window_total": 20
+        },
+        {
+          "window": 9,
+          "start_idx": 160,
+          "end_idx": 180,
+          "window_accuracy": 0.7,
+          "window_correct": 14,
+          "window_total": 20
+        },
+        {
+          "window": 10,
+          "start_idx": 180,
+          "end_idx": 200,
+          "window_accuracy": 0.75,
+          "window_correct": 15,
+          "window_total": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "formula_online_pr3",
+    "elapsed_s": 7453,
+    "rc": 0,
+    "result_file": "/content/ace/results/finance_qwen38_27b/formula/07_online_pr3_adaptive/ace_run_20261213_125453_formula_online/test_results.json",
+    "test_accuracy": 0.765,
+    "test_results": {
+      "accuracy": 0.765,
+      "correct": 153,
+      "total": 200,
+      "window_results": [
+        {
+          "window": 1,
+          "start_idx": 0,
+          "end_idx": 20,
+          "window_accuracy": 0.55,
+          "window_correct": 11,
+          "window_total": 20
+        },
+        {
+          "window": 2,
+          "start_idx": 20,
+          "end_idx": 40,
+          "window_accuracy": 0.7,
+          "window_correct": 14,
+          "window_total": 20
+        },
+        {
+          "window": 3,
+          "start_idx": 40,
+          "end_idx": 60,
+          "window_accuracy": 0.75,
+          "window_correct": 15,
+          "window_total": 20
+        },
+        {
+          "window": 4,
+          "start_idx": 60,
+          "end_idx": 80,
+          "window_accuracy": 0.85,
+          "window_correct": 17,
+          "window_total": 20
+        },
+        {
+          "window": 5,
+          "start_idx": 80,
+          "end_idx": 100,
+          "window_accuracy": 0.8,
+          "window_correct": 16,
+          "window_total": 20
+        },
+        {
+          "window": 6,
+          "start_idx": 100,
+          "end_idx": 120,
+          "window_accuracy": 0.85,
+          "window_correct": 17,
+          "window_total": 20
+        },
+        {
+          "window": 7,
+          "start_idx": 120,
+          "end_idx": 140,
+          "window_accuracy": 0.9,
+          "window_correct": 18,
+          "window_total": 20
+        },
+        {
+          "window": 8,
+          "start_idx": 140,
+          "end_idx": 160,
+          "window_accuracy": 0.75,
+          "window_correct": 15,
+          "window_total": 20
+        },
+        {
+          "window": 9,
+          "start_idx": 160,
+          "end_idx": 180,
+          "window_accuracy": 0.65,
+          "window_correct": 13,
+          "window_total": 20
+        },
+        {
+          "window": 10,
+          "start_idx": 180,
+          "end_idx": 200,
+          "window_accuracy": 0.85,
+          "window_correct": 17,
+          "window_total": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "finer_online_full",
+    "elapsed_s": 14083,
+    "rc": 0,
+    "result_file": "/content/ace/results/finance_qwen38_27b/finer/05_online_full/ace_run_20261213_125452_finer_online/test_results.json",
+    "test_accuracy": 0.764172335600907,
+    "test_results": {
+      "accuracy": 0.764172335600907,
+      "correct": 216,
+      "total": 441,
+      "window_results": [
+        {
+          "window": 1,
+          "start_idx": 0,
+          "end_idx": 20,
+          "window_accuracy": 0.7375,
+          "window_correct": 10,
+          "window_total": 20
+        },
+        {
+          "window": 2,
+          "start_idx": 20,
+          "end_idx": 40,
+          "window_accuracy": 0.7875,
+          "window_correct": 12,
+          "window_total": 20
+        },
+        {
+          "window": 3,
+          "start_idx": 40,
+          "end_idx": 60,
+          "window_accuracy": 0.75,
+          "window_correct": 11,
+          "window_total": 20
+        },
+        {
+          "window": 4,
+          "start_idx": 60,
+          "end_idx": 80,
+          "window_accuracy": 0.85,
+          "window_correct": 12,
+          "window_total": 20
+        },
+        {
+          "window": 5,
+          "start_idx": 80,
+          "end_idx": 100,
+          "window_accuracy": 0.75,
+          "window_correct": 10,
+          "window_total": 20
+        },
+        {
+          "window": 6,
+          "start_idx": 100,
+          "end_idx": 120,
+          "window_accuracy": 0.7375,
+          "window_correct": 9,
+          "window_total": 20
+        },
+        {
+          "window": 7,
+          "start_idx": 120,
+          "end_idx": 140,
+          "window_accuracy": 0.7,
+          "window_correct": 9,
+          "window_total": 20
+        },
+        {
+          "window": 8,
+          "start_idx": 140,
+          "end_idx": 160,
+          "window_accuracy": 0.6875,
+          "window_correct": 10,
+          "window_total": 20
+        },
+        {
+          "window": 9,
+          "start_idx": 160,
+          "end_idx": 180,
+          "window_accuracy": 0.7875,
+          "window_correct": 10,
+          "window_total": 20
+        },
+        {
+          "window": 10,
+          "start_idx": 180,
+          "end_idx": 200,
+          "window_accuracy": 0.8,
+          "window_correct": 13,
+          "window_total": 20
+        },
+        {
+          "window": 11,
+          "start_idx": 200,
+          "end_idx": 220,
+          "window_accuracy": 0.825,
+          "window_correct": 11,
+          "window_total": 20
+        },
+        {
+          "window": 12,
+          "start_idx": 220,
+          "end_idx": 240,
+          "window_accuracy": 0.75,
+          "window_correct": 6,
+          "window_total": 20
+        },
+        {
+          "window": 13,
+          "start_idx": 240,
+          "end_idx": 260,
+          "window_accuracy": 0.6625,
+          "window_correct": 7,
+          "window_total": 20
+        },
+        {
+          "window": 14,
+          "start_idx": 260,
+          "end_idx": 280,
+          "window_accuracy": 0.8125,
+          "window_correct": 12,
+          "window_total": 20
+        },
+        {
+          "window": 15,
+          "start_idx": 280,
+          "end_idx": 300,
+          "window_accuracy": 0.8,
+          "window_correct": 10,
+          "window_total": 20
+        },
+        {
+          "window": 16,
+          "start_idx": 300,
+          "end_idx": 320,
+          "window_accuracy": 0.8125,
+          "window_correct": 11,
+          "window_total": 20
+        },
+        {
+          "window": 17,
+          "start_idx": 320,
+          "end_idx": 340,
+          "window_accuracy": 0.75,
+          "window_correct": 8,
+          "window_total": 20
+        },
+        {
+          "window": 18,
+          "start_idx": 340,
+          "end_idx": 360,
+          "window_accuracy": 0.825,
+          "window_correct": 10,
+          "window_total": 20
+        },
+        {
+          "window": 19,
+          "start_idx": 360,
+          "end_idx": 380,
+          "window_accuracy": 0.625,
+          "window_correct": 5,
+          "window_total": 20
+        },
+        {
+          "window": 20,
+          "start_idx": 380,
+          "end_idx": 400,
+          "window_accuracy": 0.725,
+          "window_correct": 7,
+          "window_total": 20
+        },
+        {
+          "window": 21,
+          "start_idx": 400,
+          "end_idx": 420,
+          "window_accuracy": 0.8125,
+          "window_correct": 9,
+          "window_total": 20
+        },
+        {
+          "window": 22,
+          "start_idx": 420,
+          "end_idx": 440,
+          "window_accuracy": 0.8625,
+          "window_correct": 14,
+          "window_total": 20
+        },
+        {
+          "window": 23,
+          "start_idx": 440,
+          "end_idx": 441,
+          "window_accuracy": 0.0,
+          "window_correct": 0,
+          "window_total": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "finer_online_pr2",
+    "elapsed_s": 14592,
+    "rc": 0,
+    "result_file": "/content/ace/results/finance_qwen38_27b/finer/06_online_pr2_hyb_k5/ace_run_20261213_125453_finer_online/test_results.json",
+    "test_accuracy": 0.7341269841269841,
+    "test_results": {
+      "accuracy": 0.7341269841269841,
+      "correct": 194,
+      "total": 441,
+      "window_results": [
+        {
+          "window": 1,
+          "start_idx": 0,
+          "end_idx": 20,
+          "window_accuracy": 0.7375,
+          "window_correct": 10,
+          "window_total": 20
+        },
+        {
+          "window": 2,
+          "start_idx": 20,
+          "end_idx": 40,
+          "window_accuracy": 0.7,
+          "window_correct": 9,
+          "window_total": 20
+        },
+        {
+          "window": 3,
+          "start_idx": 40,
+          "end_idx": 60,
+          "window_accuracy": 0.7625,
+          "window_correct": 11,
+          "window_total": 20
+        },
+        {
+          "window": 4,
+          "start_idx": 60,
+          "end_idx": 80,
+          "window_accuracy": 0.825,
+          "window_correct": 11,
+          "window_total": 20
+        },
+        {
+          "window": 5,
+          "start_idx": 80,
+          "end_idx": 100,
+          "window_accuracy": 0.55,
+          "window_correct": 4,
+          "window_total": 20
+        },
+        {
+          "window": 6,
+          "start_idx": 100,
+          "end_idx": 120,
+          "window_accuracy": 0.775,
+          "window_correct": 9,
+          "window_total": 20
+        },
+        {
+          "window": 7,
+          "start_idx": 120,
+          "end_idx": 140,
+          "window_accuracy": 0.575,
+          "window_correct": 6,
+          "window_total": 20
+        },
+        {
+          "window": 8,
+          "start_idx": 140,
+          "end_idx": 160,
+          "window_accuracy": 0.675,
+          "window_correct": 7,
+          "window_total": 20
+        },
+        {
+          "window": 9,
+          "start_idx": 160,
+          "end_idx": 180,
+          "window_accuracy": 0.825,
+          "window_correct": 10,
+          "window_total": 20
+        },
+        {
+          "window": 10,
+          "start_idx": 180,
+          "end_idx": 200,
+          "window_accuracy": 0.825,
+          "window_correct": 13,
+          "window_total": 20
+        },
+        {
+          "window": 11,
+          "start_idx": 200,
+          "end_idx": 220,
+          "window_accuracy": 0.7375,
+          "window_correct": 7,
+          "window_total": 20
+        },
+        {
+          "window": 12,
+          "start_idx": 220,
+          "end_idx": 240,
+          "window_accuracy": 0.8,
+          "window_correct": 9,
+          "window_total": 20
+        },
+        {
+          "window": 13,
+          "start_idx": 240,
+          "end_idx": 260,
+          "window_accuracy": 0.65,
+          "window_correct": 6,
+          "window_total": 20
+        },
+        {
+          "window": 14,
+          "start_idx": 260,
+          "end_idx": 280,
+          "window_accuracy": 0.7875,
+          "window_correct": 12,
+          "window_total": 20
+        },
+        {
+          "window": 15,
+          "start_idx": 280,
+          "end_idx": 300,
+          "window_accuracy": 0.775,
+          "window_correct": 9,
+          "window_total": 20
+        },
+        {
+          "window": 16,
+          "start_idx": 300,
+          "end_idx": 320,
+          "window_accuracy": 0.8,
+          "window_correct": 10,
+          "window_total": 20
+        },
+        {
+          "window": 17,
+          "start_idx": 320,
+          "end_idx": 340,
+          "window_accuracy": 0.75,
+          "window_correct": 10,
+          "window_total": 20
+        },
+        {
+          "window": 18,
+          "start_idx": 340,
+          "end_idx": 360,
+          "window_accuracy": 0.75,
+          "window_correct": 10,
+          "window_total": 20
+        },
+        {
+          "window": 19,
+          "start_idx": 360,
+          "end_idx": 380,
+          "window_accuracy": 0.6875,
+          "window_correct": 7,
+          "window_total": 20
+        },
+        {
+          "window": 20,
+          "start_idx": 380,
+          "end_idx": 400,
+          "window_accuracy": 0.7125,
+          "window_correct": 7,
+          "window_total": 20
+        },
+        {
+          "window": 21,
+          "start_idx": 400,
+          "end_idx": 420,
+          "window_accuracy": 0.75,
+          "window_correct": 9,
+          "window_total": 20
+        },
+        {
+          "window": 22,
+          "start_idx": 420,
+          "end_idx": 440,
+          "window_accuracy": 0.725,
+          "window_correct": 8,
+          "window_total": 20
+        },
+        {
+          "window": 23,
+          "start_idx": 440,
+          "end_idx": 441,
+          "window_accuracy": 0.25,
+          "window_correct": 0,
+          "window_total": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "finer_online_pr3",
+    "elapsed_s": 14795,
+    "rc": 0,
+    "result_file": "/content/ace/results/finance_qwen38_27b/finer/07_online_pr3_adaptive/ace_run_20261213_125453_finer_online/test_results.json",
+    "test_accuracy": 0.7091836734693877,
+    "test_results": {
+      "accuracy": 0.7091836734693877,
+      "correct": 179,
+      "total": 441,
+      "window_results": [
+        {
+          "window": 1,
+          "start_idx": 0,
+          "end_idx": 20,
+          "window_accuracy": 0.6875,
+          "window_correct": 9,
+          "window_total": 20
+        },
+        {
+          "window": 2,
+          "start_idx": 20,
+          "end_idx": 40,
+          "window_accuracy": 0.7875,
+          "window_correct": 11,
+          "window_total": 20
+        },
+        {
+          "window": 3,
+          "start_idx": 40,
+          "end_idx": 60,
+          "window_accuracy": 0.75,
+          "window_correct": 9,
+          "window_total": 20
+        },
+        {
+          "window": 4,
+          "start_idx": 60,
+          "end_idx": 80,
+          "window_accuracy": 0.7,
+          "window_correct": 7,
+          "window_total": 20
+        },
+        {
+          "window": 5,
+          "start_idx": 80,
+          "end_idx": 100,
+          "window_accuracy": 0.5625,
+          "window_correct": 5,
+          "window_total": 20
+        },
+        {
+          "window": 6,
+          "start_idx": 100,
+          "end_idx": 120,
+          "window_accuracy": 0.725,
+          "window_correct": 9,
+          "window_total": 20
+        },
+        {
+          "window": 7,
+          "start_idx": 120,
+          "end_idx": 140,
+          "window_accuracy": 0.6,
+          "window_correct": 4,
+          "window_total": 20
+        },
+        {
+          "window": 8,
+          "start_idx": 140,
+          "end_idx": 160,
+          "window_accuracy": 0.6125,
+          "window_correct": 5,
+          "window_total": 20
+        },
+        {
+          "window": 9,
+          "start_idx": 160,
+          "end_idx": 180,
+          "window_accuracy": 0.8125,
+          "window_correct": 9,
+          "window_total": 20
+        },
+        {
+          "window": 10,
+          "start_idx": 180,
+          "end_idx": 200,
+          "window_accuracy": 0.7625,
+          "window_correct": 11,
+          "window_total": 20
+        },
+        {
+          "window": 11,
+          "start_idx": 200,
+          "end_idx": 220,
+          "window_accuracy": 0.7625,
+          "window_correct": 11,
+          "window_total": 20
+        },
+        {
+          "window": 12,
+          "start_idx": 220,
+          "end_idx": 240,
+          "window_accuracy": 0.6625,
+          "window_correct": 5,
+          "window_total": 20
+        },
+        {
+          "window": 13,
+          "start_idx": 240,
+          "end_idx": 260,
+          "window_accuracy": 0.725,
+          "window_correct": 6,
+          "window_total": 20
+        },
+        {
+          "window": 14,
+          "start_idx": 260,
+          "end_idx": 280,
+          "window_accuracy": 0.6875,
+          "window_correct": 9,
+          "window_total": 20
+        },
+        {
+          "window": 15,
+          "start_idx": 280,
+          "end_idx": 300,
+          "window_accuracy": 0.7875,
+          "window_correct": 10,
+          "window_total": 20
+        },
+        {
+          "window": 16,
+          "start_idx": 300,
+          "end_idx": 320,
+          "window_accuracy": 0.7875,
+          "window_correct": 11,
+          "window_total": 20
+        },
+        {
+          "window": 17,
+          "start_idx": 320,
+          "end_idx": 340,
+          "window_accuracy": 0.7375,
+          "window_correct": 8,
+          "window_total": 20
+        },
+        {
+          "window": 18,
+          "start_idx": 340,
+          "end_idx": 360,
+          "window_accuracy": 0.675,
+          "window_correct": 8,
+          "window_total": 20
+        },
+        {
+          "window": 19,
+          "start_idx": 360,
+          "end_idx": 380,
+          "window_accuracy": 0.675,
+          "window_correct": 6,
+          "window_total": 20
+        },
+        {
+          "window": 20,
+          "start_idx": 380,
+          "end_idx": 400,
+          "window_accuracy": 0.6625,
+          "window_correct": 7,
+          "window_total": 20
+        },
+        {
+          "window": 21,
+          "start_idx": 400,
+          "end_idx": 420,
+          "window_accuracy": 0.75,
+          "window_correct": 10,
+          "window_total": 20
+        },
+        {
+          "window": 22,
+          "start_idx": 420,
+          "end_idx": 440,
+          "window_accuracy": 0.675,
+          "window_correct": 8,
+          "window_total": 20
+        },
+        {
+          "window": 23,
+          "start_idx": 440,
+          "end_idx": 441,
+          "window_accuracy": 1.0,
+          "window_correct": 1,
+          "window_total": 1
+        }
+      ]
+    }
+  }
+]

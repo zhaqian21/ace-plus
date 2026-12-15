@@ -1,0 +1,283 @@
+{
+  "test_results": {
+    "accuracy": 0.73,
+    "correct": 146,
+    "total": 200,
+    "no_answer": 0
+  },
+  "error_log": {
+    "accuracy": 0.73,
+    "errors": [
+      {
+        "index": 6,
+        "prediction": "637.05",
+        "ground_truth": "637.07"
+      },
+      {
+        "index": 14,
+        "prediction": "0.48",
+        "ground_truth": "0.47"
+      },
+      {
+        "index": 19,
+        "prediction": "64524.82",
+        "ground_truth": "89606.94"
+      },
+      {
+        "index": 7,
+        "prediction": "10652.58",
+        "ground_truth": "11717.85"
+      },
+      {
+        "index": 29,
+        "prediction": "The question does not provide sufficient information to calculate the call and put option prices.",
+        "ground_truth": "18.45"
+      },
+      {
+        "index": 28,
+        "prediction": "36996.00",
+        "ground_truth": "37161.62"
+      },
+      {
+        "index": 33,
+        "prediction": "16.0",
+        "ground_truth": "0.16"
+      },
+      {
+        "index": 30,
+        "prediction": "300.00",
+        "ground_truth": "3.0"
+      },
+      {
+        "index": 34,
+        "prediction": "1.79",
+        "ground_truth": "94.29"
+      },
+      {
+        "index": 36,
+        "prediction": "0.38",
+        "ground_truth": "37.5"
+      },
+      {
+        "index": 46,
+        "prediction": "490.00",
+        "ground_truth": "490000000.0"
+      },
+      {
+        "index": 40,
+        "prediction": "0.08",
+        "ground_truth": "0.07"
+      },
+      {
+        "index": 41,
+        "prediction": "0.3714",
+        "ground_truth": "37.14"
+      },
+      {
+        "index": 42,
+        "prediction": "147648.83",
+        "ground_truth": "147651.39"
+      },
+      {
+        "index": 48,
+        "prediction": "0.0663",
+        "ground_truth": "6.63"
+      },
+      {
+        "index": 37,
+        "prediction": "The question is incomplete as it lacks the necessary information (volatility) to calculate the change in call and put option prices.",
+        "ground_truth": "18.45"
+      },
+      {
+        "index": 55,
+        "prediction": "242.65",
+        "ground_truth": "15092.44"
+      },
+      {
+        "index": 61,
+        "prediction": "300.00",
+        "ground_truth": "3.0"
+      },
+      {
+        "index": 57,
+        "prediction": "70.39",
+        "ground_truth": "69.49"
+      },
+      {
+        "index": 65,
+        "prediction": "0.25",
+        "ground_truth": "25.0"
+      },
+      {
+        "index": 64,
+        "prediction": "4250.00",
+        "ground_truth": "4250000000000.0"
+      },
+      {
+        "index": 70,
+        "prediction": "100000000.00",
+        "ground_truth": "-100000000.0"
+      },
+      {
+        "index": 67,
+        "prediction": "771.28",
+        "ground_truth": "726.0"
+      },
+      {
+        "index": 68,
+        "prediction": "18754.88",
+        "ground_truth": "18761.26"
+      },
+      {
+        "index": 83,
+        "prediction": "1520.00",
+        "ground_truth": "1520000000000.0"
+      },
+      {
+        "index": 87,
+        "prediction": "136842.11",
+        "ground_truth": "2600000.0"
+      },
+      {
+        "index": 96,
+        "prediction": "0.1161",
+        "ground_truth": "0.12"
+      },
+      {
+        "index": 107,
+        "prediction": "1150.0",
+        "ground_truth": "1150000000.0"
+      },
+      {
+        "index": 104,
+        "prediction": "0.0969",
+        "ground_truth": "0.1"
+      },
+      {
+        "index": 109,
+        "prediction": "21.0",
+        "ground_truth": "21000000000.0"
+      },
+      {
+        "index": 118,
+        "prediction": "690.00",
+        "ground_truth": "690000000.0"
+      },
+      {
+        "index": 115,
+        "prediction": "0.0414",
+        "ground_truth": "4.14"
+      },
+      {
+        "index": 122,
+        "prediction": "125487.79",
+        "ground_truth": "125482.47"
+      },
+      {
+        "index": 116,
+        "prediction": "0.17",
+        "ground_truth": "0.18"
+      },
+      {
+        "index": 138,
+        "prediction": "100.00",
+        "ground_truth": "100000000.0"
+      },
+      {
+        "index": 136,
+        "prediction": "0.0564",
+        "ground_truth": "0.06"
+      },
+      {
+        "index": 142,
+        "prediction": "11315.67",
+        "ground_truth": "7600.0"
+      },
+      {
+        "index": 146,
+        "prediction": "500.0",
+        "ground_truth": "-1499.76"
+      },
+      {
+        "index": 147,
+        "prediction": "0.1321",
+        "ground_truth": "0.13"
+      },
+      {
+        "index": 148,
+        "prediction": "0.265",
+        "ground_truth": "0.27"
+      },
+      {
+        "index": 162,
+        "prediction": "4.00",
+        "ground_truth": "3.0"
+      },
+      {
+        "index": 152,
+        "prediction": "66673.25",
+        "ground_truth": "9615.38"
+      },
+      {
+        "index": 158,
+        "prediction": "0.0749",
+        "ground_truth": "0.07"
+      },
+      {
+        "index": 165,
+        "prediction": "36.07",
+        "ground_truth": "35.71"
+      },
+      {
+        "index": 167,
+        "prediction": "230.24",
+        "ground_truth": "2297.17"
+      },
+      {
+        "index": 176,
+        "prediction": "0.05",
+        "ground_truth": "5.0"
+      },
+      {
+        "index": 178,
+        "prediction": "122.22",
+        "ground_truth": "107.61"
+      },
+      {
+        "index": 173,
+        "prediction": "12.34",
+        "ground_truth": "14.14"
+      },
+      {
+        "index": 182,
+        "prediction": "0.3194",
+        "ground_truth": "0.32"
+      },
+      {
+        "index": 190,
+        "prediction": "0.0302",
+        "ground_truth": "0.03"
+      },
+      {
+        "index": 194,
+        "prediction": "0.40",
+        "ground_truth": "40.0"
+      },
+      {
+        "index": 197,
+        "prediction": "133735.23",
+        "ground_truth": "133735.27"
+      },
+      {
+        "index": 191,
+        "prediction": "11.03",
+        "ground_truth": "10.61"
+      },
+      {
+        "index": 196,
+        "prediction": "7.14",
+        "ground_truth": "6.9"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+## STRATEGIES & INSIGHTS
+
+[sai-00006] helpful=0 harmful=0 :: Precision in Compound Interest: When calculating A = P(1 + r/n)^(nt), do not round the term (1 + r/n) before exponentiation. Carry full precision (or at least 10+ decimal places) through the power calculation, as small rounding errors in the base are amplified by the exponent. Only round the final result to the required decimal places.
+[sai-00007] helpful=0 harmful=0 :: Rounding Convention: Be aware of 'Banker's Rounding' (Round Half to Even). If a value ends in exactly 5 (e.g., 0.475), check if the preceding digit is odd or even. If odd, round down to the even number (0.475 -> 0.47). If even, round up (0.485 -> 0.48). This is common in financial/computational contexts. If the context implies standard arithmetic, use Round Half Up. When in doubt, check if the problem source suggests a specific convention, but Banker's rounding is a frequent 'gotcha' in automated grading.
+## FORMULAS & CALCULATIONS
+
+[calc-00001] helpful=0 harmful=0 :: Put-Call Parity (European Options): C + PV(X) = P + S, where PV(X) = X * e^(-r*t). To solve for Put: P = C + PV(X) - S. To solve for Call: C = P + S - PV(X). Ensure 'synthetic forward' components (Call + PV(Strike)) are on one side and (Put + Stock) on the other.
+[calc-00002] helpful=0 harmful=0 :: Gordon Growth Model: P0 = D1 / (r - g). Crucial: D1 is the *next* expected dividend. If given current dividend D0, calculate D1 = D0 * (1 + g) first.
+[calc-00003] helpful=0 harmful=0 :: Basic EPS: (Net Income - Preferred Dividends) / Average Common Shares Outstanding. Always subtract preferred dividends from net income before dividing by common shares.
+[calc-00004] helpful=0 harmful=0 :: NPV Timing: Standard NPV assumes cash flows at end of period. If 'initial' or 'immediate' is used, assume t=0. If cash flows are an Annuity Due (beginning of period), multiply the standard PV sum by (1 + r). Always check for an explicit initial investment (t=0) which is typically negative.
+[calc-00005] helpful=0 harmful=0 :: Key Financial Ratios: Operating Margin = Operating Income / Revenue; Current Ratio = Current Assets / Current Liabilities; ROE = Net Income / Shareholders' Equity; EV/EBITDA = Enterprise Value / EBITDA; Interest Coverage = EBIT / Interest Expense; Beta = Covariance(Ri, Rm) / Variance(Rm); Jensen's Alpha = Ri - [Rf + beta_i * (Rm - Rf)]; Inflation Rate = ((Current CPI - Previous CPI) / Previous CPI) * 100.
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00010] helpful=0 harmful=0 :: Do not switch units (e.g., from decimal to percentage) to avoid 'ugly' rounding results. If the prompt asks for a 'plain floating point number' and provides rates as percentages, calculate in decimals and apply the rounding instruction strictly to the decimal result, even if it results in a loss of significant digits (e.g., 0.022 rounded to 0.02).
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+[ctx-00011] helpful=0 harmful=0 :: The word 'initial' or 'immediate' in cash flow problems is a strong indicator for t=0 timing. If a question asks for the 'significance' or 'interpretation' of a ratio but requires a plain floating point number, provide the calculated ratio value itself.
+## OTHERS
+[misc-00008] helpful=0 harmful=0 :: Output Format: Margin vs. Yield/Ratio. For 'Margins' (Gross, Operating, Net), the standard convention is to provide the percentage value (e.g., 15.0 for 15%) unless 'ratio' or 'decimal' is explicitly requested. For 'Yields' (Dividend, Bond) and other ratios (Beta, Alpha, Interest Coverage), the convention is often the raw decimal ratio (e.g., 0.05 for 5%, 1.2 for Beta) unless 'percentage' is explicitly requested. Always check the specific metric name and any explicit formatting instructions.
+[misc-00009] helpful=0 harmful=0 :: Variable Selection: When calculating current financial ratios (e.g., P/B, Current Ratio), use the most recent/current values for both numerator and denominator. Ignore historical or previous period values unless the question specifically asks for a change, growth rate, or comparison.

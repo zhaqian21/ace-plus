@@ -1,0 +1,32 @@
+## STRATEGIES & INSIGHTS
+
+[sai-00005] helpful=0 harmful=0 :: For share-based compensation, distinguish shares available, reserved, or authorized for target awards from nonvested or outstanding awards and grants during the period. Also separate counts and durations, aggregate from per-award weighted-average fair value, unrecognized cost from its recognition period, and allocated expense from other compensation measures; do not infer an award subtype without support.
+## FORMULAS & CALCULATIONS
+
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00010] helpful=0 harmful=0 :: Do not infer a business combination from “acquired” or “acquisition” alone. Distinguish cash paid to acquire a business or assets from consideration transferred specifically in a business combination.
+[err-00013] helpful=0 harmful=0 :: Do not choose an expected-cost tag merely because wording is forward-looking or says the company “expects” a charge. Tag the measure actually disclosed, such as a charge, and use an expected-cost tag only when the amount itself represents expected cost.
+[err-00017] helpful=0 harmful=0 :: Do not select a segment-count tag solely because the prose calls segments “reportable.” For the described segment counts, use NumberOfOperatingSegments rather than NumberOfReportableSegments when that is the applicable annotation convention.
+[err-00019] helpful=0 harmful=0 :: Verify the exact XBRL tag spelling and capitalization before answering; similar tag names may differ only by case.
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+[ctx-00002] helpful=0 harmful=0 :: A facility limit or borrowing sublimit describes maximum borrowing capacity, not debt issued, outstanding, or currently available. Use a current-borrowing or remaining-availability tag only when the disclosure explicitly reports that amount.
+[ctx-00004] helpful=0 harmful=0 :: Classify debt percentages by what they measure: contractual coupon or stated rate, effective borrowing rate, variable-rate spread, and issue or redemption price are distinct. Do not infer a weighted-average rate from the word “average” alone.
+[ctx-00006] helpful=0 harmful=0 :: For financing costs, distinguish total or gross issue costs from amounts specifically identified as capitalized or net deferred financing costs; shared wording alone does not establish that they use the same tag.
+[ctx-00008] helpful=0 harmful=0 :: Classify the accounting event behind customer-related wording: revenue recognized by reversing a refund liability may require a customer-contract-liability revenue-recognition tag rather than generic revenue, while estimated customer credits may be a loss-contingency estimate rather than a rate-change amount.
+[ctx-00009] helpful=0 harmful=0 :: Distinguish information disclosed in a fair-value note from an actual fair-value measurement. For example, cash discussed in the note may call for a fair-value-disclosure tag, not a tag representing the cash's fair value.
+[ctx-00011] helpful=0 harmful=0 :: For performance bonds or similar obligations, distinguish an outstanding balance from maximum potential exposure. The described outstanding amount may map to LettersOfCreditOutstandingAmount; reserve GuaranteeObligationsMaximumExposure for an explicitly stated maximum exposure.
+[ctx-00014] helpful=0 harmful=0 :: For ownership percentages in an earnings-allocation-to-noncontrolling-interests disclosure, follow the applicable annotation convention and the full disclosure context; the percentage may map to MinorityInterestOwnershipPercentageByNoncontrollingOwners even when the parent is named. Use MinorityInterestOwnershipPercentageByParent when the disclosure specifically measures the parent's ownership interest.
+[ctx-00015] helpful=0 harmful=0 :: For lease adoption, tag an amount explicitly identified as a recognized right-of-use asset as OperatingLeaseRightOfUseAsset; classify the balance-sheet item, not merely the fact that it arose at adoption.
+## OTHERS
+[misc-00001] helpful=0 harmful=0 :: Before selecting a tag, identify the reported concept, measurement basis, status or time period, and disclosure role. Choose the most specific tag directly supported by the disclosure; do not infer a narrower subtype from an isolated keyword or background context.
+[misc-00003] helpful=0 harmful=0 :: Distinguish debt face amount, carrying amount, and fair value; discounts and unamortized issuance costs can make carrying amount differ from face amount. Use a specific applicable fair-value tag, such as one for long-term debt, rather than a generic debt tag when available.
+[misc-00007] helpful=0 harmful=0 :: A related-party relationship alone does not make revenue a related-party revenue amount. Use a related-party revenue tag when the amount itself is presented as such; use the customer-contract revenue tag when the amount represents contract revenue.
+[misc-00012] helpful=0 harmful=0 :: When the same number appears more than once, identify the queried occurrence and trace it to its local clause and transaction context; identical values can represent different measures and require different tags.
+[misc-00016] helpful=0 harmful=0 :: For shares sold in a private placement, determine whether the reported quantity represents shares issued during the period and follow the applicable annotation convention; the word “sold” alone does not rule out StockIssuedDuringPeriodSharesNewIssues.
+[misc-00018] helpful=0 harmful=0 :: An explicit absence such as “no contributions” can use the same metric tag as a reported contribution amount when it describes that metric as zero; identify the underlying measure rather than treating “no” as a different disclosure type.

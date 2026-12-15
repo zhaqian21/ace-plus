@@ -1,0 +1,23 @@
+{
+  "test_results": {
+    "accuracy": 0.9333333333333333,
+    "correct": 28,
+    "total": 30,
+    "no_answer": 0
+  },
+  "error_log": {
+    "accuracy": 0.9333333333333333,
+    "errors": [
+      {
+        "index": 12,
+        "prediction": "18252.28",
+        "ground_truth": "18252.05"
+      },
+      {
+        "index": 15,
+        "prediction": "11398.85",
+        "ground_truth": "11398.77"
+      }
+    ]
+  }
+}

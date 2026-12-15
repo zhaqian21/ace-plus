@@ -1,0 +1,30 @@
+{
+  "task_name": "formula",
+  "mode": "online",
+  "generator_model": "Qwen/Qwen3.8-27B",
+  "reflector_model": "Qwen/Qwen3.8-27B",
+  "curator_model": "Qwen/Qwen3.8-27B",
+  "config": {
+    "num_epochs": 1,
+    "max_num_rounds": 1,
+    "curator_frequency": 1,
+    "eval_steps": 100,
+    "online_eval_frequency": 20,
+    "save_steps": 50,
+    "playbook_token_budget": 15000,
+    "task_name": "formula",
+    "mode": "online",
+    "json_mode": false,
+    "no_ground_truth": false,
+    "save_dir": "/content/ace/results/finance_qwen38_27b/formula/07_online_pr3_adaptive",
+    "test_workers": 64,
+    "initial_playbook_path": null,
+    "use_bulletpoint_analyzer": false,
+    "bulletpoint_analyzer_threshold": 0.9,
+    "api_provider": "vllm",
+    "batch_size": 20,
+    "curator_batch_size": null,
+    "curator_num_groups": null,
+    "augmented_shuffling": true
+  }
+}

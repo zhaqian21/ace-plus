@@ -1,0 +1,21 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00002] helpful=0 harmful=0 :: Avoid misclassifying 'contributions to postretirement plans' as 'DefinedContributionPlanCostRecognized' without verifying whether the plan is a defined contribution or defined benefit plan. Use 'DefinedBenefitPlanContributionsByEmployer' for defined benefit plans.
+[err-00003] helpful=0 harmful=0 :: Be cautious of confusing 'grants in period' with 'number of shares authorized' in share-based compensation. Use 'ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized' for the latter and 'ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodGross' for the former.
+[err-00004] helpful=0 harmful=0 :: Avoid misinterpreting 'face amount' as 'carrying amount' for debt instruments. The carrying amount includes adjustments for discounts, premiums, or amortization, while the face amount is the principal value.
+[err-00005] helpful=0 harmful=0 :: Do not confuse 'reportable segments' with 'operating segments'. Use 'NumberOfOperatingSegments' when the context refers to 'reportable operating segments' and not 'reportable segments'.
+[err-00006] helpful=0 harmful=0 :: Ensure that the exact casing and formatting of US GAAP tags match the ground truth answer, even if the semantic meaning is correct. For example, use 'sharebasedpaymentaward' instead of 'ShareBasedPaymentAward'.
+[err-00007] helpful=0 harmful=0 :: Do not misclassify revenue from contracts with customers as 'RevenueFromRelatedParties' unless the context explicitly refers to related parties.
+[err-00008] helpful=0 harmful=0 :: Be cautious of transaction-specific tags like 'SaleOfStockNumberOfSharesIssuedInTransaction' and use broader tags like 'StockIssuedDuringPeriodSharesNewIssues' when the context refers to general issuance during a period.
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+[ctx-00001] helpful=0 harmful=0 :: Pay close attention to terms like 'carried at', 'fair value measurements', 'recurring fair value disclosures', 'deferred incentive fee revenue', 'reversal of an accrued refund liability', 'processing and other fees charged to related party investments', 'nonvested', 'outstanding', 'available for grant', 'granted', 'deferred', 'net of', or 'gross of' as these indicate the need to use specific tags such as 'CashAndCashEquivalentsFairValueDisclosure', 'ContractWithCustomerLiability', 'ContractWithCustomerLiabilityRevenueRecognized', 'RevenueFromRelatedParties', 'ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized', 'EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized', or 'ConcentrationRiskPercentage1', rather than general tags.
+## OTHERS

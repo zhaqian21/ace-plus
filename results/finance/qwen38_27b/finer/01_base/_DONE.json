@@ -1,0 +1,12 @@
+{
+  "name": "finer_base",
+  "elapsed_s": 509,
+  "rc": 0,
+  "result_file": "/content/ace/results/finance_qwen38_27b/finer/01_base/ace_run_20261213_095109_finer_eval_only/final_results.json",
+  "test_results": {
+    "accuracy": 0.7171201814058957,
+    "correct": 177,
+    "total": 441,
+    "no_answer": 20
+  }
+}

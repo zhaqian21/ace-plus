@@ -1,0 +1,12 @@
+{
+  "name": "formula_offline_pr2",
+  "elapsed_s": 280,
+  "rc": 0,
+  "result_file": "/content/ace/results/finance_qwen38_27b/formula/03_offline_pr2_sem_k5/ace_run_20261213_125012_formula_eval_only/final_results.json",
+  "test_results": {
+    "accuracy": 0.77,
+    "correct": 154,
+    "total": 200,
+    "no_answer": 13
+  }
+}

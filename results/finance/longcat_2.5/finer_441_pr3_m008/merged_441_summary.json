@@ -1,0 +1,13 @@
+{
+  "task": "finer",
+  "n": 441,
+  "sim_margin": 0.08,
+  "q_weight": 0.15,
+  "accuracy": 0.7692743764172335,
+  "exact_match": 201,
+  "prompt_tokens": 1710860,
+  "completion_tokens": 241026,
+  "total_tokens": 1951886,
+  "cached_prompt_tokens": 1354112,
+  "uncached_plus_comp": 597774
+}
