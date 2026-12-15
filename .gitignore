@@ -5,4 +5,8 @@ __pycache__/
 */__pycache__/
 results/**/detailed_llm_logs/
 results/**/problematic_requests/
+results/**/call_cache.jsonl
+results/**/sidecar*_call_cache.jsonl
+results/**/run*.log
+results/**/run*.err
 results/smoke_*/

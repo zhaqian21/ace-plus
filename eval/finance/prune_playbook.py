@@ -78,7 +78,7 @@ def parse_args():
     p = argparse.ArgumentParser(description="Post-hoc counterfactual pruning of an ACE playbook")
     p.add_argument("--task_name", required=True, choices=sorted(DEFAULT_DATA))
     p.add_argument("--api_provider", default="longcat",
-                   choices=["sambanova", "together", "openai", "commonstack", "longcat"])
+                   choices=["sambanova", "together", "openai", "commonstack", "longcat", "vllm"])
     p.add_argument("--model", required=True, help="Generator model name")
     p.add_argument("--api_key_env", default=None,
                    help="Read the API key from this environment variable (e.g. LONGCAT_API_KEY_FINER) "
@@ -396,6 +396,15 @@ def phase_test(save, test, variants, generator, processor, args, cache, limiter)
         pending.append(name)
 
     for name in pending:
+        # Re-check disk cache in case a parallel worker completed this variant
+        # while earlier variants were running.
+        path = os.path.join(cache_dir, f"{name}.json")
+        if os.path.exists(path):
+            cached = _load(path)
+            if cached.get("n") == len(test) and cached.get("tokens") == variants[name]["tokens"]:
+                per_item[name] = [float(x) for x in cached.get("scores", cached.get("correct"))]
+                print(f"[test] loaded cached {name}: score {sum(per_item[name]):.1f}/{len(test)}")
+                continue
         # One variant at a time: its per-variant file is saved as soon as it
         # finishes, and the call cache covers partially finished variants.
         jobs = [(name, i, s, variants[name]["text"]) for i, s in enumerate(test)]
@@ -488,7 +497,7 @@ def main():
         # initialize_clients reads the provider's default variable (e.g. LONGCAT_API_KEY).
         default_var = {"longcat": "LONGCAT_API_KEY", "openai": "OPENAI_API_KEY",
                        "sambanova": "SAMBANOVA_API_KEY", "together": "TOGETHER_API_KEY",
-                       "commonstack": "COMMONSTACK_API_KEY"}[args.api_provider]
+                       "commonstack": "COMMONSTACK_API_KEY", "vllm": "VLLM_API_KEY"}[args.api_provider]
         os.environ[default_var] = key
         print(f"Using API key from {args.api_key_env}")
     client, _, _ = initialize_clients(args.api_provider)
