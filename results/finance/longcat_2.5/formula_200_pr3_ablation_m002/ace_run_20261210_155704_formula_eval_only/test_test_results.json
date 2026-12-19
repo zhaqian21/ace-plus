@@ -1,0 +1,148 @@
+{
+  "test_results": {
+    "accuracy": 0.865,
+    "correct": 173,
+    "total": 200,
+    "no_answer": 0
+  },
+  "error_log": {
+    "accuracy": 0.865,
+    "errors": [
+      {
+        "index": 14,
+        "prediction": "0.48",
+        "ground_truth": "0.47"
+      },
+      {
+        "index": 40,
+        "prediction": "0.08",
+        "ground_truth": "0.07"
+      },
+      {
+        "index": 42,
+        "prediction": "147652.97",
+        "ground_truth": "147651.39"
+      },
+      {
+        "index": 19,
+        "prediction": "82207.95",
+        "ground_truth": "89606.94"
+      },
+      {
+        "index": 65,
+        "prediction": "0.25",
+        "ground_truth": "25.0"
+      },
+      {
+        "index": 7,
+        "prediction": "10652.59",
+        "ground_truth": "11717.85"
+      },
+      {
+        "index": 77,
+        "prediction": "0.20",
+        "ground_truth": "20.0"
+      },
+      {
+        "index": 70,
+        "prediction": "100000000.0",
+        "ground_truth": "-100000000.0"
+      },
+      {
+        "index": 29,
+        "prediction": "3.96",
+        "ground_truth": "18.45"
+      },
+      {
+        "index": 57,
+        "prediction": "70.40",
+        "ground_truth": "69.49"
+      },
+      {
+        "index": 87,
+        "prediction": "136842.11",
+        "ground_truth": "2600000.0"
+      },
+      {
+        "index": 28,
+        "prediction": "37193.85",
+        "ground_truth": "37161.62"
+      },
+      {
+        "index": 68,
+        "prediction": "18759.50",
+        "ground_truth": "18761.26"
+      },
+      {
+        "index": 55,
+        "prediction": "974.49",
+        "ground_truth": "15092.44"
+      },
+      {
+        "index": 122,
+        "prediction": "125482.67",
+        "ground_truth": "125482.47"
+      },
+      {
+        "index": 146,
+        "prediction": "500.0",
+        "ground_truth": "-1499.76"
+      },
+      {
+        "index": 176,
+        "prediction": "0.05",
+        "ground_truth": "5.0"
+      },
+      {
+        "index": 84,
+        "prediction": "Cannot be determined without initial labor force and unemployment values. The unemployment rate will decrease since the denominator (labor force) increases while the numerator (unemployed) stays constant.",
+        "ground_truth": "0.0"
+      },
+      {
+        "index": 184,
+        "prediction": "60653.07",
+        "ground_truth": "61027.09"
+      },
+      {
+        "index": 167,
+        "prediction": "230.26",
+        "ground_truth": "2297.17"
+      },
+      {
+        "index": 34,
+        "prediction": "81.14",
+        "ground_truth": "94.29"
+      },
+      {
+        "index": 197,
+        "prediction": "99367.27",
+        "ground_truth": "133735.27"
+      },
+      {
+        "index": 152,
+        "prediction": "69332.17",
+        "ground_truth": "9615.38"
+      },
+      {
+        "index": 37,
+        "prediction": "0.09",
+        "ground_truth": "18.45"
+      },
+      {
+        "index": 186,
+        "prediction": "0.66",
+        "ground_truth": "0.65"
+      },
+      {
+        "index": 173,
+        "prediction": "13.93",
+        "ground_truth": "14.14"
+      },
+      {
+        "index": 196,
+        "prediction": "6.93",
+        "ground_truth": "6.9"
+      }
+    ]
+  }
+}

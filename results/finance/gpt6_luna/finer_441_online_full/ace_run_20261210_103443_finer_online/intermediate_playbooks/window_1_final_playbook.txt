@@ -1,0 +1,26 @@
+## STRATEGIES & INSIGHTS
+
+[sai-00001] helpful=0 harmful=0 :: Classify each numeric entity independently by its measurement and scope. Anchor the choice to the exact occurrence and local clause; do not reuse a nearby tag or let incidental wording override the fact reported.
+[sai-00006] helpful=0 harmful=0 :: For share-based compensation, distinguish recognized expense from unrecognized cost, total fair value from weighted-average grant-date fair value, and the amount from its expected recognition period. Use a specific expense concept, such as allocated compensation expense, only when it matches the reported fact.
+## FORMULAS & CALCULATIONS
+
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00005] helpful=0 harmful=0 :: In share-based compensation disclosures, distinguish shares available for grant, shares granted during the period, nonvested awards, and shares reserved for issuance. Do not infer a grants-in-period count from “granted” or “awarded”; match the count to the award status and reported activity.
+[err-00007] helpful=0 harmful=0 :: Do not let incidental context determine the accounting concept: a related-party buyer does not automatically make land-sale revenue related-party revenue, and an industry setting does not turn an estimated loss into a rate-adjustment request. Tag the metric actually disclosed.
+[err-00008] helpful=0 harmful=0 :: Do not infer an expected-cost concept solely from future-oriented wording such as “expects to record.” Identify the disclosed charge or estimate; a restructuring charge may remain a restructuring charge even when recording is expected in the future.
+[err-00011] helpful=0 harmful=0 :: Do not infer an ownership-percentage concept merely because the named party is the parent. In earnings-allocation disclosures involving noncontrolling interests, follow the disclosure context and use the applicable noncontrolling-owner percentage concept.
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+[ctx-00002] helpful=0 harmful=0 :: For debt amounts, distinguish face or principal from carrying value, facility capacity, and fair value. A facility limit is not debt principal; use a specific long-term-debt fair-value concept when applicable. Deferred financing fees, unamortized discounts, and gross issue costs are separate measurements.
+[ctx-00003] helpful=0 harmful=0 :: Distinguish debt-rate disclosures by what the rate measures: a named instrument’s coupon is a stated rate, a margin over LIBOR or a base rate is a variable-rate spread, and an effective rate differs from a weighted-average rate across instruments. A facility-specific rate called “average” is not automatically a weighted average.
+[ctx-00004] helpful=0 harmful=0 :: For debt instruments, distinguish principal, term, redemption price as a percentage of principal, stated coupon, and effective yield. A hedged derivative’s notional amount is a derivative measurement, not the debt amount.
+[ctx-00009] helpful=0 harmful=0 :: Distinguish a contractual lease-term range from a weighted-average remaining lease term. Likewise, an outstanding balance such as performance bonds is not automatically a guarantee’s maximum potential exposure.
+[ctx-00010] helpful=0 harmful=0 :: For segment counts, distinguish operating segments from reportable segments. For share counts, distinguish shares newly issued during a period from shares issued in a particular sale or transaction.
+[ctx-00013] helpful=0 harmful=0 :: Employer contributions to defined-benefit postretirement plans map to the employer-contributions concept even when the disclosure says there were none; this is distinct from a guarantee’s maximum potential payment.
+## OTHERS
+[misc-00012] helpful=0 harmful=0 :: Separate an amount from its associated duration. When a duration and its unit are separately tagged but describe the same vesting period, recognition period, or useful life, both may map to that duration concept.

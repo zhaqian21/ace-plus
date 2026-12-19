@@ -1,0 +1,303 @@
+{
+  "test_results": {
+    "accuracy": 0.71,
+    "correct": 142,
+    "total": 200,
+    "no_answer": 0
+  },
+  "error_log": {
+    "accuracy": 0.71,
+    "errors": [
+      {
+        "index": 13,
+        "prediction": "0.25",
+        "ground_truth": "25.0"
+      },
+      {
+        "index": 14,
+        "prediction": "0.48",
+        "ground_truth": "0.47"
+      },
+      {
+        "index": 23,
+        "prediction": "1500.00",
+        "ground_truth": "1500000000.0"
+      },
+      {
+        "index": 6,
+        "prediction": "637.05",
+        "ground_truth": "637.07"
+      },
+      {
+        "index": 7,
+        "prediction": "10652.58",
+        "ground_truth": "11717.85"
+      },
+      {
+        "index": 19,
+        "prediction": "82207.96",
+        "ground_truth": "89606.94"
+      },
+      {
+        "index": 28,
+        "prediction": "37037.01",
+        "ground_truth": "37161.62"
+      },
+      {
+        "index": 29,
+        "prediction": "The question cannot be answered with the given information as the volatility of the underlying asset is missing.",
+        "ground_truth": "18.45"
+      },
+      {
+        "index": 36,
+        "prediction": "0.38",
+        "ground_truth": "37.5"
+      },
+      {
+        "index": 34,
+        "prediction": "1.79",
+        "ground_truth": "94.29"
+      },
+      {
+        "index": 46,
+        "prediction": "490.00",
+        "ground_truth": "490000000.0"
+      },
+      {
+        "index": 41,
+        "prediction": "0.3714",
+        "ground_truth": "37.14"
+      },
+      {
+        "index": 40,
+        "prediction": "0.08",
+        "ground_truth": "0.07"
+      },
+      {
+        "index": 42,
+        "prediction": "147646.33",
+        "ground_truth": "147651.39"
+      },
+      {
+        "index": 48,
+        "prediction": "0.0663",
+        "ground_truth": "6.63"
+      },
+      {
+        "index": 37,
+        "prediction": "Insufficient information to calculate the exact change in call and put option prices.",
+        "ground_truth": "18.45"
+      },
+      {
+        "index": 52,
+        "prediction": "5.0",
+        "ground_truth": "0.05"
+      },
+      {
+        "index": 55,
+        "prediction": "243.83",
+        "ground_truth": "15092.44"
+      },
+      {
+        "index": 65,
+        "prediction": "0.25",
+        "ground_truth": "25.0"
+      },
+      {
+        "index": 70,
+        "prediction": "100000000.0",
+        "ground_truth": "-100000000.0"
+      },
+      {
+        "index": 64,
+        "prediction": "4250.0",
+        "ground_truth": "4250000000000.0"
+      },
+      {
+        "index": 57,
+        "prediction": "70.39",
+        "ground_truth": "69.49"
+      },
+      {
+        "index": 68,
+        "prediction": "18754.50",
+        "ground_truth": "18761.26"
+      },
+      {
+        "index": 77,
+        "prediction": "0.20",
+        "ground_truth": "20.0"
+      },
+      {
+        "index": 83,
+        "prediction": "1520.0",
+        "ground_truth": "1520000000000.0"
+      },
+      {
+        "index": 79,
+        "prediction": "0.02",
+        "ground_truth": "0.08"
+      },
+      {
+        "index": 95,
+        "prediction": "0.05",
+        "ground_truth": "5.45"
+      },
+      {
+        "index": 90,
+        "prediction": "0.33",
+        "ground_truth": "33.33"
+      },
+      {
+        "index": 87,
+        "prediction": "136842.11",
+        "ground_truth": "2600000.0"
+      },
+      {
+        "index": 109,
+        "prediction": "21.0",
+        "ground_truth": "21000000000.0"
+      },
+      {
+        "index": 96,
+        "prediction": "0.1161",
+        "ground_truth": "0.12"
+      },
+      {
+        "index": 104,
+        "prediction": "0.0969",
+        "ground_truth": "0.1"
+      },
+      {
+        "index": 105,
+        "prediction": "0.0216",
+        "ground_truth": "0.02"
+      },
+      {
+        "index": 118,
+        "prediction": "690.00",
+        "ground_truth": "690000000.0"
+      },
+      {
+        "index": 121,
+        "prediction": "0.30",
+        "ground_truth": "30.0"
+      },
+      {
+        "index": 122,
+        "prediction": "125487.35",
+        "ground_truth": "125482.47"
+      },
+      {
+        "index": 116,
+        "prediction": "0.17",
+        "ground_truth": "0.18"
+      },
+      {
+        "index": 138,
+        "prediction": "100.00",
+        "ground_truth": "100000000.0"
+      },
+      {
+        "index": 139,
+        "prediction": "0.07",
+        "ground_truth": "6.67"
+      },
+      {
+        "index": 145,
+        "prediction": "0.096",
+        "ground_truth": "9.6"
+      },
+      {
+        "index": 146,
+        "prediction": "500.0",
+        "ground_truth": "-1499.76"
+      },
+      {
+        "index": 136,
+        "prediction": "0.0564",
+        "ground_truth": "0.06"
+      },
+      {
+        "index": 147,
+        "prediction": "0.1318",
+        "ground_truth": "0.13"
+      },
+      {
+        "index": 137,
+        "prediction": "0.0396",
+        "ground_truth": "0.04"
+      },
+      {
+        "index": 152,
+        "prediction": "66483.32",
+        "ground_truth": "9615.38"
+      },
+      {
+        "index": 167,
+        "prediction": "141.84",
+        "ground_truth": "2297.17"
+      },
+      {
+        "index": 162,
+        "prediction": "4.00",
+        "ground_truth": "3.0"
+      },
+      {
+        "index": 168,
+        "prediction": "0.18",
+        "ground_truth": "18.0"
+      },
+      {
+        "index": 159,
+        "prediction": "4.12",
+        "ground_truth": "1.64"
+      },
+      {
+        "index": 165,
+        "prediction": "36.07",
+        "ground_truth": "35.71"
+      },
+      {
+        "index": 173,
+        "prediction": "13.25",
+        "ground_truth": "14.14"
+      },
+      {
+        "index": 178,
+        "prediction": "90.00",
+        "ground_truth": "107.61"
+      },
+      {
+        "index": 182,
+        "prediction": "0.3194",
+        "ground_truth": "0.32"
+      },
+      {
+        "index": 190,
+        "prediction": "0.0302",
+        "ground_truth": "0.03"
+      },
+      {
+        "index": 194,
+        "prediction": "0.40",
+        "ground_truth": "40.0"
+      },
+      {
+        "index": 191,
+        "prediction": "12.34",
+        "ground_truth": "10.61"
+      },
+      {
+        "index": 197,
+        "prediction": "197201.07",
+        "ground_truth": "133735.27"
+      },
+      {
+        "index": 196,
+        "prediction": "10.23",
+        "ground_truth": "6.9"
+      }
+    ]
+  }
+}

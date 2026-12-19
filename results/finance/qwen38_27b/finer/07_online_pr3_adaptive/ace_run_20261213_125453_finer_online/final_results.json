@@ -1,0 +1,13 @@
+{
+  "initial_test_results": {
+    "accuracy": 0.717687074829932,
+    "correct": 183,
+    "total": 441,
+    "no_answer": 20
+  },
+  "online_test_results": {
+    "accuracy": 0.7091836734693877,
+    "correct": 179,
+    "total": 441
+  }
+}

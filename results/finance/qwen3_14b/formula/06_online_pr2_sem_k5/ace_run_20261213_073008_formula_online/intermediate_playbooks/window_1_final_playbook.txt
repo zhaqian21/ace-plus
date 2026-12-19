@@ -1,0 +1,21 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+[calc-00004] helpful=0 harmful=0 :: When calculating the dividend yield, use the formula (Dividends per Share / Price per Share) and present the result as a decimal, not a percentage, unless explicitly instructed to do so. When calculating financial ratios like the Treynor Ratio, Jensen's Alpha, or Dividend Yield, ensure the final result is expressed in the correct numerical format as requested in the question.
+[calc-00005] helpful=0 harmful=0 :: When performing financial calculations, always follow the rounding instructions provided in the question. If the question specifies rounding to the nearest hundredth, present the final answer with two decimal places. If the ground truth uses fewer decimal places, recognize that both representations are mathematically equivalent, but ensure consistency with the expected format.
+[calc-00006] helpful=0 harmful=0 :: When calculating NPV, ensure that all assumptions are verified, including whether an initial investment is subtracted from the sum of discounted cash flows. The formula is NPV = Σ (CF_t / (1 + r)^t) - Initial Investment.
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00001] helpful=0 harmful=0 :: Avoid converting percentages to decimals when the question explicitly requests a floating point number. For example, 2.2% should be converted to 0.022, and then rounded to 0.02 if necessary. Always follow rounding instructions precisely and avoid premature rounding in multi-step calculations to prevent cumulative errors.
+[err-00002] helpful=0 harmful=0 :: Pay close attention to the expected output format, even if the numerical value is correct. If the question specifies rounding to the nearest hundredth, provide two decimal places unless the ground truth or context expects fewer. Ensure formatting consistency with ground truth answers, as differences like 15.00 vs. 15.0 may affect alignment.
+[err-00003] helpful=0 harmful=0 :: Avoid misinterpreting the timing of cash flows. If a cash flow is described as 'initial' or 'immediately,' treat it as occurring at t=0 and do not discount it. Subsequent cash flows should be discounted based on their respective time periods.
+## PROBLEM-SOLVING HEURISTICS
+
+[ph-00007] helpful=0 harmful=0 :: When the question does not explicitly specify the number of decimal places, present the answer with two decimal places as a default. This aligns with standard financial reporting conventions and reduces the risk of formatting discrepancies with ground truth answers.
+## CONTEXT CLUES & INDICATORS
+
+[ctx-00008] helpful=0 harmful=0 :: Pay close attention to the timing of cash flows in financial calculations. If a cash flow is described as 'initial' or 'immediately,' it should be treated as occurring at t=0 and not discounted. Subsequent cash flows should be discounted based on their respective time periods.
+## OTHERS

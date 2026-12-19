@@ -1,0 +1,22 @@
+## STRATEGIES & INSIGHTS
+
+[sai-00009] helpful=0 harmful=0 :: Follow the requested answer format exactly; when asked for a plain numeric value, omit labels, units, and explanatory text.
+## FORMULAS & CALCULATIONS
+
+[calc-00002] helpful=0 harmful=0 :: For nominal annual interest rate r compounded n times per year, use A = P(1 + r/n)^(nt), where r is a decimal, r/n is the periodic rate, and nt is the total number of periods.
+[calc-00003] helpful=0 harmful=0 :: Common financial metrics: ROE = net income ÷ shareholders’ equity; EPS = (net income − preferred dividends) ÷ weighted-average common shares; current ratio = current assets ÷ current liabilities; interest coverage = EBIT ÷ interest expense; operating margin = operating income ÷ revenue; dividend yield = annual dividend per share ÷ share price; P/B = market price per share ÷ book value per share; EV/EBITDA = enterprise value ÷ EBITDA. Multiply percentage metrics by 100 when reporting them as percentages; keep units consistent.
+[calc-00004] helpful=0 harmful=0 :: Portfolio measures: Treynor ratio = (portfolio return − risk-free rate) ÷ beta; beta = covariance(asset return, market return) ÷ variance(market return); Jensen’s alpha = Rᵢ − [R𝒻 + βᵢ(Rₘ − R𝒻)]. Use consistent units for returns.
+[calc-00005] helpful=0 harmful=0 :: CPI inflation rate = ((current CPI − previous CPI) ÷ previous CPI) × 100.
+[calc-00006] helpful=0 harmful=0 :: For the constant-growth dividend discount model, P₀ = D₁ ÷ (r − g), where D₁ is the next dividend; use consistent rate units and verify that r > g.
+[calc-00007] helpful=0 harmful=0 :: For European options without dividends, put-call parity with annual compounding is P = C + X/(1+r)^t − S, where X is the exercise price and t is time to maturity.
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00008] helpful=0 harmful=0 :: Distinguish decimal returns from percentages and percentage points (0.05 = 5%; 2.2 percentage points = 0.022 as a decimal return). Use the representation requested, and do not multiply by 100 unless a percentage is requested or the formula requires it. Keep full precision through intermediate steps and follow the specified rounding convention.
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+## OTHERS
+[misc-00001] helpful=0 harmful=0 :: Before calculating present value or NPV, assign each cash flow a period: t=0 cash flows are undiscounted, while an end-of-period-t cash flow is discounted by (1+r)^t. Clarify ambiguous timing such as “in the first year,” since start- and end-of-year interpretations differ.

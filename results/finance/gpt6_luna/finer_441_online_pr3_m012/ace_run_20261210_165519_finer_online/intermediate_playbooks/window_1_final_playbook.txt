@@ -1,0 +1,28 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+## OTHERS
+[misc-00001] helpful=0 harmful=0 :: Classify financing amounts by the measure disclosed: a facility commitment or borrowing limit is LineOfCreditFacilityMaximumBorrowingCapacity; explicitly stated contractual face or principal is DebtInstrumentFaceAmount; a recognized carrying value is DebtInstrumentCarryingAmount. Do not treat facility capacity as issued debt.
+[misc-00002] helpful=0 harmful=0 :: Identify what a debt percentage measures: a stated coupon or contractual rate maps to DebtInstrumentInterestRateStatedPercentage, an effective rate or yield to DebtInstrumentInterestRateEffectivePercentage, and a redemption price expressed as a percentage of principal to DebtInstrumentRedemptionPricePercentage. A spread over LIBOR or a base rate is not itself the stated or effective rate, and “average” alone does not establish a weighted-average-rate tag.
+[misc-00003] helpful=0 harmful=0 :: Classify share-based compensation by the exact measure reported: distinguish expense, award count, fair value, and compensation cost not yet recognized. “Granted” or “awarded” alone does not establish a grants-in-period count; identify whether the disclosure reports nonvested units or grants during the period, and use an award-specific tag only when the disclosure and convention support it.
+[misc-00004] helpful=0 harmful=0 :: For weighted-average grant-date fair value of options granted, including ESPP options, use ShareBasedCompensationArrangementBySharePaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue.
+[misc-00005] helpful=0 harmful=0 :: Classify each financing-cost amount by its own wording and role: total issue costs added may be gross deferred finance costs, while an amount separately reported as capitalized deferred financing costs may be net deferred finance costs. Do not reuse a tag merely because both amounts concern financing costs.
+[misc-00006] helpful=0 harmful=0 :: When a queried value appears multiple times, identify the exact occurrence and classify it from its immediate clause. Do not transfer a tag between occurrences; for example, a sale price per share and a warrant exercise price are different measures.
+[misc-00007] helpful=0 harmful=0 :: Classify an amount by its economic nature before applying contextual attributes. Use RevenueFromContractWithCustomerExcludingAssessedTax for clearly identified customer-contract revenue, including a related-party land sale when that is the applicable revenue concept; use RelatedPartyTransactionAmountsOfTransaction when the amount itself is a transaction with a related party.
+[misc-00008] helpful=0 harmful=0 :: Revenue recognized from amounts previously included in deferred revenue or a contract liability maps to ContractWithCustomerLiabilityRevenueRecognized, rather than generic revenue.
+[misc-00009] helpful=0 harmful=0 :: For acquisition-related amounts, distinguish cash paid to acquire a business or assets from consideration transferred in a business combination. Acquisition wording alone does not establish a business combination; select the tag that matches the amount's role.
+[misc-00010] helpful=0 harmful=0 :: Interpret ownership percentages in their disclosure context and according to the taxonomy's owner convention. A joint-venture stake may map to EquityMethodInvestmentOwnershipPercentage; a noncontrolling-interest percentage may map to MinorityInterestOwnershipPercentageByNoncontrollingOwners even when the parent is named.
+[misc-00011] helpful=0 harmful=0 :: Distinguish an outstanding performance-bond amount from maximum guarantee exposure: the outstanding amount in the reflected performance-bond disclosures maps to LettersOfCreditOutstandingAmount, not GuaranteeObligationsMaximumExposure.
+[misc-00012] helpful=0 harmful=0 :: A count of operating segments maps to NumberOfOperatingSegments even when the prose calls them “reportable”; do not infer a different segment-count concept from that word alone.
+[misc-00013] helpful=0 harmful=0 :: For debt disclosures, match the tag to the reported measure: fair value of long-term debt maps to LongTermDebtFairValue. Do not substitute carrying amount or face amount when the disclosure specifically reports fair value.
+[misc-00014] helpful=0 harmful=0 :: Classify an expected charge by what the charge represents, not by its timing: a special-item restructuring charge maps to RestructuringCharges, even when the company says it expects to record it.
+[misc-00015] helpful=0 harmful=0 :: In a sentence mentioning a rate rider, distinguish a possible-loss estimate from a requested rate change. Use a loss-contingency estimate tag when the amount represents a possible loss; use a rate-change tag only when the amount actually represents a requested increase or decrease.

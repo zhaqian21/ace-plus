@@ -1,0 +1,24 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+[calc-00005] helpful=0 harmful=0 :: When presenting financial ratios like the Treynor Ratio, ensure the result is in decimal form (e.g., 0.06 instead of 6.00) unless the question explicitly requests a percentage.
+[calc-00006] helpful=0 harmful=0 :: When calculating the NPV of a growing annuity, ensure that the timing and magnitude of each cash flow are correctly identified. The first cash flow should be discounted for one year, the second for two years, and so on, with the cash flows increasing by the specified amount each year.
+[calc-00007] helpful=0 harmful=0 :: When answering numerical questions, follow the rounding instructions explicitly. If the question asks for rounding to the nearest hundredth, the answer should be presented with two decimal places. However, if the question expects one decimal place, the answer should be formatted accordingly.
+[calc-00008] helpful=0 harmful=0 :: Follow the formatting instructions provided in the question. If the ground truth answer is presented with fewer decimal places, ensure that the model's answer matches the required format.
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00001] helpful=0 harmful=0 :: Avoid assuming the required format of the answer. Always check if the question specifies decimal form, percentage form, or a specific number of decimal places. Convert percentages to decimals by dividing by 100 when required.
+[err-00002] helpful=0 harmful=0 :: Be aware of rounding conventions in financial contexts. Some calculations (e.g., beta coefficients) may require rounding down when the third decimal is exactly 5, rather than rounding up as per standard rules.
+[err-00003] helpful=0 harmful=0 :: Avoid rounding errors in intermediate steps of compound interest calculations. Maintain high precision during all calculations and only round the final result to the required decimal places.
+[err-00004] helpful=0 harmful=0 :: Verify all assumptions in financial calculations, such as whether an initial investment is included in NPV calculations. This can significantly impact the final result.
+## PROBLEM-SOLVING HEURISTICS
+
+[ph-00009] helpful=0 harmful=0 :: Always verify the expected output format in the question. If the answer requires a plain floating point number, convert percentages to decimals and ensure the correct number of decimal places is used.
+[ph-00010] helpful=0 harmful=0 :: Always ensure that the reasoning not only performs the calculation but also interprets the result in the context of the question. For example, when calculating the EV/EBITDA ratio, provide an interpretation of its significance in relation to industry benchmarks or typical valuation ranges.
+[ph-00011] helpful=0 harmful=0 :: Always interpret the significance of financial ratios in the context of the question. Simply calculating the ratio is not sufficient; provide a brief explanation of its implications.
+## CONTEXT CLUES & INDICATORS
+
+## OTHERS

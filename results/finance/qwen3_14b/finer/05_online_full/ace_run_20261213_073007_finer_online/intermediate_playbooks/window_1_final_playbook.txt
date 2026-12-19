@@ -1,0 +1,31 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+[calc-00016] helpful=0 harmful=0 :: Understand the difference between face amount and carrying amount of debt instruments. The face amount is the nominal value, while the carrying amount reflects the value on the balance sheet, which may include adjustments for discounts, premiums, or amortization.
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00001] helpful=0 harmful=0 :: Avoid mismatching the casing and formatting of US GAAP tags with the ground truth answers. Even if the semantic meaning is correct, the exact casing and formatting must align with the expected output.
+[err-00002] helpful=0 harmful=0 :: Avoid confusing 'grants in period' with 'nonvested units' in share-based compensation contexts. Ensure the correct tag is selected based on whether the units are nonvested, vested, or available for grant.
+[err-00003] helpful=0 harmful=0 :: Do not conflate 'face value' with 'carrying amount' of debt instruments. The carrying amount includes adjustments for discounts and issuance costs, which must be explicitly considered.
+[err-00004] helpful=0 harmful=0 :: Be precise in distinguishing between 'net' and 'gross' in financial reporting. The phrase 'net of' indicates the net amount, not the gross, and must be reflected in the correct tag selection.
+[err-00005] helpful=0 harmful=0 :: Focus on the nature of the entity (e.g., liability, revenue, shares) rather than just keywords in the description. Terms like 'revenue' in descriptions should not be conflated with revenue recognition unless explicitly stated.
+[err-00006] helpful=0 harmful=0 :: Avoid mapping entities to general tags like 'RestrictedCash' or 'CashAndCashEquivalents' when the context explicitly refers to fair value disclosures. Always prioritize tags that match the specific financial reporting context, such as 'CashAndCashEquivalentsFairValueDisclosure'.
+[err-00007] helpful=0 harmful=0 :: Be cautious of misclassifying revenue from contracts with customers as revenue from related parties. Pay close attention to the language used in the sentence to determine the correct classification, such as 'firm reservation fee revenues associated with Gathering and Water' indicating a contract with a customer.
+[err-00008] helpful=0 harmful=0 :: Distinguish between 'DebtInstrumentFaceAmount' and 'DebtInstrumentCarryingAmount'. The term 'principal outstanding value' refers to the carrying amount, not the face amount, and should be mapped accordingly.
+[err-00009] helpful=0 harmful=0 :: Avoid conflating defined contribution and defined benefit plans. Use terminology like 'Postretirement Plan' or 'Postretirement Benefit Plan' to determine the correct tag (e.g., 'DefinedBenefitPlanContributionsByEmployer').
+[err-00010] helpful=0 harmful=0 :: Do not confuse 'gross' and 'net' in financial reporting. The phrase 'net of deferred financing costs' indicates the use of 'DeferredFinanceCostsNet' instead of 'DeferredFinanceCostsGross'.
+[err-00011] helpful=0 harmful=0 :: Avoid misapplying tags related to share-based compensation by confusing 'unrecognized tax benefits' with 'unrecognized compensation costs'. Use context like 'RSUs' or 'nonvested awards' to select the correct tag.
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+[ctx-00012] helpful=0 harmful=0 :: Distinguish between revenue from contracts with customers and revenue from related parties by carefully analyzing the context of the sentence. Look for specific language such as 'contract with customer' or 'related parties' to determine the correct classification.
+[ctx-00013] helpful=0 harmful=0 :: Identify key phrases such as 'fair value measurements', 'disclosure', 'excluded', 'revenue from contracts with customers', 'carrying amount', and 'new shares issued during a period' to determine the appropriate XBRL tag. These phrases often indicate the need for a more specific tag rather than a general classification.
+[ctx-00014] helpful=0 harmful=0 :: Pay close attention to phrases like 'maximum borrowing capacity', 'net of', 'pursuant to such agreement', or 'based upon the X-year U.S. Treasury note rate' to determine the correct financial context and tag.
+[ctx-00015] helpful=0 harmful=0 :: Differentiate between 'grants in period', 'nonvested units', and 'available for grant' in share-based compensation contexts. Use terms like 'outstanding', 'nonvested', or 'available for future issuance' to select the correct tag.
+## OTHERS
+[misc-00017] helpful=0 harmful=0 :: When selecting US GAAP tags, focus on the nature of the entity (e.g., liability, expense, revenue) and match it to the most specific and accurate tag. Terms like 'revenue' in descriptions should not be conflated with revenue recognition unless explicitly stated.
+[misc-00018] helpful=0 harmful=0 :: Always match the entity to the most specific and contextually appropriate US GAAP tag. Understand the definitions of the tags and how they are used in financial reporting.

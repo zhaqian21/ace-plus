@@ -1,0 +1,39 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00001] helpful=0 harmful=0 :: Avoid confusing 'face amount' with 'carrying amount' of debt instruments. The carrying amount includes adjustments such as unamortized discounts or premiums, while the face amount is the principal value.
+[err-00002] helpful=0 harmful=0 :: Do not misclassify fees charged to related parties as income/loss from equity method investments. These fees are typically classified as revenue from related parties.
+[err-00003] helpful=0 harmful=0 :: Avoid using general tags like 'Revenues' or 'DebtInstrumentFaceAmount' when more specific tags like 'ContractWithCustomerLiabilityRevenueRecognized' or 'DebtInstrumentCarryingAmount' are available and contextually accurate.
+[err-00004] helpful=0 harmful=0 :: Avoid confusing similar-sounding tags such as 'grants in period' and 'nonvested units' in the context of share-based compensation. Pay close attention to the specific terminology used in the sentence.
+[err-00005] helpful=0 harmful=0 :: Avoid misinterpreting the difference between 'gross' and 'net' in financial reporting. The exact wording in the sentence, such as 'net of deferred financing costs,' determines the correct tag.
+[err-00006] helpful=0 harmful=0 :: Avoid failing to distinguish between defined contribution and defined benefit plans. Use the specific terminology in the sentence to determine the correct tag, such as 'DefinedBenefitPlanContributionsByEmployer' for defined benefit plans.
+[err-00007] helpful=0 harmful=0 :: Avoid misclassifying 'deferred financing costs' as 'DeferredFinanceCostsGross' when the context explicitly states 'net of deferred financing costs.' Always select 'DeferredFinanceCostsNet' in such cases.
+[err-00008] helpful=0 harmful=0 :: Avoid using the 'PaymentsToAcquireBusinessesNetOfCashAcquired' tag for payments made to related parties. Instead, use 'RelatedPartyTransactionAmountsOfTransaction' when the context indicates a related party transaction.
+[err-00009] helpful=0 harmful=0 :: Avoid misapplying the 'RevenueFromRelatedParties' tag to revenues that are explicitly tied to contracts with customers. Use 'RevenueFromContractWithCustomerExcludingAssessedTax' for such cases.
+[err-00010] helpful=0 harmful=0 :: Avoid mismatching the casing and formatting of US GAAP tags with the ground truth answer, even if the semantic meaning is correct. Always ensure the exact tag format matches the ground truth.
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+[ctx-00011] helpful=0 harmful=0 :: Look for terms like 'deferred revenue' or 'revenue recognized' in the sentence to identify the correct tag for revenue recognition under US GAAP.
+[ctx-00012] helpful=0 harmful=0 :: Identify the nature of the transaction (e.g., related party, business acquisition) by examining the entities involved and the context of the sentence.
+[ctx-00013] helpful=0 harmful=0 :: Use terms like 'term' or 'duration' to identify tags related to the term of a debt instrument, rather than interest rates.
+[ctx-00014] helpful=0 harmful=0 :: Pay close attention to specific terminology in the sentence, such as 'Postretirement Plan,' 'Benefit Plan,' or 'Defined Contribution' vs. 'Defined Benefit,' to determine whether the contribution is related to a defined contribution or defined benefit plan. This distinction is critical for selecting the correct US GAAP tag.
+[ctx-00015] helpful=0 harmful=0 :: Identify whether revenue is tied to a 'contract with customer' or a 'related party' by examining the exact wording in the sentence. Revenue from contracts with customers should be tagged differently from revenue from related parties under US GAAP.
+[ctx-00016] helpful=0 harmful=0 :: Distinguish between 'unrecognized tax benefits' and 'unrecognized compensation costs' by analyzing the context of the entity. Terms like 'RSUs' or 'nonvested awards' indicate compensation costs, not tax-related terms.
+[ctx-00017] helpful=0 harmful=0 :: Look for specific financial terms like 'net of,' 'gross of,' or 'nonvested units' in the sentence to determine the correct US GAAP tag. These terms are critical for accurate tag selection.
+[ctx-00018] helpful=0 harmful=0 :: Pay close attention to the type of plan described in the sentence, such as 'Postretirement Plan' or 'Chemical Postretirement Benefit Plan,' to determine whether the contribution is to a defined benefit or defined contribution plan.
+[ctx-00019] helpful=0 harmful=0 :: Pay close attention to phrases like 'net of' or 'gross of' in financial statements, as they directly influence the correct US GAAP tag selection. 'Net' indicates the amount after adjustments, while 'gross' refers to the pre-adjustment value.
+[ctx-00020] helpful=0 harmful=0 :: Distinguish between 'related party transactions' and 'contracts with customers' in revenue classification. Revenue from contracts with customers is typically tagged under 'RevenueFromContractWithCustomerExcludingAssessedTax,' while related party revenue is tagged under 'RevenueFromRelatedParties.'
+[ctx-00021] helpful=0 harmful=0 :: Understand the difference between 'face value' and 'carrying amount' of debt instruments. The face value is the nominal value of the debt, while the carrying amount reflects the value after adjustments for discounts, premiums, and issuance costs.
+[ctx-00022] helpful=0 harmful=0 :: Use the 'ConcentrationRiskPercentage1' tag for percentages that represent the concentration of revenue or other financial metrics across different segments or facilities, not the 'Revenues' tag.
+## OTHERS
+[misc-00023] helpful=0 harmful=0 :: When selecting tags for percentages, ensure they reflect the specific financial metric being described (e.g., concentration risk, revenue distribution).
+[misc-00024] helpful=0 harmful=0 :: Always read the full context of the sentence to determine whether the entity refers to a general financial metric or a specific transaction.
+[misc-00025] helpful=0 harmful=0 :: Use the most specific US GAAP tag available that matches the context of the financial statement item being described.
+[misc-00026] helpful=0 harmful=0 :: When in doubt, focus on the exact wording of the sentence and the financial concept being described. Use this to determine the most specific and contextually accurate US GAAP tag.

@@ -1,0 +1,198 @@
+{
+  "name": "finer_online_pr2",
+  "elapsed_s": 6335,
+  "rc": 0,
+  "result_file": "/content/ace/results/finance_qwen3_14b/finer/06_online_pr2_hyb_k5/ace_run_20261213_073008_finer_online/test_results.json",
+  "test_accuracy": 0.5549886621315193,
+  "test_results": {
+    "accuracy": 0.5549886621315193,
+    "correct": 95,
+    "total": 441,
+    "window_results": [
+      {
+        "window": 1,
+        "start_idx": 0,
+        "end_idx": 20,
+        "window_accuracy": 0.5375,
+        "window_correct": 6,
+        "window_total": 20
+      },
+      {
+        "window": 2,
+        "start_idx": 20,
+        "end_idx": 40,
+        "window_accuracy": 0.5375,
+        "window_correct": 6,
+        "window_total": 20
+      },
+      {
+        "window": 3,
+        "start_idx": 40,
+        "end_idx": 60,
+        "window_accuracy": 0.5,
+        "window_correct": 0,
+        "window_total": 20
+      },
+      {
+        "window": 4,
+        "start_idx": 60,
+        "end_idx": 80,
+        "window_accuracy": 0.5,
+        "window_correct": 4,
+        "window_total": 20
+      },
+      {
+        "window": 5,
+        "start_idx": 80,
+        "end_idx": 100,
+        "window_accuracy": 0.5,
+        "window_correct": 6,
+        "window_total": 20
+      },
+      {
+        "window": 6,
+        "start_idx": 100,
+        "end_idx": 120,
+        "window_accuracy": 0.5875,
+        "window_correct": 5,
+        "window_total": 20
+      },
+      {
+        "window": 7,
+        "start_idx": 120,
+        "end_idx": 140,
+        "window_accuracy": 0.475,
+        "window_correct": 2,
+        "window_total": 20
+      },
+      {
+        "window": 8,
+        "start_idx": 140,
+        "end_idx": 160,
+        "window_accuracy": 0.5875,
+        "window_correct": 4,
+        "window_total": 20
+      },
+      {
+        "window": 9,
+        "start_idx": 160,
+        "end_idx": 180,
+        "window_accuracy": 0.5875,
+        "window_correct": 3,
+        "window_total": 20
+      },
+      {
+        "window": 10,
+        "start_idx": 180,
+        "end_idx": 200,
+        "window_accuracy": 0.5125,
+        "window_correct": 2,
+        "window_total": 20
+      },
+      {
+        "window": 11,
+        "start_idx": 200,
+        "end_idx": 220,
+        "window_accuracy": 0.625,
+        "window_correct": 5,
+        "window_total": 20
+      },
+      {
+        "window": 12,
+        "start_idx": 220,
+        "end_idx": 240,
+        "window_accuracy": 0.5375,
+        "window_correct": 2,
+        "window_total": 20
+      },
+      {
+        "window": 13,
+        "start_idx": 240,
+        "end_idx": 260,
+        "window_accuracy": 0.5875,
+        "window_correct": 6,
+        "window_total": 20
+      },
+      {
+        "window": 14,
+        "start_idx": 260,
+        "end_idx": 280,
+        "window_accuracy": 0.575,
+        "window_correct": 8,
+        "window_total": 20
+      },
+      {
+        "window": 15,
+        "start_idx": 280,
+        "end_idx": 300,
+        "window_accuracy": 0.625,
+        "window_correct": 5,
+        "window_total": 20
+      },
+      {
+        "window": 16,
+        "start_idx": 300,
+        "end_idx": 320,
+        "window_accuracy": 0.525,
+        "window_correct": 2,
+        "window_total": 20
+      },
+      {
+        "window": 17,
+        "start_idx": 320,
+        "end_idx": 340,
+        "window_accuracy": 0.7,
+        "window_correct": 5,
+        "window_total": 20
+      },
+      {
+        "window": 18,
+        "start_idx": 340,
+        "end_idx": 360,
+        "window_accuracy": 0.6375,
+        "window_correct": 7,
+        "window_total": 20
+      },
+      {
+        "window": 19,
+        "start_idx": 360,
+        "end_idx": 380,
+        "window_accuracy": 0.5375,
+        "window_correct": 5,
+        "window_total": 20
+      },
+      {
+        "window": 20,
+        "start_idx": 380,
+        "end_idx": 400,
+        "window_accuracy": 0.5,
+        "window_correct": 3,
+        "window_total": 20
+      },
+      {
+        "window": 21,
+        "start_idx": 400,
+        "end_idx": 420,
+        "window_accuracy": 0.5,
+        "window_correct": 4,
+        "window_total": 20
+      },
+      {
+        "window": 22,
+        "start_idx": 420,
+        "end_idx": 440,
+        "window_accuracy": 0.525,
+        "window_correct": 5,
+        "window_total": 20
+      },
+      {
+        "window": 23,
+        "start_idx": 440,
+        "end_idx": 441,
+        "window_accuracy": 0.75,
+        "window_correct": 0,
+        "window_total": 1
+      }
+    ]
+  }
+}

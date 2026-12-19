@@ -1,0 +1,147 @@
+{
+  "best_accuracy": 0.8,
+  "results": [
+    {
+      "epoch": 1,
+      "step": 100,
+      "train_result": {
+        "pre_train_accuracy": 0.775,
+        "post_train_accuracy": 0.8625
+      },
+      "val_result": {
+        "accuracy": 0.7416666666666667,
+        "correct": 16,
+        "total": 30,
+        "no_answer": 1
+      },
+      "playbook_num_tokens": 4096,
+      "playbook_length": 18366,
+      "playbook_stats": {
+        "total_bullets": 39,
+        "high_performing": 0,
+        "problematic": 10,
+        "unused": 15,
+        "by_section": {
+          "STRATEGIES & INSIGHTS": {
+            "count": 20,
+            "helpful": 13,
+            "harmful": 5
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 3,
+            "helpful": 4,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 13,
+            "helpful": 7,
+            "harmful": 7
+          },
+          "OTHERS": {
+            "count": 3,
+            "helpful": 2,
+            "harmful": 1
+          }
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "step": 100,
+      "train_result": {
+        "pre_train_accuracy": 0.8175,
+        "post_train_accuracy": 0.8875
+      },
+      "val_result": {
+        "accuracy": 0.8,
+        "correct": 17,
+        "total": 30,
+        "no_answer": 0
+      },
+      "playbook_num_tokens": 6720,
+      "playbook_length": 30322,
+      "playbook_stats": {
+        "total_bullets": 63,
+        "high_performing": 2,
+        "problematic": 23,
+        "unused": 11,
+        "by_section": {
+          "STRATEGIES & INSIGHTS": {
+            "count": 31,
+            "helpful": 56,
+            "harmful": 26
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 3,
+            "helpful": 11,
+            "harmful": 2
+          },
+          "PROBLEM-SOLVING HEURISTICS": {
+            "count": 7,
+            "helpful": 0,
+            "harmful": 1
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 19,
+            "helpful": 35,
+            "harmful": 15
+          },
+          "OTHERS": {
+            "count": 3,
+            "helpful": 6,
+            "harmful": 1
+          }
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "step": 100,
+      "train_result": {
+        "pre_train_accuracy": 0.8775,
+        "post_train_accuracy": 0.905
+      },
+      "val_result": {
+        "accuracy": 0.75,
+        "correct": 17,
+        "total": 30,
+        "no_answer": 2
+      },
+      "playbook_num_tokens": 8678,
+      "playbook_length": 39360,
+      "playbook_stats": {
+        "total_bullets": 82,
+        "high_performing": 7,
+        "problematic": 19,
+        "unused": 17,
+        "by_section": {
+          "STRATEGIES & INSIGHTS": {
+            "count": 43,
+            "helpful": 116,
+            "harmful": 42
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 4,
+            "helpful": 17,
+            "harmful": 4
+          },
+          "PROBLEM-SOLVING HEURISTICS": {
+            "count": 12,
+            "helpful": 1,
+            "harmful": 2
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 20,
+            "helpful": 68,
+            "harmful": 22
+          },
+          "OTHERS": {
+            "count": 3,
+            "helpful": 8,
+            "harmful": 2
+          }
+        }
+      }
+    }
+  ]
+}

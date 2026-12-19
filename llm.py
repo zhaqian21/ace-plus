@@ -72,12 +72,17 @@ def timed_llm_call(client, api_provider, model, prompt, role, call_id, max_token
                 max_tokens_key: max_tokens
             }
             
+            # Newer OpenAI reasoning/GPT-5/6 models only accept default temperature (1)
+            if api_provider == "openai" and any(str(model).lower().startswith(p) for p in ("gpt-5", "gpt-6", "o1", "o3", "o4")):
+                api_params.pop("temperature", None)
             # Add JSON mode if requested
             if use_json_mode:
                 api_params["response_format"] = {"type": "json_object"}
             # Disable hidden thinking on LongCat by default to avoid None content & excessive token burn
             if api_provider == "longcat" and os.getenv("LONGCAT_ENABLE_THINKING", "0") != "1":
                 api_params["extra_body"] = {"thinking": {"type": "disabled"}}
+            elif api_provider == "vllm" and os.getenv("VLLM_ENABLE_THINKING", "0") != "1":
+                api_params["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
             call_start = time.time()
             response = active_client.chat.completions.create(**api_params)
             call_end = time.time()
@@ -106,6 +111,7 @@ def timed_llm_call(client, api_provider, model, prompt, role, call_id, max_token
                 "prompt_length": len(prompt),
                 "response_length": len(response_content),
                 "prompt_num_tokens": response.usage.prompt_tokens,
+                "cached_prompt_tokens": getattr(getattr(response.usage, "prompt_tokens_details", None), "cached_tokens", 0) or 0,
                 "response_num_tokens": response.usage.completion_tokens,
             }
             

@@ -1,0 +1,138 @@
+{
+  "test_results": {
+    "accuracy": 0.875,
+    "correct": 175,
+    "total": 200,
+    "no_answer": 1
+  },
+  "error_log": {
+    "accuracy": 0.875,
+    "errors": [
+      {
+        "index": 40,
+        "prediction": "0.08",
+        "ground_truth": "0.07"
+      },
+      {
+        "index": 14,
+        "prediction": "0.48",
+        "ground_truth": "0.47"
+      },
+      {
+        "index": 42,
+        "prediction": "147651.92",
+        "ground_truth": "147651.39"
+      },
+      {
+        "index": 77,
+        "prediction": "0.2",
+        "ground_truth": "20.0"
+      },
+      {
+        "index": 57,
+        "prediction": "70.39",
+        "ground_truth": "69.49"
+      },
+      {
+        "index": 7,
+        "prediction": "10652.59",
+        "ground_truth": "11717.85"
+      },
+      {
+        "index": 70,
+        "prediction": "100000000.0",
+        "ground_truth": "-100000000.0"
+      },
+      {
+        "index": 19,
+        "prediction": "82208.20",
+        "ground_truth": "89606.94"
+      },
+      {
+        "index": 87,
+        "prediction": "136842.11",
+        "ground_truth": "2600000.0"
+      },
+      {
+        "index": 55,
+        "prediction": "974.49",
+        "ground_truth": "15092.44"
+      },
+      {
+        "index": 121,
+        "prediction": "0.30",
+        "ground_truth": "30.0"
+      },
+      {
+        "index": 29,
+        "prediction": "The problem cannot be fully solved without the volatility (\u03c3) parameter required by the Black-Scholes formula. With the given information, we can only establish the put-call parity relationship: C - P = S - X\u00b7e^(-rt) = 52 - 50\u00b7e^(-0.04) = 52 - 48.04 = 3.96. Without volatility, unique values for C and P cannot be determined.",
+        "ground_truth": "18.45"
+      },
+      {
+        "index": 146,
+        "prediction": "500.0",
+        "ground_truth": "-1499.76"
+      },
+      {
+        "index": 122,
+        "prediction": "125482.42",
+        "ground_truth": "125482.47"
+      },
+      {
+        "index": 165,
+        "prediction": "36.07",
+        "ground_truth": "35.71"
+      },
+      {
+        "index": 167,
+        "prediction": "230.26",
+        "ground_truth": "2297.17"
+      },
+      {
+        "index": 152,
+        "prediction": "69332.78",
+        "ground_truth": "9615.38"
+      },
+      {
+        "index": 197,
+        "prediction": "99367.27",
+        "ground_truth": "133735.27"
+      },
+      {
+        "index": 186,
+        "prediction": "0.66",
+        "ground_truth": "0.65"
+      },
+      {
+        "index": 159,
+        "prediction": "1.65",
+        "ground_truth": "1.64"
+      },
+      {
+        "index": 184,
+        "prediction": "61027.13",
+        "ground_truth": "61027.09"
+      },
+      {
+        "index": 116,
+        "prediction": "0.17",
+        "ground_truth": "0.18"
+      },
+      {
+        "index": 37,
+        "prediction": "0.12",
+        "ground_truth": "18.45"
+      },
+      {
+        "index": 84,
+        "prediction": "No final answer found",
+        "ground_truth": "0.0"
+      },
+      {
+        "index": 178,
+        "prediction": "102.22",
+        "ground_truth": "107.61"
+      }
+    ]
+  }
+}

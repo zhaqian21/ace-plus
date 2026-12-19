@@ -43,9 +43,13 @@ def initialize_clients(api_provider):
         api_key = os.getenv('LONGCAT_API_KEY', '')
         if not api_key:
             raise ValueError("LongCat api key not found in environment variables")
+    elif api_provider == "vllm":
+        # Local vLLM OpenAI-compatible server
+        base_url = os.getenv('VLLM_BASE_URL', 'http://127.0.0.1:8000/v1')
+        api_key = os.getenv('VLLM_API_KEY', 'EMPTY')
     else:
         raise ValueError(
-            f"Invalid api_provider name: {api_provider}. Must be 'sambanova', 'together', 'openai', 'commonstack', or 'longcat'"
+            f"Invalid api_provider name: {api_provider}. Must be 'sambanova', 'together', 'openai', 'commonstack', 'longcat', or 'vllm'"
         )
         
     generator_client = openai.OpenAI(api_key=api_key, base_url=base_url)
