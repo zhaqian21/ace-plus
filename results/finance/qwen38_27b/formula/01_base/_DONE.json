@@ -1,0 +1,12 @@
+{
+  "name": "formula_base",
+  "elapsed_s": 309,
+  "rc": 0,
+  "result_file": "/content/ace/results/finance_qwen38_27b/formula/01_base/ace_run_20261213_095109_formula_eval_only/final_results.json",
+  "test_results": {
+    "accuracy": 0.655,
+    "correct": 131,
+    "total": 200,
+    "no_answer": 10
+  }
+}

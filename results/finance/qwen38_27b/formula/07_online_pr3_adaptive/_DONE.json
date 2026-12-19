@@ -1,0 +1,94 @@
+{
+  "name": "formula_online_pr3",
+  "elapsed_s": 7453,
+  "rc": 0,
+  "result_file": "/content/ace/results/finance_qwen38_27b/formula/07_online_pr3_adaptive/ace_run_20261213_125453_formula_online/test_results.json",
+  "test_accuracy": 0.765,
+  "test_results": {
+    "accuracy": 0.765,
+    "correct": 153,
+    "total": 200,
+    "window_results": [
+      {
+        "window": 1,
+        "start_idx": 0,
+        "end_idx": 20,
+        "window_accuracy": 0.55,
+        "window_correct": 11,
+        "window_total": 20
+      },
+      {
+        "window": 2,
+        "start_idx": 20,
+        "end_idx": 40,
+        "window_accuracy": 0.7,
+        "window_correct": 14,
+        "window_total": 20
+      },
+      {
+        "window": 3,
+        "start_idx": 40,
+        "end_idx": 60,
+        "window_accuracy": 0.75,
+        "window_correct": 15,
+        "window_total": 20
+      },
+      {
+        "window": 4,
+        "start_idx": 60,
+        "end_idx": 80,
+        "window_accuracy": 0.85,
+        "window_correct": 17,
+        "window_total": 20
+      },
+      {
+        "window": 5,
+        "start_idx": 80,
+        "end_idx": 100,
+        "window_accuracy": 0.8,
+        "window_correct": 16,
+        "window_total": 20
+      },
+      {
+        "window": 6,
+        "start_idx": 100,
+        "end_idx": 120,
+        "window_accuracy": 0.85,
+        "window_correct": 17,
+        "window_total": 20
+      },
+      {
+        "window": 7,
+        "start_idx": 120,
+        "end_idx": 140,
+        "window_accuracy": 0.9,
+        "window_correct": 18,
+        "window_total": 20
+      },
+      {
+        "window": 8,
+        "start_idx": 140,
+        "end_idx": 160,
+        "window_accuracy": 0.75,
+        "window_correct": 15,
+        "window_total": 20
+      },
+      {
+        "window": 9,
+        "start_idx": 160,
+        "end_idx": 180,
+        "window_accuracy": 0.65,
+        "window_correct": 13,
+        "window_total": 20
+      },
+      {
+        "window": 10,
+        "start_idx": 180,
+        "end_idx": 200,
+        "window_accuracy": 0.85,
+        "window_correct": 17,
+        "window_total": 20
+      }
+    ]
+  }
+}

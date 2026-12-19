@@ -1,0 +1,30 @@
+{
+  "task_name": "formula",
+  "mode": "eval_only",
+  "generator_model": "gpt-6-luna",
+  "reflector_model": "gpt-6-luna",
+  "curator_model": "gpt-6-luna",
+  "config": {
+    "num_epochs": 1,
+    "max_num_rounds": 3,
+    "curator_frequency": 1,
+    "eval_steps": 100,
+    "online_eval_frequency": 15,
+    "save_steps": 50,
+    "playbook_token_budget": 80000,
+    "task_name": "formula",
+    "mode": "eval_only",
+    "json_mode": false,
+    "no_ground_truth": false,
+    "save_dir": "./results/gpt6_luna_formula_200_sem_k5",
+    "test_workers": 80,
+    "initial_playbook_path": "D:\\\u8c03\u7814\\ace\\results\\gpt6_luna_formula_offline\\ace_run_20261209_220639_formula_offline\\best_playbook.txt",
+    "use_bulletpoint_analyzer": false,
+    "bulletpoint_analyzer_threshold": 0.9,
+    "api_provider": "openai",
+    "batch_size": 1,
+    "curator_batch_size": null,
+    "curator_num_groups": null,
+    "augmented_shuffling": true
+  }
+}

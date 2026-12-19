@@ -1,0 +1,22 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+[calc-00001] helpful=0 harmful=0 :: Key financial ratio formulas: ROE = Net Income / Shareholders' Equity; Operating Margin = Operating Income / Revenue; Net Profit Margin = Net Income / Revenue; EV/EBITDA = Enterprise Value / EBITDA; Current Ratio = Current Assets / Current Liabilities; Interest Coverage Ratio = EBIT / Interest Expense; Dividend Yield = Annual DPS / Price per Share; Beta = Cov(Ri, Rm) / Var(Rm); Jensen's Alpha = R_i - [R_f + β_i × (R_m - R_f)]; Treynor Ratio = (R_p - R_f) / β; Inflation Rate = ((CPI_current - CPI_previous) / CPI_previous) × 100
+[calc-00002] helpful=0 harmful=0 :: Time-value-of-money formulas: Compound interest A = P(1 + r/n)^(nt); NPV = Σ CF_t / (1+r)^t; Gordon Growth Model P_0 = D_1 / (r - g) (valid only when r > g); Put-Call Parity C + X·e^(-r·t) = P + S (use continuous compounding for strike price PV). Always convert percentage rates to decimals before substitution.
+[calc-00003] helpful=0 harmful=0 :: EPS (Earnings Per Share) = (Net Income - Preferred Dividends) / Weighted Average Shares Outstanding. Always subtract preferred dividends first—they are not available to common shareholders. Express as plain number (e.g., 7.5, not $7.50).
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00004] helpful=0 harmful=0 :: Percentage vs decimal output varies by ratio type. ROE, Operating Margin, Net Profit Margin, Gross Margin, ROA, and Inflation Rate are conventionally reported as percentage values—multiply the decimal ratio by 100 (e.g., 0.25 → 25.0). Dividend Yield, Jensen's Alpha, Treynor Ratio, Sharpe Ratio, and Beta are conventionally reported as decimals—do NOT multiply by 100 (e.g., 0.05 stays 0.05). When a question says 'plain floating point number,' the domain convention of the specific ratio determines the expected format.
+[err-00005] helpful=0 harmful=0 :: NPV timing convention: Keywords like 'initial,' 'at the start,' 'immediately,' 'today,' or 'upfront' indicate t=0 (no discounting). 'Annually,' 'each year,' or 'end of year' indicate end-of-period cash flows. Beginning-of-period (annuity due): Year 1 not discounted, Year 2 by (1+r), Year 3 by (1+r)². End-of-period: Year 1 by (1+r), Year 2 by (1+r)², Year 3 by (1+r)³. If the problem doesn't state timing explicitly, try both conventions and check which gives a sensible result.
+[err-00006] helpful=0 harmful=0 :: Rounding boundary values: Never apply manual 'round half up' rules. Use the programming language's built-in round() function. Python uses banker's rounding (round half to even) and floating-point representation affects results—round(0.475, 2) returns 0.47 in Python, not 0.48. Round only at the final step of computation.
+[err-00007] helpful=0 harmful=0 :: Unit consistency: When inputs are given in millions or billions (e.g., '$700 million', '$50 million'), either convert both to base units or keep both in the same scaled units throughout the calculation. Ratios like EV/EBITDA are dimensionless—700M / 50M = 14.0. Mixing units (e.g., raw dollars vs millions) produces incorrect results.
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+[ctx-00009] helpful=0 harmful=0 :: Output format interpretation: 'Plain floating point number, round to nearest hundredth if necessary' means trailing zeros after the decimal are optional (18.0 and 18.00 are numerically equivalent). Evaluation systems use numerical comparison, not string matching. Focus on correct value, not exact formatting. The phrase 'plain floating point number' does NOT universally mean the raw decimal ratio—check the ratio's domain convention.
+## OTHERS
+[misc-00008] helpful=0 harmful=0 :: Financial calculation workflow: (1) Identify the correct formula, (2) Convert all percentages to decimals, (3) Ensure consistent units across inputs, (4) Perform arithmetic, (5) Apply rounding using built-in functions at the final step only, (6) Convert to expected output format based on ratio-type convention (percentage vs decimal), (7) Express as plain number without currency symbols or units.

@@ -1,0 +1,26 @@
+## STRATEGIES & INSIGHTS
+
+[sai-00001] helpful=0 harmful=0 :: Prioritize specific, standard-compliant tags over generic parent tags (e.g., use `RevenueFromContractWithCustomerExcludingAssessedTax` instead of `Revenues`, or `LongTermDebtFairValue` instead of `DebtInstrumentFairValue`). When an exact semantic match is unavailable, apply a 'Best Fit' strategy based on instrument class and metric type, committing to the closest equivalent rather than looping indefinitely.
+[sai-00002] helpful=0 harmful=0 :: Distinguish between the functional type of an item and its accounting status or mechanism. If the text describes a specific mechanism (e.g., 'reversal of liability') or uncertainty (e.g., 'seek to recover'), select tags reflecting that status (e.g., `ContractWithCustomerLiabilityRevenueRecognized`, `LossContingencyEstimateOfPossibleLoss`) rather than generic functional tags.
+[sai-00003] helpful=0 harmful=0 :: Tags represent the financial concept or line item, not the numerical value. A value of zero (e.g., 'no contributions') should still be tagged with the appropriate line item tag (e.g., `ContributionsByEmployer`) rather than being left untagged.
+## FORMULAS & CALCULATIONS
+
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00008] helpful=0 harmful=0 :: Do not confuse `DeferredFinanceCostsGross` and `DeferredFinanceCostsNet`. `Gross` refers to the total costs incurred at issuance. `Net` refers to the remaining unamortized balance. If the text states debt is reported 'net of deferred financing costs of $X', $X is the unamortized balance, so use `DeferredFinanceCostsNet`.
+[err-00009] helpful=0 harmful=0 :: Do not rely on literal keyword matching for debt tags. Distinguish between `DebtInstrumentFaceAmount` (original principal at issuance) and `DebtInstrumentCarryingAmount` (current outstanding/book value). Use `CarryingAmount` when the text refers to 'principal outstanding value', 'carried at', or 'recorded at' a certain value.
+[err-00010] helpful=0 harmful=0 :: When a monetary value is associated with multiple instruments in a complex sentence (e.g., a price for both stock and rights), pay close attention to the specific instrument context. Specific instrument tags (e.g., `ClassOfWarrantOrRightExercisePrice...`) often take precedence over generic stock tags (e.g., `SaleOfStockPricePerShare`) in detailed disclosures.
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+[ctx-00011] helpful=0 harmful=0 :: Always consider the specific context of the financial note (e.g., Fair Value, Debt, Leases) when selecting tags. For example, cash amounts in a Fair Value note should be tagged as `CashAndCashEquivalentsFairValueDisclosure` rather than the standard balance sheet tag `CashAndCashEquivalents`.
+[ctx-00012] helpful=0 harmful=0 :: For duration values (e.g., 'ten years'), tag the unit ('years') with the same element as the value (e.g., `ExpirationPeriod`) if no separate unit tag exists. For 'Deferred Revenue' or 'Deferred Incentive Fee Revenue', map to `ContractWithCustomerLiability` as it represents the performance obligation not yet satisfied.
+[ctx-00013] helpful=0 harmful=0 :: Identify the instrument class for equity compensation. LTIP units and similar non-option awards are typically classified as 'Equity Instruments Other Than Options'. Use tags like `...EquityInstrumentsOtherThanOptionsNonvestedNumber` for outstanding/granted units and `...VestedInPeriodTotalFairValue` for fair value metrics.
+## OTHERS
+[misc-00004] helpful=0 harmful=0 :: For Related Party disclosures, prioritize `RelatedPartyTransactionAmountsOfTransaction` for the monetary value of the transaction itself. Only use specific expense tags (e.g., `RelatedPartyTransactionExpenses...`) if the context explicitly frames the value as an income statement expense line item, not just a payment or transaction amount.
+[misc-00005] helpful=0 harmful=0 :: When tagging the size of a 'loan facility' or 'credit facility', use `LineOfCreditFacilityMaximumBorrowingCapacity`. Reserve `DebtInstrumentFaceAmount` for specific notes or bonds where the principal of a specific instrument is the focus, not the facility capacity.
+[misc-00006] helpful=0 harmful=0 :: Distinguish between summary-level tags and transaction-specific tags. Use transaction-specific tags (e.g., `SaleOfStockNumberOfSharesIssuedInTransaction`) when the text describes a specific event or offering (e.g., private placement). Use summary tags (e.g., `StockIssuedDuringPeriodSharesNewIssues`) only for period-end aggregates in financial statements.
+[misc-00007] helpful=0 harmful=0 :: When tagging unrecognized compensation costs, verify if the general tag (e.g., `...TotalCompensationCostNotYetRecognized`) is the standard for the total value. Do not over-specialize to breakdown tags (e.g., `...OtherThanOptions`) unless the question explicitly asks for that specific sub-component separate from the total.

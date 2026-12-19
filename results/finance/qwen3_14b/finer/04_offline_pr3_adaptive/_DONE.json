@@ -1,0 +1,12 @@
+{
+  "name": "finer_offline_pr3",
+  "elapsed_s": 297,
+  "rc": 0,
+  "result_file": "/content/ace/results/finance_qwen3_14b/finer/04_offline_pr3_adaptive/ace_run_20261213_072448_finer_eval_only/final_results.json",
+  "test_results": {
+    "accuracy": 0.5657596371882087,
+    "correct": 107,
+    "total": 441,
+    "no_answer": 0
+  }
+}

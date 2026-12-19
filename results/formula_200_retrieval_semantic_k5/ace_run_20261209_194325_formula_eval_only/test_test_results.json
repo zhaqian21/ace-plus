@@ -1,0 +1,153 @@
+{
+  "test_results": {
+    "accuracy": 0.86,
+    "correct": 172,
+    "total": 200,
+    "no_answer": 3
+  },
+  "error_log": {
+    "accuracy": 0.86,
+    "errors": [
+      {
+        "index": 14,
+        "prediction": "0.48",
+        "ground_truth": "0.47"
+      },
+      {
+        "index": 13,
+        "prediction": "0.25",
+        "ground_truth": "25.0"
+      },
+      {
+        "index": 40,
+        "prediction": "0.08",
+        "ground_truth": "0.07"
+      },
+      {
+        "index": 19,
+        "prediction": "82208.20",
+        "ground_truth": "89606.94"
+      },
+      {
+        "index": 7,
+        "prediction": "10652.59",
+        "ground_truth": "11717.85"
+      },
+      {
+        "index": 79,
+        "prediction": "0.02",
+        "ground_truth": "0.08"
+      },
+      {
+        "index": 57,
+        "prediction": "70.39",
+        "ground_truth": "69.49"
+      },
+      {
+        "index": 55,
+        "prediction": "974.49",
+        "ground_truth": "15092.44"
+      },
+      {
+        "index": 87,
+        "prediction": "136842.11",
+        "ground_truth": "2600000.0"
+      },
+      {
+        "index": 42,
+        "prediction": "147652.48",
+        "ground_truth": "147651.39"
+      },
+      {
+        "index": 29,
+        "prediction": "C = 3.96, P = 0.00 (based on put-call parity: C - P = S - X\u00b7e^(-rt) = 52 - 50\u00b7e^(-0.04) \u2248 3.96; without volatility given, assuming zero volatility gives C = 3.96, P = 0.00)",
+        "ground_truth": "18.45"
+      },
+      {
+        "index": 68,
+        "prediction": "18761.39",
+        "ground_truth": "18761.26"
+      },
+      {
+        "index": 122,
+        "prediction": "125482.30",
+        "ground_truth": "125482.47"
+      },
+      {
+        "index": 146,
+        "prediction": "500.0",
+        "ground_truth": "-1499.76"
+      },
+      {
+        "index": 121,
+        "prediction": "0.3",
+        "ground_truth": "30.0"
+      },
+      {
+        "index": 116,
+        "prediction": "0.17",
+        "ground_truth": "0.18"
+      },
+      {
+        "index": 165,
+        "prediction": "36.07",
+        "ground_truth": "35.71"
+      },
+      {
+        "index": 167,
+        "prediction": "230.26",
+        "ground_truth": "2297.17"
+      },
+      {
+        "index": 184,
+        "prediction": "61027.37",
+        "ground_truth": "61027.09"
+      },
+      {
+        "index": 197,
+        "prediction": "133735.23",
+        "ground_truth": "133735.27"
+      },
+      {
+        "index": 34,
+        "prediction": "No final answer found",
+        "ground_truth": "94.29"
+      },
+      {
+        "index": 37,
+        "prediction": "No final answer found",
+        "ground_truth": "18.45"
+      },
+      {
+        "index": 152,
+        "prediction": "69332.68",
+        "ground_truth": "9615.38"
+      },
+      {
+        "index": 84,
+        "prediction": "No final answer found",
+        "ground_truth": "0.0"
+      },
+      {
+        "index": 173,
+        "prediction": "14.13",
+        "ground_truth": "14.14"
+      },
+      {
+        "index": 141,
+        "prediction": "0.01",
+        "ground_truth": "0.03"
+      },
+      {
+        "index": 191,
+        "prediction": "10.65",
+        "ground_truth": "10.61"
+      },
+      {
+        "index": 159,
+        "prediction": "1.65",
+        "ground_truth": "1.64"
+      }
+    ]
+  }
+}

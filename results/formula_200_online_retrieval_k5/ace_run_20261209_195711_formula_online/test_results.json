@@ -1,0 +1,287 @@
+{
+  "test_accuracy": 0.84,
+  "test_results": {
+    "accuracy": 0.84,
+    "correct": 168,
+    "total": 200,
+    "window_results": [
+      {
+        "window": 1,
+        "start_idx": 0,
+        "end_idx": 20,
+        "window_accuracy": 0.75,
+        "window_correct": 15,
+        "window_total": 20
+      },
+      {
+        "window": 2,
+        "start_idx": 20,
+        "end_idx": 40,
+        "window_accuracy": 0.75,
+        "window_correct": 15,
+        "window_total": 20
+      },
+      {
+        "window": 3,
+        "start_idx": 40,
+        "end_idx": 60,
+        "window_accuracy": 0.8,
+        "window_correct": 16,
+        "window_total": 20
+      },
+      {
+        "window": 4,
+        "start_idx": 60,
+        "end_idx": 80,
+        "window_accuracy": 0.95,
+        "window_correct": 19,
+        "window_total": 20
+      },
+      {
+        "window": 5,
+        "start_idx": 80,
+        "end_idx": 100,
+        "window_accuracy": 0.9,
+        "window_correct": 18,
+        "window_total": 20
+      },
+      {
+        "window": 6,
+        "start_idx": 100,
+        "end_idx": 120,
+        "window_accuracy": 0.9,
+        "window_correct": 18,
+        "window_total": 20
+      },
+      {
+        "window": 7,
+        "start_idx": 120,
+        "end_idx": 140,
+        "window_accuracy": 0.95,
+        "window_correct": 19,
+        "window_total": 20
+      },
+      {
+        "window": 8,
+        "start_idx": 140,
+        "end_idx": 160,
+        "window_accuracy": 0.8,
+        "window_correct": 16,
+        "window_total": 20
+      },
+      {
+        "window": 9,
+        "start_idx": 160,
+        "end_idx": 180,
+        "window_accuracy": 0.85,
+        "window_correct": 17,
+        "window_total": 20
+      },
+      {
+        "window": 10,
+        "start_idx": 180,
+        "end_idx": 200,
+        "window_accuracy": 0.75,
+        "window_correct": 15,
+        "window_total": 20
+      }
+    ]
+  },
+  "test_error_log": {
+    "accuracy": 0.84,
+    "errors": [
+      {
+        "window": 1,
+        "global_index": 2,
+        "prediction": "5.0",
+        "ground_truth": "0.05"
+      },
+      {
+        "window": 1,
+        "global_index": 14,
+        "prediction": "0.48",
+        "ground_truth": "0.47"
+      },
+      {
+        "window": 1,
+        "global_index": 8,
+        "prediction": "0.15",
+        "ground_truth": "15.0"
+      },
+      {
+        "window": 1,
+        "global_index": 7,
+        "prediction": "10652.59",
+        "ground_truth": "11717.85"
+      },
+      {
+        "window": 1,
+        "global_index": 19,
+        "prediction": "82207.91",
+        "ground_truth": "89606.94"
+      },
+      {
+        "window": 2,
+        "global_index": 35,
+        "prediction": "0.15",
+        "ground_truth": "15.0"
+      },
+      {
+        "window": 2,
+        "global_index": 36,
+        "prediction": "0.38",
+        "ground_truth": "37.5"
+      },
+      {
+        "window": 2,
+        "global_index": 37,
+        "prediction": "0.17",
+        "ground_truth": "18.45"
+      },
+      {
+        "window": 2,
+        "global_index": 29,
+        "prediction": "3.92",
+        "ground_truth": "18.45"
+      },
+      {
+        "window": 2,
+        "global_index": 34,
+        "prediction": "1.79",
+        "ground_truth": "94.29"
+      },
+      {
+        "window": 3,
+        "global_index": 40,
+        "prediction": "0.08",
+        "ground_truth": "0.07"
+      },
+      {
+        "window": 3,
+        "global_index": 48,
+        "prediction": "0.07",
+        "ground_truth": "6.63"
+      },
+      {
+        "window": 3,
+        "global_index": 42,
+        "prediction": "147651.53",
+        "ground_truth": "147651.39"
+      },
+      {
+        "window": 3,
+        "global_index": 55,
+        "prediction": "974.49",
+        "ground_truth": "15092.44"
+      },
+      {
+        "window": 4,
+        "global_index": 79,
+        "prediction": "0.02",
+        "ground_truth": "0.08"
+      },
+      {
+        "window": 5,
+        "global_index": 87,
+        "prediction": "136842.11",
+        "ground_truth": "2600000.0"
+      },
+      {
+        "window": 5,
+        "global_index": 94,
+        "prediction": "314.07",
+        "ground_truth": "326.04"
+      },
+      {
+        "window": 6,
+        "global_index": 119,
+        "prediction": "34.07",
+        "ground_truth": "0.34"
+      },
+      {
+        "window": 6,
+        "global_index": 116,
+        "prediction": "0.19",
+        "ground_truth": "0.18"
+      },
+      {
+        "window": 7,
+        "global_index": 122,
+        "prediction": "125483.30",
+        "ground_truth": "125482.47"
+      },
+      {
+        "window": 8,
+        "global_index": 146,
+        "prediction": "500.0",
+        "ground_truth": "-1499.76"
+      },
+      {
+        "window": 8,
+        "global_index": 152,
+        "prediction": "69332.22",
+        "ground_truth": "9615.38"
+      },
+      {
+        "window": 8,
+        "global_index": 159,
+        "prediction": "1.65",
+        "ground_truth": "1.64"
+      },
+      {
+        "window": 8,
+        "global_index": 141,
+        "prediction": "No final answer found",
+        "ground_truth": "0.03"
+      },
+      {
+        "window": 9,
+        "global_index": 167,
+        "prediction": "230.26",
+        "ground_truth": "2297.17"
+      },
+      {
+        "window": 9,
+        "global_index": 173,
+        "prediction": "No final answer found",
+        "ground_truth": "14.14"
+      },
+      {
+        "window": 9,
+        "global_index": 178,
+        "prediction": "No final answer found",
+        "ground_truth": "107.61"
+      },
+      {
+        "window": 10,
+        "global_index": 184,
+        "prediction": "61027.37",
+        "ground_truth": "61027.09"
+      },
+      {
+        "window": 10,
+        "global_index": 197,
+        "prediction": "99367.27",
+        "ground_truth": "133735.27"
+      },
+      {
+        "window": 10,
+        "global_index": 186,
+        "prediction": "0.66",
+        "ground_truth": "0.65"
+      },
+      {
+        "window": 10,
+        "global_index": 196,
+        "prediction": "6.91",
+        "ground_truth": "6.9"
+      },
+      {
+        "window": 10,
+        "global_index": 191,
+        "prediction": "No final answer found",
+        "ground_truth": "10.61"
+      }
+    ]
+  }
+}

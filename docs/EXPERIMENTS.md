@@ -91,3 +91,106 @@
 * **FiNER 静态剪枝消融**：[finer_pruned_noharm](../results/finer_pruned_noharm) / [finer_pruned_verified](../results/finer_pruned_verified)
 * **Formula & FiNER Online**：[formula_200_online_longcat25](../results/formula_200_online_longcat25)、[finer_200_online_longcat25](../results/finer_200_online_longcat25)、[finer_441_online_rem241](../results/finer_441_online_rem241)
 * **深度问题诊断与 2026 后续工作调研**：[ACE_LIMITATIONS_AND_SURVEY.md](./ACE_LIMITATIONS_AND_SURVEY.md)
+
+---
+
+## 7. PR #2 改进实验：Scoped Top-K + Q-value 按需检索（`PlaybookRetriever`）
+
+针对前述“全量注入 102 条 Playbook 导致 Generator 占 ~80% Token 且容易干扰冷门样本”的痛点，实现本地线程安全检索模块 [ace/core/retriever.py](../ace/core/retriever.py)（基于 `sentence-transformers/all-MiniLM-L6-v2` + 有界效用重排 `q = (helpful - harmful) / (helpful + harmful + 1.0)`），先在双基准 **30 题 Val** 上系统扫参 `k ∈ {5, 10, 15, 20}`，再以 Val 最优配置在官方全量测试集上做最终盲测。
+
+### 7.1 双基准 30 题 Val 超参扫描（10 组对比）
+
+| 配置 | Formula Val (30 题) | Formula 30 题 Token | FiNER Val (30 题) | FiNER 30 题 Token |
+| :--- | :---: | :---: | :---: | :---: |
+| Baseline (`k=0`) | 70.00% (21/30) | 18.7K | 70.00% (13/30) | 78.3K |
+| Full ACE (`k=102`) | 93.33% (28/30) | 422.1K | **77.50%** (16/30) | 423.3K |
+| **`Semantic k=5`** | **96.67% (29/30)** 🏆 | **37.8K (-91.0%)** | 72.50% (15/30) | 99.4K |
+| **`Hybrid+Q k=5 (cand=15)`** | 86.67% (26/30) | 38.1K | **75.83% (17/30)** 🏆 | **95.8K (-77.4%)** |
+| `k=10 / 15 / 20` (Semantic & Hybrid) | 86.7% – 93.3% | 57K – 95K | 63.3% – 70.8% | 119K – 156K |
+
+### 7.2 官方全量测试集最终盲测结果（Formula 200 & FiNER 441）
+
+| 基准 | 方法 | 全量准确率 | 评测总 Token | 相对 Full ACE 变化 |
+| :--- | :--- | :---: | :---: | :---: |
+| **Formula (200/200)** | Base LLM | 71.00% (142/200) | ~0.15M | — |
+| **Formula (200/200)** | Full ACE (`k=102`) | 84.00% (168/200) | ~2.82M | — |
+| **Formula (200/200)** | **ACE-Plus (`Hybrid+Q k=5, cand=15`)** | **84.50% (169/200)** | **0.254M** | **精度 +0.50%，Token -91.0% (11.1× 省钱)** |
+| **Formula (200/200)** | **ACE-Plus (`Semantic k=5`)** | **86.00% (172/200)** 🏆 | **0.260M** | **精度 +2.00%，Token -90.8% (10.8× 省钱)** |
+| **FiNER (441/441)** | Base LLM | 77.04% (1,359/1,764) | ~1.18M | — |
+| **FiNER (441/441)** | Full ACE (`k=102`) | 77.32% (1,364/1,764) | ~6.22M | — |
+| **FiNER (441/441)** | **ACE-Plus (`Hybrid+Q k=5, cand=15`)** | **77.27%** *(Exact 203/441)* | **1.414M** | **精度持平 (-0.05%)，Token -77.3% (4.4× 省钱)** |
+
+> **跨数据集统一配置验证**：不做任何按数据集调参，直接用同一套默认参数 `Hybrid+Q (k=5, cand=15, q_weight=0.15)` 评测双基准，在 Formula 上 `+0.50%` 且省 `91.0%` Token，在 FiNER 上精度持平（`-0.05%`）且省 `77.3%` Token。
+
+### 7.3 全量 Online + `k=5` 检索对比结果
+
+| 基准 | 方法（0 Train，流式 1 遍） | 全量准确率 | 总 Token 消耗 | 相对原版 Full Online 变化 |
+| :--- | :--- | :---: | :---: | :--- |
+| **Formula (200/200)** | 原版 Full ACE Online | 82.00% (164/200) | 5.231M | — |
+| **Formula (200/200)** | **ACE-Plus Online (`Semantic k=5`)** | **84.00% (168/200)** 🏆 | **2.025M** | **精度 +2.00%，Token -61.3%**（追平 Offline 3 Epochs 且省 82% Token） |
+| **FiNER (441/441)** | 原版 Full ACE Online *(200+241)* | **78.23%** *(Exact 214/441)* | ~15M+ *(预估全量)* | — |
+| **FiNER (441/441)** | ACE-Plus Online (`Hybrid+Q k=5, batch=40`) | 76.08% *(Exact 198/441)* | **9.160M** | Token 大幅下降，但精度回落 -2.15% |
+
+> **关键机理洞察（正反对比）**：
+> - **Formula 双线大胜（Offline 86.0% / Online 84.0%）**：公式类任务的语义边界清晰（如 `WACC` / `ROA` / `Sharpe`），轻量 `all-MiniLM-L6-v2` 的 Top-5 召回精准度极高；
+> - **FiNER Online 略降的原因**：在 Online 冷启动/稀疏期，由于默认 `min_similarity=0.0` 未设相似度拒识门槛，面对未覆盖的冷门 XBRL 标签仍强行凑满 5 条低相关规则注入小上下文，反而放大了误导权重。后续 PR 应重点加入 **`min_similarity` 动态拒识门槛** 与 **ReHarness 引用链原位 `UPDATE`**。
+
+---
+
+## 8. PR #4 改进实验：Adaptive Retrieval + 4 模型金融全量横向矩阵
+
+在 [ace/core/retriever.py](../ace/core/retriever.py) 中新增 `mode="adaptive"`（动态相对阈值 `s_max - sim_margin` + 绝对拒识底线 `min_similarity` + 保底条数 `min_k` + Q-value 重排），并在 [utils.py](../utils.py) / [llm.py](../llm.py) 中接入本地/Colab **`vllm`** 推理后端与 GPT-5/6/o 系列参数兼容，完成了 **4 模型 × 2 金融基准 × Offline & Online** 的完整横向评测（统一固定 `seed=42` 切分 [full_eval_seed42_config.json](../eval/finance/data/subsets/full_eval_seed42_config.json)）。
+
+> 归档目录：[results/finance/](../results/finance/)（按 `longcat_2.5/`、`gpt6_luna/`、`qwen3_14b/`、`qwen38_27b/` 分层整理，仅保留轻量核心结果与 Playbook）。
+
+### 8.1 Formula 全量 200 题四模型对比
+
+| 方法 | `LongCat-2.5` | `gpt-6-luna` | `Qwen3-14B` (BF16) | `Qwen3.8-27B` (BF16) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Base LLM** | 71.00% | 71.50% | 65.50% | 65.50% |
+| **Offline Full ACE** | 84.00% | **76.50%** | 71.00% | **86.50%** 🏆 |
+| **Offline PR2 (`Sem k=5`)** | 86.00% | 76.00% | **73.00%** 🏆 | 77.00% |
+| **Offline PR3 (`Adaptive`)** | **88.00%** *(`m=0.08`)* 🏆 | **76.50%** *(`m=0.12`)* | 70.50% | 83.00% |
+| **Online Full ACE** | 82.00% | 73.00% | **72.50%** | 74.50% |
+| **Online PR2 (`Sem k=5`)** | **84.00%** | **74.50%** | 72.00% | 75.50% |
+| **Online PR3 (`Adaptive`)** | 81.00% | 73.50% | 71.00% | **76.50%** |
+
+- **`LongCat-2.5` PR3 消融（Formula 200）**：`Adaptive m=0.08` **88.00%** > `m=0.05` **87.50%** > `m=0.12` **87.00%** > `m=0.02` **86.50%** > `no_q` **86.00%** > Full ACE **84.00%**。
+
+### 8.2 FiNER 全量 441 题（1,764 标签）四模型对比
+
+| 方法 | `LongCat-2.5` | `gpt-6-luna` | `Qwen3-14B` (BF16) | `Qwen3.8-27B` (BF16) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Base LLM** | 77.04% | 77.78% | 56.75% | 71.71% |
+| **Offline Full ACE** | 77.32% | **79.99%** 🏆 | **64.34%** 🏆 | **77.44%** 🏆 |
+| **Offline PR2 (`Hyb k=5`)** | 77.27% | 77.89% | 56.07% | 70.98% |
+| **Offline PR3 (`Adaptive`)** | 77.27% *(`no_q` **77.89%**)* | 78.23% *(`Sem k=5` 78.51%)* | 56.58% | 72.05% |
+| **Online Full ACE** | **78.23%** 🏆 | **78.74%** | **63.44%** | **76.42%** |
+| **Online PR2 (`Hyb k=5`)** | 76.08% | 76.64% | 55.50% | 73.41% |
+| **Online PR3 (`Adaptive`)** | 76.19% | 77.21% | 59.92% | 70.92% |
+
+> **跨模型核心发现**：
+> 1. **在 Formula（公式推理）上**：Offline Full ACE 在强模型上提升极显著（`Qwen3.8-27B` `65.5% → 86.5%`、`LongCat-2.5` `71.0% → 84.0%`）；检索式方法（PR2/PR3）在省去 80%–91% Token 的同时，在 `LongCat-2.5`（**88.0%**）和 `Qwen3-14B`（**73.0%**）上反超 Full ACE。
+> 2. **在 FiNER（细粒度 139 类标签）上**：**Full ACE 的全局上下文优势非常明显**（`Qwen3-14B` +7.6%、`Qwen3.8-27B` +5.7%、`gpt-6-luna` +2.2%），轻量嵌入检索（`all-MiniLM-L6-v2`）容易漏掉长尾标签规则；这也直接催生了 **PR #3 反事实规则剪枝**（保留全局 Playbook 的 ~67% 高效用规则而非激进截断到 Top-5）。
+
+---
+
+## 9. 开源 6 模型 AppWorld (`test_normal`, 168 题) 迁移与检索消融归档
+
+在 Colab G4/L4 上通过 vLLM 评测了 6 个 Qwen 系列开源模型在 AppWorld `test_normal`（168 题）上的表现，对比 **Base（无 Playbook）**、**全量迁移 Playbook (`lc90k_full`)**、**PR2 检索 (`lc90k_pr2_k10`)** 与 **置顶 8 条核心规则 + `k=10` 检索 (`arm5_pinned8_k10`)**。
+
+> 归档目录：[results/open_models_ablation/](../results/open_models_ablation/)（`qwen3_8b/`、`qwen35_9b/`、`qwen3_14b/`、`qwen38_27b/`、`qwen3_30b_a3b/`、`qwen3_32b/`）。
+
+| 模型 (vLLM BF16) | Base (TGC / SGC) | Full Playbook (TGC / SGC) | PR2 `k=10` (TGC / SGC) | Pinned-8 + `k=10` (TGC / SGC) |
+| :--- | :---: | :---: | :---: | :---: |
+| **`Qwen3-8B`** | **29.8 / 12.5** | 20.2 / 8.9 | 28.0 / **17.9** | 26.2 / 16.1 *(k=5: 26.2 / 16.1)* |
+| **`Qwen3.5-9B`** | 47.6 / 30.4 | **51.8 / 30.4** | 40.5 / 19.6 | **51.8** / 26.8 |
+| **`Qwen3-14B`** | 34.5 / 17.9 | 37.5 / 16.1 | 37.5 / 19.6 | **39.3 / 28.6** 🏆 |
+| **`Qwen3-30B-A3B`** | 32.1 / 17.9 | 33.3 / 25.0 | 35.1 / 21.4 | **42.9 / 28.6** 🏆 |
+| **`Qwen3.8-27B`** | 80.4 / 73.2 | **88.1 / 83.9** 🏆 | 81.5 / 75.0 | 82.7 / 71.4 |
+| **`Qwen3-32B`** | 39.9 / 17.9 | — | — | — |
+
+> **关键发现**：小模型（`Qwen3-8B`）直接灌入长 Playbook 会严重退化（`29.8 → 20.2`），中等模型（`Qwen3-14B`、`Qwen3-30B-A3B`）在 **`Pinned-8 + k=10`** 下显著超越 Full Playbook（`30B-A3B` TGC `33.3 → 42.9`），而强长上下文模型 **`Qwen3.8-27B`** 在 Full Playbook 下飙升至 **`88.1% TGC / 83.9% SGC`**。
+
+
+

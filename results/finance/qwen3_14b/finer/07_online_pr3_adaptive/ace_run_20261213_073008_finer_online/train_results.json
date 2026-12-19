@@ -1,0 +1,781 @@
+{
+  "train_results": [
+    {
+      "window": 1,
+      "global_step": 20,
+      "train_result": {
+        "pre_train_accuracy": 0.5375,
+        "post_train_accuracy": 0.775
+      },
+      "cumulative_test_accuracy": 0.5875,
+      "playbook_num_tokens": 657,
+      "playbook_length": 2821,
+      "playbook_stats": {
+        "total_bullets": 8,
+        "high_performing": 0,
+        "problematic": 0,
+        "unused": 8,
+        "by_section": {
+          "COMMON MISTAKES TO AVOID": {
+            "count": 7,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 1,
+            "helpful": 0,
+            "harmful": 0
+          }
+        }
+      }
+    },
+    {
+      "window": 2,
+      "global_step": 40,
+      "train_result": {
+        "pre_train_accuracy": 0.6,
+        "post_train_accuracy": 0.6375
+      },
+      "cumulative_test_accuracy": 0.5875,
+      "playbook_num_tokens": 2271,
+      "playbook_length": 9936,
+      "playbook_stats": {
+        "total_bullets": 30,
+        "high_performing": 0,
+        "problematic": 0,
+        "unused": 30,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 4,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 20,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 6,
+            "helpful": 0,
+            "harmful": 0
+          }
+        }
+      }
+    },
+    {
+      "window": 3,
+      "global_step": 60,
+      "train_result": {
+        "pre_train_accuracy": 0.5375,
+        "post_train_accuracy": 0.55
+      },
+      "cumulative_test_accuracy": 0.5625,
+      "playbook_num_tokens": 3027,
+      "playbook_length": 13379,
+      "playbook_stats": {
+        "total_bullets": 37,
+        "high_performing": 0,
+        "problematic": 0,
+        "unused": 37,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 11,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 20,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 6,
+            "helpful": 0,
+            "harmful": 0
+          }
+        }
+      }
+    },
+    {
+      "window": 4,
+      "global_step": 80,
+      "train_result": {
+        "pre_train_accuracy": 0.55,
+        "post_train_accuracy": 0.5625
+      },
+      "cumulative_test_accuracy": 0.5625,
+      "playbook_num_tokens": 4361,
+      "playbook_length": 19379,
+      "playbook_stats": {
+        "total_bullets": 53,
+        "high_performing": 0,
+        "problematic": 0,
+        "unused": 53,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 9,
+            "helpful": 0,
+            "harmful": 0
+          }
+        }
+      }
+    },
+    {
+      "window": 5,
+      "global_step": 100,
+      "train_result": {
+        "pre_train_accuracy": 0.4625,
+        "post_train_accuracy": 0.575
+      },
+      "cumulative_test_accuracy": 0.5475,
+      "playbook_num_tokens": 5690,
+      "playbook_length": 25486,
+      "playbook_stats": {
+        "total_bullets": 66,
+        "high_performing": 0,
+        "problematic": 0,
+        "unused": 65,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 35,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 9,
+            "helpful": 1,
+            "harmful": 0
+          }
+        }
+      }
+    },
+    {
+      "window": 6,
+      "global_step": 120,
+      "train_result": {
+        "pre_train_accuracy": 0.6,
+        "post_train_accuracy": 0.6
+      },
+      "cumulative_test_accuracy": 0.5583333333333333,
+      "playbook_num_tokens": 6535,
+      "playbook_length": 29278,
+      "playbook_stats": {
+        "total_bullets": 75,
+        "high_performing": 0,
+        "problematic": 0,
+        "unused": 74,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 44,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 9,
+            "helpful": 1,
+            "harmful": 0
+          }
+        }
+      }
+    },
+    {
+      "window": 7,
+      "global_step": 140,
+      "train_result": {
+        "pre_train_accuracy": 0.5,
+        "post_train_accuracy": 0.4375
+      },
+      "cumulative_test_accuracy": 0.55,
+      "playbook_num_tokens": 7831,
+      "playbook_length": 35180,
+      "playbook_stats": {
+        "total_bullets": 87,
+        "high_performing": 0,
+        "problematic": 0,
+        "unused": 85,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 56,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 9,
+            "helpful": 2,
+            "harmful": 0
+          }
+        }
+      }
+    },
+    {
+      "window": 8,
+      "global_step": 160,
+      "train_result": {
+        "pre_train_accuracy": 0.575,
+        "post_train_accuracy": 0.55
+      },
+      "cumulative_test_accuracy": 0.55625,
+      "playbook_num_tokens": 9366,
+      "playbook_length": 41887,
+      "playbook_stats": {
+        "total_bullets": 105,
+        "high_performing": 0,
+        "problematic": 1,
+        "unused": 103,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 68,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 15,
+            "helpful": 3,
+            "harmful": 1
+          }
+        }
+      }
+    },
+    {
+      "window": 9,
+      "global_step": 180,
+      "train_result": {
+        "pre_train_accuracy": 0.7125,
+        "post_train_accuracy": 0.725
+      },
+      "cumulative_test_accuracy": 0.5722222222222222,
+      "playbook_num_tokens": 10530,
+      "playbook_length": 47258,
+      "playbook_stats": {
+        "total_bullets": 117,
+        "high_performing": 0,
+        "problematic": 0,
+        "unused": 115,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 80,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 15,
+            "helpful": 4,
+            "harmful": 1
+          }
+        }
+      }
+    },
+    {
+      "window": 10,
+      "global_step": 200,
+      "train_result": {
+        "pre_train_accuracy": 0.625,
+        "post_train_accuracy": 0.6375
+      },
+      "cumulative_test_accuracy": 0.5775,
+      "playbook_num_tokens": 11870,
+      "playbook_length": 53088,
+      "playbook_stats": {
+        "total_bullets": 130,
+        "high_performing": 0,
+        "problematic": 0,
+        "unused": 127,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 93,
+            "helpful": 1,
+            "harmful": 0
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 15,
+            "helpful": 5,
+            "harmful": 1
+          }
+        }
+      }
+    },
+    {
+      "window": 11,
+      "global_step": 220,
+      "train_result": {
+        "pre_train_accuracy": 0.8,
+        "post_train_accuracy": 0.8375
+      },
+      "cumulative_test_accuracy": 0.5943181818181819,
+      "playbook_num_tokens": 13462,
+      "playbook_length": 60431,
+      "playbook_stats": {
+        "total_bullets": 148,
+        "high_performing": 0,
+        "problematic": 0,
+        "unused": 145,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 107,
+            "helpful": 2,
+            "harmful": 0
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 19,
+            "helpful": 5,
+            "harmful": 1
+          }
+        }
+      }
+    },
+    {
+      "window": 12,
+      "global_step": 240,
+      "train_result": {
+        "pre_train_accuracy": 0.5875,
+        "post_train_accuracy": 0.525
+      },
+      "cumulative_test_accuracy": 0.590625,
+      "playbook_num_tokens": 14827,
+      "playbook_length": 66476,
+      "playbook_stats": {
+        "total_bullets": 161,
+        "high_performing": 0,
+        "problematic": 1,
+        "unused": 155,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 120,
+            "helpful": 5,
+            "harmful": 1
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 19,
+            "helpful": 6,
+            "harmful": 1
+          }
+        }
+      }
+    },
+    {
+      "window": 13,
+      "global_step": 260,
+      "train_result": {
+        "pre_train_accuracy": 0.55,
+        "post_train_accuracy": 0.5125
+      },
+      "cumulative_test_accuracy": 0.5884615384615385,
+      "playbook_num_tokens": 15668,
+      "playbook_length": 70364,
+      "playbook_stats": {
+        "total_bullets": 171,
+        "high_performing": 0,
+        "problematic": 1,
+        "unused": 165,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 129,
+            "helpful": 7,
+            "harmful": 2
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 20,
+            "helpful": 7,
+            "harmful": 2
+          }
+        }
+      }
+    },
+    {
+      "window": 14,
+      "global_step": 280,
+      "train_result": {
+        "pre_train_accuracy": 0.6,
+        "post_train_accuracy": 0.6375
+      },
+      "cumulative_test_accuracy": 0.5875,
+      "playbook_num_tokens": 16604,
+      "playbook_length": 74740,
+      "playbook_stats": {
+        "total_bullets": 182,
+        "high_performing": 0,
+        "problematic": 1,
+        "unused": 176,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 139,
+            "helpful": 8,
+            "harmful": 3
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 21,
+            "helpful": 7,
+            "harmful": 3
+          }
+        }
+      }
+    },
+    {
+      "window": 15,
+      "global_step": 300,
+      "train_result": {
+        "pre_train_accuracy": 0.6125,
+        "post_train_accuracy": 0.625
+      },
+      "cumulative_test_accuracy": 0.5883333333333334,
+      "playbook_num_tokens": 17268,
+      "playbook_length": 77692,
+      "playbook_stats": {
+        "total_bullets": 189,
+        "high_performing": 0,
+        "problematic": 1,
+        "unused": 183,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 146,
+            "helpful": 9,
+            "harmful": 3
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 21,
+            "helpful": 7,
+            "harmful": 3
+          }
+        }
+      }
+    },
+    {
+      "window": 16,
+      "global_step": 320,
+      "train_result": {
+        "pre_train_accuracy": 0.5625,
+        "post_train_accuracy": 0.6
+      },
+      "cumulative_test_accuracy": 0.58828125,
+      "playbook_num_tokens": 18692,
+      "playbook_length": 84326,
+      "playbook_stats": {
+        "total_bullets": 204,
+        "high_performing": 0,
+        "problematic": 1,
+        "unused": 197,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 161,
+            "helpful": 11,
+            "harmful": 3
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 21,
+            "helpful": 8,
+            "harmful": 4
+          }
+        }
+      }
+    },
+    {
+      "window": 17,
+      "global_step": 340,
+      "train_result": {
+        "pre_train_accuracy": 0.7375,
+        "post_train_accuracy": 0.7625
+      },
+      "cumulative_test_accuracy": 0.5977941176470588,
+      "playbook_num_tokens": 19800,
+      "playbook_length": 89460,
+      "playbook_stats": {
+        "total_bullets": 215,
+        "high_performing": 0,
+        "problematic": 1,
+        "unused": 208,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 172,
+            "helpful": 14,
+            "harmful": 3
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 21,
+            "helpful": 9,
+            "harmful": 5
+          }
+        }
+      }
+    },
+    {
+      "window": 18,
+      "global_step": 360,
+      "train_result": {
+        "pre_train_accuracy": 0.6625,
+        "post_train_accuracy": 0.625
+      },
+      "cumulative_test_accuracy": 0.6013888888888889,
+      "playbook_num_tokens": 21074,
+      "playbook_length": 95183,
+      "playbook_stats": {
+        "total_bullets": 227,
+        "high_performing": 0,
+        "problematic": 1,
+        "unused": 220,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 184,
+            "helpful": 17,
+            "harmful": 3
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 21,
+            "helpful": 10,
+            "harmful": 5
+          }
+        }
+      }
+    },
+    {
+      "window": 19,
+      "global_step": 380,
+      "train_result": {
+        "pre_train_accuracy": 0.65,
+        "post_train_accuracy": 0.6875
+      },
+      "cumulative_test_accuracy": 0.6019736842105263,
+      "playbook_num_tokens": 22593,
+      "playbook_length": 102104,
+      "playbook_stats": {
+        "total_bullets": 243,
+        "high_performing": 1,
+        "problematic": 1,
+        "unused": 236,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 200,
+            "helpful": 20,
+            "harmful": 3
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 21,
+            "helpful": 11,
+            "harmful": 5
+          }
+        }
+      }
+    },
+    {
+      "window": 20,
+      "global_step": 400,
+      "train_result": {
+        "pre_train_accuracy": 0.55,
+        "post_train_accuracy": 0.55
+      },
+      "cumulative_test_accuracy": 0.598125,
+      "playbook_num_tokens": 22593,
+      "playbook_length": 102104,
+      "playbook_stats": {
+        "total_bullets": 243,
+        "high_performing": 2,
+        "problematic": 2,
+        "unused": 235,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 200,
+            "helpful": 23,
+            "harmful": 5
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 22,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 21,
+            "helpful": 12,
+            "harmful": 6
+          }
+        }
+      }
+    },
+    {
+      "window": 21,
+      "global_step": 420,
+      "train_result": {
+        "pre_train_accuracy": 0.6,
+        "post_train_accuracy": 0.6125
+      },
+      "cumulative_test_accuracy": 0.5988095238095238,
+      "playbook_num_tokens": 23739,
+      "playbook_length": 107302,
+      "playbook_stats": {
+        "total_bullets": 255,
+        "high_performing": 2,
+        "problematic": 3,
+        "unused": 247,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 209,
+            "helpful": 26,
+            "harmful": 7
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 25,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 21,
+            "helpful": 12,
+            "harmful": 6
+          }
+        }
+      }
+    },
+    {
+      "window": 22,
+      "global_step": 440,
+      "train_result": {
+        "pre_train_accuracy": 0.6,
+        "post_train_accuracy": 0.6375
+      },
+      "cumulative_test_accuracy": 0.5988636363636364,
+      "playbook_num_tokens": 24797,
+      "playbook_length": 112136,
+      "playbook_stats": {
+        "total_bullets": 266,
+        "high_performing": 1,
+        "problematic": 3,
+        "unused": 258,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 219,
+            "helpful": 27,
+            "harmful": 10
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 25,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 22,
+            "helpful": 12,
+            "harmful": 6
+          }
+        }
+      }
+    },
+    {
+      "window": 23,
+      "global_step": 441,
+      "train_result": {
+        "pre_train_accuracy": 0.75,
+        "post_train_accuracy": 1.0
+      },
+      "cumulative_test_accuracy": 0.5992063492063492,
+      "playbook_num_tokens": 24922,
+      "playbook_length": 112711,
+      "playbook_stats": {
+        "total_bullets": 267,
+        "high_performing": 1,
+        "problematic": 3,
+        "unused": 259,
+        "by_section": {
+          "FORMULAS & CALCULATIONS": {
+            "count": 220,
+            "helpful": 27,
+            "harmful": 10
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 25,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "CONTEXT CLUES & INDICATORS": {
+            "count": 22,
+            "helpful": 12,
+            "harmful": 6
+          }
+        }
+      }
+    }
+  ]
+}

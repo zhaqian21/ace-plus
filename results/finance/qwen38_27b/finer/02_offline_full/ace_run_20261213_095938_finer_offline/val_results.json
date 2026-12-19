@@ -1,0 +1,247 @@
+[
+  {
+    "epoch": 1,
+    "step": 100,
+    "val_results": {
+      "accuracy": 0.7416666666666667,
+      "correct": 16,
+      "total": 30,
+      "no_answer": 1
+    },
+    "error_log": {
+      "accuracy": 0.7416666666666667,
+      "errors": [
+        {
+          "index": 1,
+          "prediction": "DebtInstrumentFaceAmount,OperatingLossCarryforwards,OperatingLossCarryforwards,OperatingLossCarryforwards",
+          "ground_truth": "LongTermDebt,OperatingLossCarryforwards,OperatingLossCarryforwards,OperatingLossCarryforwards"
+        },
+        {
+          "index": 24,
+          "prediction": "InterestExpense,InterestExpense,LineOfCreditFacilityMaximumBorrowingCapacity,InterestExpense",
+          "ground_truth": "InterestExpenseDebt,InterestExpenseDebt,LineOfCreditFacilityMaximumBorrowingCapacity,InterestExpenseDebt"
+        },
+        {
+          "index": 0,
+          "prediction": "OperatingLeasesRentExpenseNet,TreasuryStockSharesAcquired,TreasuryStockValueAcquiredCostMethod,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod",
+          "ground_truth": "RestructuringCharges,TreasuryStockSharesAcquired,TreasuryStockValueAcquiredCostMethod,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod"
+        },
+        {
+          "index": 12,
+          "prediction": "MinorityInterestOwnershipPercentageByParent,Revenues,Revenues,Revenues",
+          "ground_truth": "EquityMethodInvestmentOwnershipPercentage,Revenues,Revenues,Revenues"
+        },
+        {
+          "index": 11,
+          "prediction": "FiniteLivedIntangibleAssetUsefulLife,NumberOfReportableSegments,NumberOfOperatingSegments,IncomeLossFromEquityMethodInvestments",
+          "ground_truth": "FiniteLivedIntangibleAssetUsefulLife,NumberOfOperatingSegments,NumberOfOperatingSegments,IncomeLossFromEquityMethodInvestments"
+        },
+        {
+          "index": 5,
+          "prediction": "LossContingencyAccrualAtCarryingValue,LossContingencyEstimateOfPossibleLoss,LossContingencyEstimateOfPossibleLoss,NumberOfOperatingSegments",
+          "ground_truth": "AccrualForEnvironmentalLossContingencies,GuaranteeObligationsMaximumExposure,GuaranteeObligationsMaximumExposure,NumberOfOperatingSegments"
+        },
+        {
+          "index": 16,
+          "prediction": "Depreciation,OperatingLeasesRentExpenseNet,OperatingLeasesRentExpenseNet,OperatingLeasesRentExpenseNet",
+          "ground_truth": "Depreciation,LeaseAndRentalExpense,LeaseAndRentalExpense,LeaseAndRentalExpense"
+        },
+        {
+          "index": 4,
+          "prediction": "RevenueRemainingPerformanceObligation,SaleOfStockNumberOfSharesIssuedInTransaction,BusinessCombinationConsiderationTransferred1,BusinessCombinationContingentConsiderationLiability",
+          "ground_truth": "RevenueRemainingPerformanceObligation,SaleOfStockNumberOfSharesIssuedInTransaction,PaymentsToAcquireBusinessesGross,BusinessCombinationContingentConsiderationLiability"
+        },
+        {
+          "index": 27,
+          "prediction": "DerivativeFixedInterestRate,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentBasisSpreadOnVariableRate1,LineOfCreditFacilityCommitmentFeePercentage",
+          "ground_truth": "DerivativeFixedInterestRate,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentBasisSpreadOnVariableRate1,LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage"
+        },
+        {
+          "index": 3,
+          "prediction": "AllocatedShareBasedCompensationExpense,RelatedPartyTransactionAmountsOfTransaction,RelatedPartyTransactionAmountsOfTransaction,MinorityInterestOwnershipPercentageByNoncontrollingOwners",
+          "ground_truth": "AmortizationOfIntangibleAssets,RevenueFromRelatedParties,RevenueFromRelatedParties,EquityMethodInvestmentOwnershipPercentage"
+        },
+        {
+          "index": 25,
+          "prediction": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,DebtInstrumentFaceAmount,LineOfCreditFacilityMaximumBorrowingCapacity",
+          "ground_truth": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity"
+        },
+        {
+          "index": 23,
+          "prediction": "Revenues,Revenues,RevenueRemainingPerformanceObligation,RevenueRemainingPerformanceObligation",
+          "ground_truth": "RevenueFromContractWithCustomerIncludingAssessedTax,RevenueFromContractWithCustomerIncludingAssessedTax,RevenueRemainingPerformanceObligation,RevenueRemainingPerformanceObligation"
+        },
+        {
+          "index": 2,
+          "prediction": "CumulativeEffectOfNewAccountingPrincipleInPeriodOfAdoption,Revenues,Revenues,Revenues",
+          "ground_truth": "IncomeTaxExpenseBenefit,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets"
+        },
+        {
+          "index": 17,
+          "prediction": "No final answer found",
+          "ground_truth": "CommonStockParOrStatedValuePerShare,StockRepurchaseProgramAuthorizedAmount1,StockRepurchaseProgramAuthorizedAmount1,TreasuryStockSharesAcquired"
+        }
+      ]
+    }
+  },
+  {
+    "epoch": 2,
+    "step": 100,
+    "val_results": {
+      "accuracy": 0.8,
+      "correct": 17,
+      "total": 30,
+      "no_answer": 0
+    },
+    "error_log": {
+      "accuracy": 0.8,
+      "errors": [
+        {
+          "index": 1,
+          "prediction": "DebtInstrumentFaceAmount,OperatingLossCarryforwards,OperatingLossCarryforwards,OperatingLossCarryforwards",
+          "ground_truth": "LongTermDebt,OperatingLossCarryforwards,OperatingLossCarryforwards,OperatingLossCarryforwards"
+        },
+        {
+          "index": 23,
+          "prediction": "Revenues,Revenues,RevenueRemainingPerformanceObligation,RevenueRemainingPerformanceObligation",
+          "ground_truth": "RevenueFromContractWithCustomerIncludingAssessedTax,RevenueFromContractWithCustomerIncludingAssessedTax,RevenueRemainingPerformanceObligation,RevenueRemainingPerformanceObligation"
+        },
+        {
+          "index": 27,
+          "prediction": "DerivativeFixedInterestRate,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentBasisSpreadOnVariableRate1,LineOfCreditFacilityCommitmentFeePercentage",
+          "ground_truth": "DerivativeFixedInterestRate,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentBasisSpreadOnVariableRate1,LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage"
+        },
+        {
+          "index": 12,
+          "prediction": "MinorityInterestOwnershipPercentageByParent,RevenueFromContractWithCustomerExcludingAssessedTax,RevenueFromContractWithCustomerExcludingAssessedTax,RevenueFromContractWithCustomerExcludingAssessedTax",
+          "ground_truth": "EquityMethodInvestmentOwnershipPercentage,Revenues,Revenues,Revenues"
+        },
+        {
+          "index": 20,
+          "prediction": "StockRepurchaseProgramRemainingAuthorizedRepurchaseAmount1,StockRepurchasedDuringPeriodShares,StockRepurchasedDuringPeriodShares,StockRepurchasedDuringPeriodShares",
+          "ground_truth": "StockRepurchaseProgramRemainingAuthorizedRepurchaseAmount1,TreasuryStockSharesAcquired,TreasuryStockSharesAcquired,TreasuryStockSharesAcquired"
+        },
+        {
+          "index": 0,
+          "prediction": "OperatingLeasesRentExpenseNet,StockRepurchasedDuringPeriodShares,TreasuryStockValueAcquiredCostMethod,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod",
+          "ground_truth": "RestructuringCharges,TreasuryStockSharesAcquired,TreasuryStockValueAcquiredCostMethod,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod"
+        },
+        {
+          "index": 25,
+          "prediction": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,DebtInstrumentFaceAmount,LineOfCreditFacilityMaximumBorrowingCapacity",
+          "ground_truth": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity"
+        },
+        {
+          "index": 4,
+          "prediction": "RevenueRemainingPerformanceObligation,SaleOfStockNumberOfSharesIssuedInTransaction,BusinessCombinationConsiderationTransferred1,BusinessCombinationContingentConsiderationLiability",
+          "ground_truth": "RevenueRemainingPerformanceObligation,SaleOfStockNumberOfSharesIssuedInTransaction,PaymentsToAcquireBusinessesGross,BusinessCombinationContingentConsiderationLiability"
+        },
+        {
+          "index": 19,
+          "prediction": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod",
+          "ground_truth": "CommonStockCapitalSharesReservedForFutureIssuance,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod"
+        },
+        {
+          "index": 6,
+          "prediction": "ConcentrationRiskPercentage1,RevenueFromContractWithCustomerExcludingAssessedTax,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant",
+          "ground_truth": "ConcentrationRiskPercentage1,Revenues,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant"
+        },
+        {
+          "index": 5,
+          "prediction": "LossContingencyAccrualAtCarryingValue,LossContingencyEstimateOfPossibleLoss,LossContingencyEstimateOfPossibleLoss,NumberOfOperatingSegments",
+          "ground_truth": "AccrualForEnvironmentalLossContingencies,GuaranteeObligationsMaximumExposure,GuaranteeObligationsMaximumExposure,NumberOfOperatingSegments"
+        },
+        {
+          "index": 3,
+          "prediction": "AllocatedShareBasedCompensationExpense,RevenueFromRelatedParties,RevenueFromRelatedParties,MinorityInterestOwnershipPercentageByNoncontrollingOwners",
+          "ground_truth": "AmortizationOfIntangibleAssets,RevenueFromRelatedParties,RevenueFromRelatedParties,EquityMethodInvestmentOwnershipPercentage"
+        },
+        {
+          "index": 17,
+          "prediction": "CommonStockParOrStatedValuePerShare,StockRepurchaseProgramAuthorizedAmount1,StockRepurchaseProgramAuthorizedAmount1,StockRepurchasedDuringPeriodShares",
+          "ground_truth": "CommonStockParOrStatedValuePerShare,StockRepurchaseProgramAuthorizedAmount1,StockRepurchaseProgramAuthorizedAmount1,TreasuryStockSharesAcquired"
+        }
+      ]
+    }
+  },
+  {
+    "epoch": 3,
+    "step": 100,
+    "val_results": {
+      "accuracy": 0.75,
+      "correct": 17,
+      "total": 30,
+      "no_answer": 2
+    },
+    "error_log": {
+      "accuracy": 0.75,
+      "errors": [
+        {
+          "index": 1,
+          "prediction": "DebtInstrumentFaceAmount,OperatingLossCarryforwards,OperatingLossCarryforwards,OperatingLossCarryforwards",
+          "ground_truth": "LongTermDebt,OperatingLossCarryforwards,OperatingLossCarryforwards,OperatingLossCarryforwards"
+        },
+        {
+          "index": 12,
+          "prediction": "EquityMethodInvestmentOwnershipPercentage,RevenueFromContractWithCustomerExcludingAssessedTax,RevenueFromContractWithCustomerExcludingAssessedTax,RevenueFromContractWithCustomerExcludingAssessedTax",
+          "ground_truth": "EquityMethodInvestmentOwnershipPercentage,Revenues,Revenues,Revenues"
+        },
+        {
+          "index": 4,
+          "prediction": "RevenueRemainingPerformanceObligation,SaleOfStockNumberOfSharesIssuedInTransaction,BusinessCombinationConsiderationTransferred1,BusinessCombinationContingentConsiderationLiability",
+          "ground_truth": "RevenueRemainingPerformanceObligation,SaleOfStockNumberOfSharesIssuedInTransaction,PaymentsToAcquireBusinessesGross,BusinessCombinationContingentConsiderationLiability"
+        },
+        {
+          "index": 6,
+          "prediction": "ConcentrationRiskPercentage1,RevenueFromContractWithCustomerExcludingAssessedTax,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant",
+          "ground_truth": "ConcentrationRiskPercentage1,Revenues,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant"
+        },
+        {
+          "index": 0,
+          "prediction": "OperatingLeasesRentExpenseNet,StockRepurchasedDuringPeriodShares,TreasuryStockValueAcquiredCostMethod,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod",
+          "ground_truth": "RestructuringCharges,TreasuryStockSharesAcquired,TreasuryStockValueAcquiredCostMethod,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod"
+        },
+        {
+          "index": 16,
+          "prediction": "Depreciation,OperatingLeasesRentExpenseNet,OperatingLeasesRentExpenseNet,OperatingLeasesRentExpenseNet",
+          "ground_truth": "Depreciation,LeaseAndRentalExpense,LeaseAndRentalExpense,LeaseAndRentalExpense"
+        },
+        {
+          "index": 3,
+          "prediction": "AllocatedShareBasedCompensationExpense,RevenueFromRelatedParties,RevenueFromRelatedParties,MinorityInterestOwnershipPercentageByNoncontrollingOwners",
+          "ground_truth": "AmortizationOfIntangibleAssets,RevenueFromRelatedParties,RevenueFromRelatedParties,EquityMethodInvestmentOwnershipPercentage"
+        },
+        {
+          "index": 27,
+          "prediction": "DerivativeFixedInterestRate,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentBasisSpreadOnVariableRate1,LineOfCreditFacilityCommitmentFeePercentage",
+          "ground_truth": "DerivativeFixedInterestRate,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentBasisSpreadOnVariableRate1,LineOfCreditFacilityUnusedCapacityCommitmentFeePercentage"
+        },
+        {
+          "index": 25,
+          "prediction": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,DebtInstrumentFaceAmount,LineOfCreditFacilityMaximumBorrowingCapacity",
+          "ground_truth": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity"
+        },
+        {
+          "index": 23,
+          "prediction": "Revenues,Revenues,RevenueRemainingPerformanceObligation,RevenueRemainingPerformanceObligation",
+          "ground_truth": "RevenueFromContractWithCustomerIncludingAssessedTax,RevenueFromContractWithCustomerIncludingAssessedTax,RevenueRemainingPerformanceObligation,RevenueRemainingPerformanceObligation"
+        },
+        {
+          "index": 5,
+          "prediction": "\"AccrualForEnvironmentalLossContingencies",
+          "ground_truth": "AccrualForEnvironmentalLossContingencies,GuaranteeObligationsMaximumExposure,GuaranteeObligationsMaximumExposure,NumberOfOperatingSegments"
+        },
+        {
+          "index": 11,
+          "prediction": "No final answer found",
+          "ground_truth": "FiniteLivedIntangibleAssetUsefulLife,NumberOfOperatingSegments,NumberOfOperatingSegments,IncomeLossFromEquityMethodInvestments"
+        },
+        {
+          "index": 17,
+          "prediction": "No final answer found",
+          "ground_truth": "CommonStockParOrStatedValuePerShare,StockRepurchaseProgramAuthorizedAmount1,StockRepurchaseProgramAuthorizedAmount1,TreasuryStockSharesAcquired"
+        }
+      ]
+    }
+  }
+]

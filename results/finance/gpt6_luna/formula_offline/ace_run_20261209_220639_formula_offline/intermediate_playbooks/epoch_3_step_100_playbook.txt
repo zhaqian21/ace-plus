@@ -1,0 +1,57 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+[calc-00001] helpful=0 harmful=0 :: For compounding, use A = P(1 + r/n)^(nt) for periodic compounding and A = Pe^(rt) for continuous compounding. Express rates as decimals, match n to the compounding frequency, and align time units; for a rate per period, FV = PV(1 + r_period)^n.
+[calc-00002] helpful=0 harmful=0 :: When simple annualization is specified for a short-term loan, annualized finance-charge rate = (total finance charges, including fees ÷ principal) × (days in a year ÷ loan-term days).
+[calc-00003] helpful=0 harmful=0 :: For the constant-growth dividend discount model, P₀ = D₁/(r − g); use the next-period dividend and express r and g as decimals.
+[calc-00004] helpful=0 harmful=0 :: Stock beta = Cov(stock returns, market returns) ÷ Var(market returns).
+[calc-00005] helpful=0 harmful=0 :: CPI inflation = ((current CPI − previous CPI) ÷ previous CPI) × 100; use the previous CPI as the base.
+[calc-00006] helpful=0 harmful=0 :: Common financial measures: working capital = current assets − current liabilities; ROA = net income ÷ total assets; accounts receivable turnover = net credit sales ÷ average accounts receivable; DSO = (accounts receivable ÷ period credit sales) × period days; DSCR = net operating income ÷ total debt service; interest coverage = EBIT ÷ interest expense. Keep units consistent.
+[calc-00007] helpful=0 harmful=0 :: WACC = (equity ÷ total capital × cost of equity) + (debt ÷ total capital × cost of debt × (1 − tax rate)); use the after-tax debt cost and consistent rate units.
+[calc-00008] helpful=0 harmful=0 :: Sharpe ratio = (portfolio return − risk-free rate) ÷ portfolio return standard deviation; use consistent rate units.
+[calc-00009] helpful=0 harmful=0 :: EPS = (net income − preferred dividends) ÷ average common shares; subtract preferred dividends before dividing.
+[calc-00010] helpful=0 harmful=0 :: Under the simplified operating cash flow formula, OCF = net income + depreciation − increase in working capital; add back noncash depreciation and subtract increases in working capital.
+[calc-00011] helpful=0 harmful=0 :: For a price-level exchange-rate adjustment of the form S₁ = S₀(P₁/P₀), keep the price-index ratio in the stated order.
+[calc-00015] helpful=0 harmful=0 :: For simple interest, I = P × r × t, with the annual rate as a decimal and time in years. Do not assume compounding unless the problem specifies or clearly implies it.
+[calc-00016] helpful=0 harmful=0 :: Sortino ratio = (portfolio return − risk-free rate) ÷ downside deviation. Use downside deviation rather than the overall standard deviation used in the Sharpe ratio, and keep units consistent.
+[calc-00017] helpful=0 harmful=0 :: Common ratios: P/E = share price ÷ earnings per share; dividend payout ratio = dividends per share ÷ earnings per share; debt-to-equity = the debt measure specified (often total liabilities) ÷ shareholders’ equity.
+[calc-00018] helpful=0 harmful=0 :: Inventory turnover = cost of goods sold ÷ average inventory; report it as a turnover ratio unless another format is requested.
+[calc-00019] helpful=0 harmful=0 :: CAPM expected return = risk-free rate + β × (market return − risk-free rate). Keep rate units consistent.
+[calc-00020] helpful=0 harmful=0 :: With corporate taxes, the Modigliani–Miller model gives levered firm value as V_L = V_U + T_cD, where the added value is the interest tax shield under the model’s assumptions.
+[calc-00021] helpful=0 harmful=0 :: For interest-rate parity, match rates to the currency quote, maturity, and compounding convention. For a one-year USD-per-EUR quote with annual rates, F = S × (1 + r_USD) ÷ (1 + r_EUR); reverse the rate placement for the inverse quote.
+[calc-00022] helpful=0 harmful=0 :: When asked for operating cash flow after a specified investment, subtract that investment: post-investment cash flow = OCF − investment.
+[calc-00024] helpful=0 harmful=0 :: Employed people = labor force × (1 − unemployment rate), with the unemployment rate as a decimal. Check that employed plus unemployed equals the labor force.
+[calc-00025] helpful=0 harmful=0 :: Jensen’s alpha = actual portfolio return − [risk-free rate + β × (market return − risk-free rate)]. Keep rates in consistent units.
+[calc-00026] helpful=0 harmful=0 :: Price-to-book ratio (P/B) = market price per share ÷ book value per share.
+[calc-00027] helpful=0 harmful=0 :: Market capitalization = shares outstanding × current price per share. Convert share counts to the actual number of shares before multiplying.
+[calc-00028] helpful=0 harmful=0 :: Trade balance = exports − imports. A negative result means imports exceed exports; convert stated units to the requested units.
+[calc-00029] helpful=0 harmful=0 :: Current ratio = current assets ÷ current liabilities. Keep monetary units consistent.
+[calc-00030] helpful=0 harmful=0 :: Treynor ratio = (portfolio return − risk-free rate) ÷ portfolio beta. Express both rates in the same units.
+[calc-00031] helpful=0 harmful=0 :: Quick ratio = (current assets − inventory) ÷ current liabilities. Keep monetary units consistent.
+[calc-00032] helpful=0 harmful=0 :: For a non-dividend-paying European call, Black–Scholes gives C = S₀N(d₁) − Xe^(−rt)N(d₂), where d₁ = [ln(S₀/X) + (r + σ²/2)t] ÷ (σ√t) and d₂ = d₁ − σ√t. Use decimal rates and volatility, time in years, and N as the standard normal cumulative distribution function.
+[calc-00033] helpful=0 harmful=0 :: Unemployment rate = unemployed people ÷ labor force × 100. Use counts from the same period and update them when the prompt describes a change.
+[calc-00036] helpful=0 harmful=0 :: Present value of a single future amount under periodic compounding = FV ÷ (1 + r)^n, where r is the rate per period and n is the number of periods. Match the rate and period units.
+[calc-00037] helpful=0 harmful=0 :: Under the constant-growth dividend model, cost of equity r = D₁ ÷ P₀ + g, where D₁ is the next-period dividend, P₀ is the current share price, and g is the growth rate. Express rates as decimals.
+[calc-00038] helpful=0 harmful=0 :: Operating margin = operating income ÷ revenue. Multiply by 100 when reporting it as a percentage, and keep monetary units consistent.
+[calc-00039] helpful=0 harmful=0 :: ROA = net income ÷ total assets; conventionally report it as a percentage by multiplying the ratio by 100, unless the prompt requests a decimal.
+[calc-00040] helpful=0 harmful=0 :: For a single future amount under continuous compounding, PV = FV × e^(−rt), where r is the annual rate as a decimal and t is time in years. Use this instead of the periodic-compounding formula when continuous compounding is specified.
+[calc-00044] helpful=0 harmful=0 :: Effective annual rate (EAR) from a nominal annual rate compounded m times per year = (1 + nominal rate ÷ m)^m − 1. Use the nominal rate as a decimal; principal does not affect the EAR, and report it in the requested decimal or percentage format.
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00012] helpful=0 harmful=0 :: Match the requested output convention: do not multiply a decimal rate by 100 unless a percentage is requested (0.57 equals 57%), and do not treat harmless trailing zeros such as 0.40 versus 0.4 as a numerical difference.
+[err-00023] helpful=0 harmful=0 :: For ROI, identify whether the prompt defines the numerator as incremental net gain or gross/new income. When net gain is required, subtract the investment from the proceeds or income before dividing by the investment; follow the requested decimal or percentage format.
+[err-00034] helpful=0 harmful=0 :: For the Sortino ratio, use downside deviation, not downside variance; variance has squared-return units and must be square-rooted to obtain deviation.
+[err-00043] helpful=0 harmful=0 :: When a return is expressed in percentage points but a plain numeric decimal is requested, divide by 100 before reporting or rounding (for example, −0.75 percentage points = −0.0075).
+## PROBLEM-SOLVING HEURISTICS
+
+[ph-00042] helpful=0 harmful=0 :: When a calculated answer conflicts with an expected result, recompute from the stated inputs and check it against the definitions and basic constraints. Do not force a mathematically supported answer to match an implausible or potentially misaligned reference.
+## CONTEXT CLUES & INDICATORS
+
+## OTHERS
+[misc-00013] helpful=0 harmful=0 :: Match rates, periods, time spans, units, and quote conventions to the problem statement. Keep full precision in intermediate steps and round only the final result to the requested precision.
+[misc-00014] helpful=0 harmful=0 :: If an answer differs from a reference by only a small rounding amount, verify the formula and unrounded result before changing a mathematically supported answer.
+[misc-00035] helpful=0 harmful=0 :: When checking a Black–Scholes call price, independently verify N(d₁), N(d₂), and the discounted-strike product Xe^(−rt)N(d₂) before the final subtraction.
+[misc-00041] helpful=0 harmful=0 :: Before reporting a calculated value, independently check error-prone intermediate arithmetic, especially powers and subsequent division. Confirm the final result agrees with those checks before rounding.

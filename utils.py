@@ -44,6 +44,7 @@ def initialize_clients(api_provider):
         if not api_key:
             raise ValueError("LongCat api key not found in environment variables")
     elif api_provider == "vllm":
+        # Local vLLM OpenAI-compatible server
         base_url = os.getenv('VLLM_BASE_URL', 'http://127.0.0.1:8000/v1')
         api_key = os.getenv('VLLM_API_KEY', 'EMPTY')
     else:

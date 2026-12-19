@@ -1,0 +1,54 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+[calc-00001] helpful=0 harmful=0 :: Common ratios: operating margin = operating income ÷ revenue; current ratio = current assets ÷ current liabilities; interest coverage = EBIT ÷ interest expense; P/B = market price per share ÷ book value per share; EV/EBITDA = enterprise value ÷ EBITDA; dividend yield = annual dividend per share ÷ share price. Matching units and scales cancel in ratios and multiples.
+[calc-00002] helpful=0 harmful=0 :: Performance measures: Treynor ratio = (fund return − risk-free rate) ÷ beta; Jensen's alpha = asset return − [risk-free rate + beta × (market return − risk-free rate)]; beta = covariance(asset returns, market returns) ÷ variance(market returns). Keep rate units consistent.
+[calc-00003] helpful=0 harmful=0 :: Gordon Growth Model: P₀ = D₁ ÷ (r − g), where D₁ is the next dividend and r and g use consistent rate units; the model requires r > g.
+[calc-00004] helpful=0 harmful=0 :: European put-call parity: P = C + PV(X) − S, where PV(X) is the present value of the exercise price; with a per-period rate r and t periods, PV(X) = X/(1+r)^t.
+[calc-00005] helpful=0 harmful=0 :: For nominal annual interest compounded n times per year, use A = P(1 + r/n)^(nt), with r as the annual rate in decimal form, n compounding periods per year, and t years.
+[calc-00006] helpful=0 harmful=0 :: Inflation rate = ((current CPI − previous CPI) ÷ previous CPI) × 100 when reporting the result as a percentage.
+[calc-00010] helpful=0 harmful=0 :: Net profit margin = net profit ÷ revenue × 100; gross profit margin = (revenue − cost of goods sold) ÷ revenue × 100. Use figures from the same period.
+[calc-00011] helpful=0 harmful=0 :: Sharpe ratio = (portfolio return − risk-free rate) ÷ portfolio standard deviation. Sortino ratio = (investment return − specified target return) ÷ downside deviation. Use consistent periods and units, and use the target stated in the prompt.
+[calc-00012] helpful=0 harmful=0 :: ROI = (amount received − initial investment) ÷ initial investment. Multiply by 100 only when a percentage is requested.
+[calc-00013] helpful=0 harmful=0 :: P/E ratio = market price per share ÷ earnings per share; keep both figures on a per-share basis.
+[calc-00014] helpful=0 harmful=0 :: Enterprise value = market capitalization + total debt − cash. Convert components to the same currency and scale before combining them.
+[calc-00015] helpful=0 harmful=0 :: Debt-to-equity ratio = total liabilities ÷ shareholders’ equity. Use amounts in matching units.
+[calc-00018] helpful=0 harmful=0 :: NPV = Σ[CFₜ/(1+r)ᵗ] − I₀: discount future cash flows to time 0, then subtract the initial investment. For equal end-of-period payments, ordinary-annuity PV = C × [1 − (1+r)⁻ⁿ]/r; for beginning-of-period payments, multiply that PV by (1+r). NPV is not the same as the PV of inflows.
+[calc-00019] helpful=0 harmful=0 :: Dividend payout ratio = dividends per share ÷ earnings per share. Report as a decimal unless a percentage is requested.
+[calc-00020] helpful=0 harmful=0 :: Inventory turnover = cost of goods sold ÷ average inventory.
+[calc-00021] helpful=0 harmful=0 :: Return on assets (ROA) = net income ÷ total assets; multiply by 100 when reporting it as a percentage. Use figures from the same period.
+[calc-00022] helpful=0 harmful=0 :: Debt service coverage ratio (DSCR) = net operating income ÷ debt service. Use amounts covering the same period and the debt-service measure specified in the prompt.
+[calc-00023] helpful=0 harmful=0 :: Under the indirect method, operating cash flow starts with net income, adds back noncash expenses, and subtracts increases in operating working capital; add decreases. Include other adjustments when specified.
+[calc-00024] helpful=0 harmful=0 :: Balance of trade = exports − imports. Use matching currencies and scales, preserve the sign, and convert units when the requested answer requires it.
+[calc-00025] helpful=0 harmful=0 :: Working capital = current assets − current liabilities. Use amounts from the same reporting date and in consistent units.
+[calc-00026] helpful=0 harmful=0 :: Simple interest: I = P × r × t, where P is principal, r is the annual rate as a decimal, and t is time in years.
+[calc-00027] helpful=0 harmful=0 :: Return on equity (ROE) = net income ÷ shareholders’ equity. Multiply by 100 when reporting it as a percentage; use consistent units and figures from the same period.
+[calc-00028] helpful=0 harmful=0 :: Under the standard corporate-tax debt tax-shield assumption, levered firm value = unlevered firm value + (corporate tax rate × debt). Express the tax rate as a decimal and use matching currency units.
+[calc-00029] helpful=0 harmful=0 :: GDP by the expenditure approach = consumption + investment + government spending + (exports − imports). Preserve the sign of net exports, use consistent units, and convert the total to the requested scale.
+[calc-00030] helpful=0 harmful=0 :: Days sales outstanding (DSO) = accounts receivable ÷ credit sales for the period × number of days in that period. Use the period length specified in the prompt.
+[calc-00031] helpful=0 harmful=0 :: Quick ratio (acid-test ratio) = (current assets − inventory − any other identified non-quick current assets) ÷ current liabilities. Use figures from the same reporting date.
+[calc-00032] helpful=0 harmful=0 :: Market capitalization = shares outstanding × market price per share. The market-cap contribution of a new issuance is newly issued shares × price per share.
+[calc-00033] helpful=0 harmful=0 :: For a nominal annual rate r compounded n times per year, effective annual rate = (1 + r/n)^n − 1. Use r as a decimal; report the result as a percentage only when requested.
+[calc-00034] helpful=0 harmful=0 :: For a PPP price-level adjustment defined using exchange-rate quote S, calculate P₁ = P₀ × (S₁/S₀). Confirm the quote convention and use consistent units.
+[calc-00035] helpful=0 harmful=0 :: For interest-rate parity, if the spot quote is units of currency A per unit of currency B, the forward quote is F = S × [(1 + r_A)/(1 + r_B)]^t, using annual effective rates and t in years. Match rates to the quote currencies; reverse the rate ratio for the inverse quote.
+[calc-00037] helpful=0 harmful=0 :: Earnings per share (EPS) = (net income − preferred dividends) ÷ weighted-average common shares outstanding. Align the income period and share-count basis, and round as requested.
+[calc-00038] helpful=0 harmful=0 :: WACC = [E/(D+E)] × cost of equity + [D/(D+E)] × cost of debt × (1 − tax rate), where E and D are market values of equity and debt. Use decimal rates; use a tax rate of zero if no tax applies.
+[calc-00039] helpful=0 harmful=0 :: For simple annualization of borrowing costs, annualized rate = [(interest + fees) ÷ amount borrowed] × (days in year ÷ loan days). Use the specified day-count basis and report as a decimal unless a percentage is requested.
+[calc-00040] helpful=0 harmful=0 :: Rearranging the Gordon Growth Model to solve for cost of equity: r = D₁ ÷ P₀ + g, where D₁ is the next dividend, P₀ is the current share price, and r and g use consistent rate units.
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00008] helpful=0 harmful=0 :: Keep rates in a consistent representation during calculations: for example, 0.05 and 5% are equivalent, but 0.05 is not 5 percentage points. Convert to a decimal when substituting into formulas, and multiply by 100 only when a percentage output is requested.
+[err-00016] helpful=0 harmful=0 :: Put-call parity constrains the relationship between call and put prices but does not determine either price individually. Check whether a pricing model and required inputs, such as volatility, are provided before giving a unique option price.
+## PROBLEM-SOLVING HEURISTICS
+
+[ph-00017] helpful=0 harmful=0 :: For exchange-rate questions comparing prices across dates, distinguish a direct currency conversion from a cross-period price adjustment. Identify the relevant prices, dates, and exchange-rate quote convention; do not substitute a single-date conversion when the prompt calls for a period-to-period relationship.
+[ph-00036] helpful=0 harmful=0 :: Unemployment rate = unemployed people ÷ labor force; labor force = employed people ÷ (1 − unemployment rate), with the rate as a decimal. An unchanged unemployed count does not by itself imply an unchanged rate if the labor force changes; follow an explicitly stated simplified convention when required.
+[ph-00041] helpful=0 harmful=0 :: After selecting the correct formula, independently check key arithmetic—especially exponentiation and subsequent multiplication—before rounding or reporting the result.
+## CONTEXT CLUES & INDICATORS
+
+## OTHERS
+[misc-00007] helpful=0 harmful=0 :: Before discounting cash flows, map each amount to its stated time relative to the valuation date: time 0 uses exponent 0 and is undiscounted; a cash flow at time t is divided by (1+r)^t. Check that the number and timing of payments match the prompt.
+[misc-00009] helpful=0 harmful=0 :: Retain sufficient precision until the final rounding. Follow any stated tie-breaking rule; if none is given and the value is exactly halfway between increments, use the standard rounding convention.

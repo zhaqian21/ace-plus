@@ -1,0 +1,40 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+[calc-00001] helpful=0 harmful=0 :: Core accounting ratios: EPS = (net income − preferred dividends) ÷ average common shares; ROE = net profit ÷ shareholders’ equity; operating margin = operating income ÷ revenue; current ratio = current assets ÷ current liabilities. Multiply ROE and operating margin by 100 only when reporting percentages.
+[calc-00002] helpful=0 harmful=0 :: Valuation and coverage ratios: P/B = market price per share ÷ book value per share; EV/EBITDA = enterprise value ÷ EBITDA; interest coverage = EBIT ÷ interest expense; dividend yield = annual dividend per share ÷ share price. Multiply by 100 only when a percentage is requested.
+[calc-00003] helpful=0 harmful=0 :: Investment risk measures: beta = covariance of asset and market returns ÷ variance of market returns; Treynor ratio = (portfolio return − risk-free rate) ÷ beta; Jensen’s alpha = portfolio return − [risk-free rate + beta × (market return − risk-free rate)]. Use consistent units for rates.
+[calc-00004] helpful=0 harmful=0 :: For European put-call parity with discrete compounding, P = C + X/(1+r)^t − S, where X is the exercise price and S is the stock price. Convert the rate to a decimal and follow the specified compounding convention.
+[calc-00005] helpful=0 harmful=0 :: For constant perpetual dividend growth, Gordon Growth value is P₀ = D₁/(r − g), where D₁ is the next dividend and the required return r must exceed growth rate g; express both rates in the same units.
+[calc-00006] helpful=0 harmful=0 :: For nominal annual rate r compounded n times per year over t years, use A = P(1 + r/n)^(nt), with r expressed as a decimal (n = 12 for monthly compounding). Inflation rate = ((current CPI − previous CPI) ÷ previous CPI) × 100.
+[calc-00009] helpful=0 harmful=0 :: Additional ratios: P/E = market price per share ÷ earnings per share; debt-to-equity commonly uses total liabilities ÷ shareholders’ equity when debt is defined broadly, but follow the question’s specified numerator; ROI = (investment proceeds − initial investment cost) ÷ initial investment cost. Multiply ROI by 100 only when reporting a percentage.
+[calc-00010] helpful=0 harmful=0 :: Gross profit margin = (revenue − cost of goods sold) ÷ revenue; net profit margin = net income ÷ revenue. Multiply by 100 when reporting either as a percentage.
+[calc-00011] helpful=0 harmful=0 :: Risk-adjusted return ratios: Sharpe = (portfolio return − risk-free rate) ÷ portfolio standard deviation; Sortino = (investment return − specified target return) ÷ downside risk. Keep returns and risk measures in consistent units.
+[calc-00012] helpful=0 harmful=0 :: Enterprise value = market capitalization + debt − cash. Keep all amounts in consistent units.
+[calc-00015] helpful=0 harmful=0 :: Balance of trade = value of exports − value of imports. Use consistent currency units; a negative result means imports exceed exports.
+[calc-00016] helpful=0 harmful=0 :: Working capital = current assets − current liabilities. Include only the listed current assets and liabilities, using consistent units.
+[calc-00017] helpful=0 harmful=0 :: Dividend payout ratio = dividends per share ÷ earnings per share. Multiply by 100 only when reporting it as a percentage.
+[calc-00018] helpful=0 harmful=0 :: Inventory turnover = cost of goods sold ÷ average inventory. Use consistent units for both amounts.
+[calc-00019] helpful=0 harmful=0 :: NPV = CF₀ + Σ[CFₜ ÷ (1 + r)ᵗ] for future cash flows at periods t ≥ 1; include any initial outlay as a negative CF₀. Discount ordinary-annuity payments at period end; for an annuity due, shift payments one period earlier.
+[calc-00020] helpful=0 harmful=0 :: Return on assets (ROA) = net income ÷ total assets. Multiply by 100 when reporting ROA as a percentage.
+[calc-00021] helpful=0 harmful=0 :: Simple interest = principal × annual interest rate × time in years. Express the rate as a decimal.
+[calc-00022] helpful=0 harmful=0 :: When the simplified operating cash flow (OCF) approximation is specified, use OCF = net income + depreciation − increase in working capital; an increase in working capital is a cash outflow.
+[calc-00023] helpful=0 harmful=0 :: Debt service coverage ratio (DSCR) = net operating income ÷ annual debt repayments.
+[calc-00024] helpful=0 harmful=0 :: Under the standard corporate tax-shield model, levered firm value = unlevered firm value + corporate tax rate × debt: V_L = V_U + T_C D.
+[calc-00025] helpful=0 harmful=0 :: Expenditure approach to GDP: GDP = consumption + investment + government spending + (exports − imports). Keep components in consistent units.
+[calc-00026] helpful=0 harmful=0 :: Days sales outstanding (DSO) = accounts receivable ÷ credit sales for the period × number of days in that period. Use the period length specified in the question and report the result in days.
+[calc-00027] helpful=0 harmful=0 :: Using the Gordon Growth model, cost of equity r = next-period dividend D₁ ÷ current share price P₀ + dividend growth rate g. Use the next expected dividend and express rates consistently.
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00008] helpful=0 harmful=0 :: Keep numerator and denominator in consistent units and scales; shared units such as millions cancel in ratios. Distinguish decimal rates from percentages (0.05 = 5%), match the requested decimal or percentage output, and apply the stated rounding convention only after completing the calculation.
+[err-00014] helpful=0 harmful=0 :: Distinguish direct currency conversion from cross-period price adjustment. For direct conversion, use the price and exchange rate for the same period; for a cross-period calculation, follow the specified relationship and time indices rather than automatically using the initial price and rate.
+## PROBLEM-SOLVING HEURISTICS
+
+[ph-00013] helpful=0 harmful=0 :: Put–call parity determines the relationship between call and put prices, not each option’s individual price or sensitivity. A rate change can determine the parity-spread change, but individual option changes require additional inputs and a pricing model.
+## CONTEXT CLUES & INDICATORS
+
+## OTHERS
+[misc-00007] helpful=0 harmful=0 :: Before discounting cash flows, identify each cash flow’s time index: a time-zero cash flow is undiscounted, and a cash flow at the end of period t is discounted by (1 + r)^t. Resolve ambiguous timing rather than silently shifting exponents.

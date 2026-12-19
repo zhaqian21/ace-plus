@@ -1,0 +1,21 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+[calc-00001] helpful=0 harmful=0 :: Core accounting ratios: EPS = (net income − preferred dividends) ÷ average common shares; ROE = net profit ÷ shareholders’ equity; operating margin = operating income ÷ revenue; current ratio = current assets ÷ current liabilities. Multiply ROE and operating margin by 100 only when reporting percentages.
+[calc-00002] helpful=0 harmful=0 :: Valuation and coverage ratios: P/B = market price per share ÷ book value per share; EV/EBITDA = enterprise value ÷ EBITDA; interest coverage = EBIT ÷ interest expense; dividend yield = annual dividend per share ÷ share price. Multiply by 100 only when a percentage is requested.
+[calc-00003] helpful=0 harmful=0 :: Investment risk measures: beta = covariance of asset and market returns ÷ variance of market returns; Treynor ratio = (portfolio return − risk-free rate) ÷ beta; Jensen’s alpha = portfolio return − [risk-free rate + beta × (market return − risk-free rate)]. Use consistent units for rates.
+[calc-00004] helpful=0 harmful=0 :: For European put-call parity with discrete compounding, P = C + X/(1+r)^t − S, where X is the exercise price and S is the stock price. Convert the rate to a decimal and follow the specified compounding convention.
+[calc-00005] helpful=0 harmful=0 :: For constant perpetual dividend growth, Gordon Growth value is P₀ = D₁/(r − g), where D₁ is the next dividend and the required return r must exceed growth rate g; express both rates in the same units.
+[calc-00006] helpful=0 harmful=0 :: For nominal annual rate r compounded n times per year over t years, use A = P(1 + r/n)^(nt), with r expressed as a decimal (n = 12 for monthly compounding). Inflation rate = ((current CPI − previous CPI) ÷ previous CPI) × 100.
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00008] helpful=0 harmful=0 :: Keep numerator and denominator in consistent units and scales; shared units such as millions cancel in ratios. Distinguish decimal rates from percentages (0.05 = 5%), match the requested decimal or percentage output, and apply the stated rounding convention only after completing the calculation.
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+## OTHERS
+[misc-00007] helpful=0 harmful=0 :: Before discounting cash flows, identify each cash flow’s time index: a time-zero cash flow is undiscounted, and a cash flow at the end of period t is discounted by (1 + r)^t. Resolve ambiguous timing rather than silently shifting exponents.

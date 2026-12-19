@@ -1,0 +1,23 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+[calc-00004] helpful=0 harmful=0 :: When calculating financial ratios like the Treynor Ratio or Jensen's Alpha, ensure the final answer is in decimal form, not percentage form. Convert percentages to decimals by dividing by 100.
+[calc-00005] helpful=0 harmful=0 :: When calculating financial ratios or metrics, ensure that the final answer adheres to the required format (e.g., decimal places, percentage vs. decimal) as specified in the question.
+[calc-00006] helpful=0 harmful=0 :: When calculating NPV, always include the initial investment as a negative cash flow at time zero. The formula is NPV = (CF1 / (1 + r)^1) + (CF2 / (1 + r)^2) + ... - Initial Investment.
+[calc-00007] helpful=0 harmful=0 :: Recognize that trailing zeros after the decimal can be omitted if the context allows for it, without affecting the correctness of the answer. Both 3.00 and 3.0 are valid representations of the same value.
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00001] helpful=0 harmful=0 :: Avoid providing only the calculation of a financial ratio without explaining its significance. Always interpret the result in the context of industry benchmarks or comparative analysis when the question asks for the 'significance' of the ratio.
+[err-00002] helpful=0 harmful=0 :: Avoid premature rounding of intermediate values in calculations, especially in financial contexts like compound interest or NPV, as this can introduce cumulative errors that affect the final result.
+[err-00003] helpful=0 harmful=0 :: Be aware of rounding conventions in financial contexts. Some contexts may require rounding down when the third decimal is exactly 5 (e.g., 0.475 rounds to 0.47 instead of 0.48). Always follow the rounding rules specified in the question or context.
+## PROBLEM-SOLVING HEURISTICS
+
+[ph-00009] helpful=0 harmful=0 :: Always verify the timeline of cash flows in NPV calculations. The initial cash flow should be treated as occurring at t=0 (no discounting), and subsequent cash flows should be discounted based on their respective time periods.
+[ph-00010] helpful=0 harmful=0 :: Always verify the intent of the question. If asked for the 'significance' of a financial ratio, provide an interpretation or analysis, not just the numerical value. Contextual understanding is crucial in financial reasoning.
+## CONTEXT CLUES & INDICATORS
+
+[ctx-00008] helpful=0 harmful=0 :: Pay close attention to formatting instructions in the question. If the answer is to be in decimal form, ensure percentages are converted by dividing by 100. If the question specifies rounding to the nearest hundredth, follow that precisely.
+## OTHERS

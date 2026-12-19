@@ -1,0 +1,30 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+[calc-00001] helpful=0 harmful=0 :: Common ratios: operating margin = operating income ÷ revenue; current ratio = current assets ÷ current liabilities; interest coverage = EBIT ÷ interest expense; P/B = market price per share ÷ book value per share; EV/EBITDA = enterprise value ÷ EBITDA; dividend yield = annual dividend per share ÷ share price. Matching units and scales cancel in ratios and multiples.
+[calc-00002] helpful=0 harmful=0 :: Performance measures: Treynor ratio = (fund return − risk-free rate) ÷ beta; Jensen's alpha = asset return − [risk-free rate + beta × (market return − risk-free rate)]; beta = covariance(asset returns, market returns) ÷ variance(market returns). Keep rate units consistent.
+[calc-00003] helpful=0 harmful=0 :: Gordon Growth Model: P₀ = D₁ ÷ (r − g), where D₁ is the next dividend and r and g use consistent rate units; the model requires r > g.
+[calc-00004] helpful=0 harmful=0 :: European put-call parity: P = C + PV(X) − S, where PV(X) is the present value of the exercise price; with a per-period rate r and t periods, PV(X) = X/(1+r)^t.
+[calc-00005] helpful=0 harmful=0 :: For nominal annual interest compounded n times per year, use A = P(1 + r/n)^(nt), with r as the annual rate in decimal form, n compounding periods per year, and t years.
+[calc-00006] helpful=0 harmful=0 :: Inflation rate = ((current CPI − previous CPI) ÷ previous CPI) × 100 when reporting the result as a percentage.
+[calc-00010] helpful=0 harmful=0 :: Net profit margin = net profit ÷ revenue × 100; gross profit margin = (revenue − cost of goods sold) ÷ revenue × 100. Use figures from the same period.
+[calc-00011] helpful=0 harmful=0 :: Sharpe ratio = (portfolio return − risk-free rate) ÷ portfolio standard deviation. Sortino ratio = (investment return − specified target return) ÷ downside deviation. Use consistent periods and units, and use the target stated in the prompt.
+[calc-00012] helpful=0 harmful=0 :: ROI = (amount received − initial investment) ÷ initial investment. Multiply by 100 only when a percentage is requested.
+[calc-00013] helpful=0 harmful=0 :: P/E ratio = market price per share ÷ earnings per share; keep both figures on a per-share basis.
+[calc-00014] helpful=0 harmful=0 :: Enterprise value = market capitalization + total debt − cash. Convert components to the same currency and scale before combining them.
+[calc-00015] helpful=0 harmful=0 :: Debt-to-equity ratio = total liabilities ÷ shareholders’ equity. Use amounts in matching units.
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00008] helpful=0 harmful=0 :: Keep rates in a consistent representation during calculations: for example, 0.05 and 5% are equivalent, but 0.05 is not 5 percentage points. Convert to a decimal when substituting into formulas, and multiply by 100 only when a percentage output is requested.
+[err-00016] helpful=0 harmful=0 :: Put-call parity constrains the relationship between call and put prices but does not determine either price individually. Check whether a pricing model and required inputs, such as volatility, are provided before giving a unique option price.
+## PROBLEM-SOLVING HEURISTICS
+
+[ph-00017] helpful=0 harmful=0 :: For exchange-rate questions comparing prices across dates, distinguish a direct currency conversion from a cross-period price adjustment. Identify the relevant prices, dates, and exchange-rate quote convention; do not substitute a single-date conversion when the prompt calls for a period-to-period relationship.
+## CONTEXT CLUES & INDICATORS
+
+## OTHERS
+[misc-00007] helpful=0 harmful=0 :: Before discounting cash flows, map each amount to its stated time relative to the valuation date: time 0 uses exponent 0 and is undiscounted; a cash flow at time t is divided by (1+r)^t. Check that the number and timing of payments match the prompt.
+[misc-00009] helpful=0 harmful=0 :: Retain sufficient precision until the final rounding. Follow any stated tie-breaking rule; if none is given and the value is exactly halfway between increments, use the standard rounding convention.

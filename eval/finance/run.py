@@ -30,7 +30,7 @@ def parse_args():
     
     # Model configuration
     parser.add_argument("--api_provider", type=str, default="sambanova",
-                        choices=["sambanova", "together", "openai", "commonstack", "longcat"], help="API provider")
+                        choices=["sambanova", "together", "openai", "commonstack", "longcat", "vllm"], help="API provider")
     parser.add_argument("--config_path", type=str, default="./eval/finance/data/sample_config.json",
                         help="Path to dataset config JSON file")
     parser.add_argument("--generator_model", type=str, 
@@ -88,6 +88,23 @@ def parse_args():
                         help="Enable bulletpoint analyzer for deduplication and merging")
     parser.add_argument("--bulletpoint_analyzer_threshold", type=float, default=0.90,
                         help="Similarity threshold for bulletpoint analyzer (0-1, default: 0.90)")
+
+    # Scoped retrieval configuration (ACE-Plus)
+    parser.add_argument("--retrieval_mode", type=str, default="none",
+                        choices=["none", "semantic", "hybrid", "adaptive"],
+                        help="Scoped playbook retrieval mode: none, semantic, hybrid, or adaptive (dynamic threshold + Q-value)")
+    parser.add_argument("--retrieval_top_k", type=int, default=5,
+                        help="Max bullets to inject when retrieval_mode != none")
+    parser.add_argument("--retrieval_cand_k", type=int, default=15,
+                        help="Stage-1 semantic candidate pool size for hybrid/adaptive reranking")
+    parser.add_argument("--retrieval_q_weight", type=float, default=0.15,
+                        help="Weight for bounded Q-value utility score in hybrid/adaptive retrieval")
+    parser.add_argument("--retrieval_min_sim", type=float, default=0.0,
+                        help="Absolute cosine similarity floor for rejection gating")
+    parser.add_argument("--retrieval_sim_margin", type=float, default=0.12,
+                        help="Relative margin below top similarity (s_max - sim_margin) for adaptive mode")
+    parser.add_argument("--retrieval_min_k", type=int, default=0,
+                        help="Minimum bullets to keep if above min_sim in adaptive mode")
     
     # Output configuration
     parser.add_argument("--save_path", type=str, required=True,
@@ -207,6 +224,21 @@ def main():
     else:
         print("Using empty playbook as initial playbook\n")
     
+    # Initialize optional scoped PlaybookRetriever
+    retriever = None
+    if args.retrieval_mode != "none":
+        from ace.core.retriever import PlaybookRetriever
+        retriever = PlaybookRetriever(
+            top_k=args.retrieval_top_k,
+            candidate_k=args.retrieval_cand_k,
+            mode=args.retrieval_mode,
+            q_weight=args.retrieval_q_weight,
+            min_similarity=args.retrieval_min_sim,
+            sim_margin=args.retrieval_sim_margin,
+            min_k=args.retrieval_min_k,
+        )
+        print(f"Enabled PlaybookRetriever(mode={args.retrieval_mode}, top_k={args.retrieval_top_k}, cand_k={args.retrieval_cand_k}, min_sim={args.retrieval_min_sim}, sim_margin={args.retrieval_sim_margin}, min_k={args.retrieval_min_k})\n")
+
     # Batched training when batch_size > 1
     AceCls = ACEBatch if args.batch_size > 1 else ACE
     ace_system = AceCls(
@@ -217,7 +249,8 @@ def main():
         max_tokens=args.max_tokens,
         initial_playbook=initial_playbook,
         use_bulletpoint_analyzer=args.use_bulletpoint_analyzer,
-        bulletpoint_analyzer_threshold=args.bulletpoint_analyzer_threshold
+        bulletpoint_analyzer_threshold=args.bulletpoint_analyzer_threshold,
+        retriever=retriever
     )
     
     # Prepare configuration

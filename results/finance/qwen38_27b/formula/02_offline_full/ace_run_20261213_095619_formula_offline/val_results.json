@@ -1,0 +1,112 @@
+[
+  {
+    "epoch": 1,
+    "step": 100,
+    "val_results": {
+      "accuracy": 0.8,
+      "correct": 24,
+      "total": 30,
+      "no_answer": 0
+    },
+    "error_log": {
+      "accuracy": 0.8,
+      "errors": [
+        {
+          "index": 5,
+          "prediction": "2350.0",
+          "ground_truth": "2350000000000.0"
+        },
+        {
+          "index": 3,
+          "prediction": "50000000.0",
+          "ground_truth": "-50000000.0"
+        },
+        {
+          "index": 15,
+          "prediction": "11398.82",
+          "ground_truth": "11398.77"
+        },
+        {
+          "index": 17,
+          "prediction": "17700.0",
+          "ground_truth": "17700000000000.0"
+        },
+        {
+          "index": 9,
+          "prediction": "3.56",
+          "ground_truth": "0.04"
+        },
+        {
+          "index": 13,
+          "prediction": "0.12",
+          "ground_truth": "0.14"
+        }
+      ]
+    }
+  },
+  {
+    "epoch": 2,
+    "step": 100,
+    "val_results": {
+      "accuracy": 0.8666666666666667,
+      "correct": 26,
+      "total": 30,
+      "no_answer": 0
+    },
+    "error_log": {
+      "accuracy": 0.8666666666666667,
+      "errors": [
+        {
+          "index": 16,
+          "prediction": "230.0",
+          "ground_truth": "230000000000.0"
+        },
+        {
+          "index": 15,
+          "prediction": "11398.83",
+          "ground_truth": "11398.77"
+        },
+        {
+          "index": 3,
+          "prediction": "50000000.0",
+          "ground_truth": "-50000000.0"
+        },
+        {
+          "index": 9,
+          "prediction": "3.56",
+          "ground_truth": "0.04"
+        }
+      ]
+    }
+  },
+  {
+    "epoch": 3,
+    "step": 100,
+    "val_results": {
+      "accuracy": 0.9,
+      "correct": 27,
+      "total": 30,
+      "no_answer": 1
+    },
+    "error_log": {
+      "accuracy": 0.9,
+      "errors": [
+        {
+          "index": 15,
+          "prediction": "11398.83",
+          "ground_truth": "11398.77"
+        },
+        {
+          "index": 3,
+          "prediction": "50000000.0",
+          "ground_truth": "-50000000.0"
+        },
+        {
+          "index": 13,
+          "prediction": "No final answer found",
+          "ground_truth": "0.14"
+        }
+      ]
+    }
+  }
+]
