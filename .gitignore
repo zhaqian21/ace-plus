@@ -5,4 +5,5 @@ __pycache__/
 */__pycache__/
 results/**/detailed_llm_logs/
 results/**/problematic_requests/
+results/val_sweep_*/*/*.json
 results/smoke_*/

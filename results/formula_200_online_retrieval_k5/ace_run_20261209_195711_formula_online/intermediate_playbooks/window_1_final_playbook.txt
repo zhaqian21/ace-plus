@@ -1,0 +1,20 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+[calc-00001] helpful=0 harmful=0 :: Key financial formulas: NPV = Σ CF_t / (1+r)^t (t starts at 0 for immediate cash flows); ROE = (Net Income / Shareholders' Equity) × 100; P/B Ratio = Current Market Price per Share / Book Value per Share; EPS = (Net Income − Preferred Dividends) / Weighted Average Shares Outstanding; Operating Margin = (Operating Income / Revenue) × 100; Interest Coverage Ratio = EBIT / Interest Expense; EV/EBITDA = Enterprise Value / EBITDA; Current Ratio = Current Assets / Current Liabilities; Dividend Yield = Annual Dividends per Share / Price per Share; Inflation Rate = ((CPI_current − CPI_previous) / CPI_previous) × 100; Beta = Covariance(stock, market) / Variance(market); Jensen's Alpha = R_i − [R_f + β × (R_m − R_f)]; Treynor Ratio = (R_p − R_f) / β; Gordon Growth Model: P_0 = D_1 / (r − g) where r > g; Put-Call Parity: P = C + X/(1+r)^t − S; Compound Interest: A = P(1 + r/n)^(n×t).
+[calc-00002] helpful=0 harmful=0 :: NPV timing convention: 'Initial' cash flow or investment occurs at t=0 and is NOT discounted. 'End of year N' means t=N; 'beginning of year N' means t=N−1; 'today/now' means t=0. If the problem says an initial cash inflow increases by a fixed amount annually for N years, the schedule is t=0 through t=N−1 (e.g., initial $1,000 increasing by $1,000 annually for 5 years at 10% → t=0: $1,000, t=1: $2,000, t=2: $3,000, t=3: $4,000, t=4: $5,000).
+[calc-00003] helpful=0 harmful=0 :: Unit and percentage handling: Convert percentage inputs to decimals (divide by 100) before computing formulas that expect decimals (e.g., Jensen's Alpha, Treynor Ratio, compound interest). When values are given in millions or billions, either convert both to base units or divide the numeric values directly when units are consistent (e.g., $700M / $50M = 700/50 = 14.0).
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00004] helpful=0 harmful=0 :: When a question asks for a 'plain floating point number,' report the decimal value without percentage symbols. For ratios/yields/returns this means 0.05, not '5%' or 5.0. Do NOT convert the result back to percentage points. Example: Jensen's Alpha result 0.022 → 0.02 (rounded), not 2.2.
+[err-00005] helpful=0 harmful=0 :: Rounding midpoint behavior: When a computed value falls exactly at a rounding midpoint (e.g., 0.475 when rounding to the nearest hundredth), the expected answer may truncate rather than round up. Standard round-half-up gives 0.48, but ground truth may expect 0.47. When the value ends in exactly 5 at the next decimal place with nothing after, consider truncation. Also check whether rounding is actually needed—if the result is already at or below the requested decimal places, report it as-is.
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+[ctx-00007] helpful=0 harmful=0 :: Timing and phrasing indicators in financial problems: 'initial' = t=0 (immediate, undiscounted); 'end of year N' = t=N; 'beginning of year N' = t=N−1; 'today/now' = t=0; 'increasing by $X annually' means each subsequent period's cash flow increases by that amount from the previous period.
+## OTHERS
+[misc-00006] helpful=0 harmful=0 :: For financial ratio calculations, use only the current/relevant values required by the formula. Ignore extraneous historical data, previous prices, or narrative context (e.g., for P/B Ratio use only current market price and current book value). Identify the specific formula first, then select only its required inputs.

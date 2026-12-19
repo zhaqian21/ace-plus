@@ -88,6 +88,17 @@ def parse_args():
                         help="Enable bulletpoint analyzer for deduplication and merging")
     parser.add_argument("--bulletpoint_analyzer_threshold", type=float, default=0.90,
                         help="Similarity threshold for bulletpoint analyzer (0-1, default: 0.90)")
+
+    # Scoped retrieval configuration (ACE-Plus)
+    parser.add_argument("--retrieval_mode", type=str, default="none",
+                        choices=["none", "semantic", "hybrid"],
+                        help="Scoped playbook retrieval mode: none (full playbook), semantic (Top-K), or hybrid (Top-K + Q-value)")
+    parser.add_argument("--retrieval_top_k", type=int, default=5,
+                        help="Number of bullets to inject when retrieval_mode != none")
+    parser.add_argument("--retrieval_cand_k", type=int, default=15,
+                        help="Stage-1 semantic candidate pool size for hybrid Q-value reranking")
+    parser.add_argument("--retrieval_q_weight", type=float, default=0.15,
+                        help="Weight for bounded Q-value utility score in hybrid retrieval")
     
     # Output configuration
     parser.add_argument("--save_path", type=str, required=True,
@@ -207,6 +218,18 @@ def main():
     else:
         print("Using empty playbook as initial playbook\n")
     
+    # Initialize optional scoped PlaybookRetriever
+    retriever = None
+    if args.retrieval_mode != "none":
+        from ace.core.retriever import PlaybookRetriever
+        retriever = PlaybookRetriever(
+            top_k=args.retrieval_top_k,
+            candidate_k=args.retrieval_cand_k,
+            mode=args.retrieval_mode,
+            q_weight=args.retrieval_q_weight,
+        )
+        print(f"Enabled PlaybookRetriever(mode={args.retrieval_mode}, top_k={args.retrieval_top_k}, cand_k={args.retrieval_cand_k})\n")
+
     # Batched training when batch_size > 1
     AceCls = ACEBatch if args.batch_size > 1 else ACE
     ace_system = AceCls(
@@ -217,7 +240,8 @@ def main():
         max_tokens=args.max_tokens,
         initial_playbook=initial_playbook,
         use_bulletpoint_analyzer=args.use_bulletpoint_analyzer,
-        bulletpoint_analyzer_threshold=args.bulletpoint_analyzer_threshold
+        bulletpoint_analyzer_threshold=args.bulletpoint_analyzer_threshold,
+        retriever=retriever
     )
     
     # Prepare configuration
