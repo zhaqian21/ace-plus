@@ -1,0 +1,187 @@
+{
+  "task_name": "formula",
+  "model": "Qwen/Qwen3-14B",
+  "api_provider": "vllm",
+  "playbook_path": "/content/work/playbooks/qwen3_14b_formula_best_playbook.txt",
+  "num_rules": 36,
+  "pool_size": 300,
+  "pool_full_acc": 0.6766666666666666,
+  "waves": 8,
+  "groups_per_wave": 6,
+  "batch_per_group": 30,
+  "group_size": 6,
+  "beta": 0.2,
+  "alpha": 0.2,
+  "prune_frac": 0.3333333333333333,
+  "removed": {
+    "full": [],
+    "low_lcb": [
+      "calc-00004",
+      "calc-00013",
+      "calc-00015",
+      "calc-00019",
+      "calc-00026",
+      "calc-00032",
+      "calc-00012",
+      "calc-00016",
+      "calc-00020",
+      "calc-00021",
+      "calc-00027",
+      "ph-00003"
+    ],
+    "high_lcb": [
+      "calc-00009",
+      "calc-00024",
+      "calc-00029",
+      "calc-00030",
+      "err-00002",
+      "misc-00014",
+      "calc-00005",
+      "calc-00008",
+      "calc-00022",
+      "calc-00025",
+      "err-00006",
+      "ph-00007"
+    ],
+    "random": [
+      "calc-00008",
+      "calc-00024",
+      "ph-00018",
+      "calc-00033",
+      "calc-00028",
+      "err-00002",
+      "err-00023",
+      "calc-00030",
+      "calc-00035",
+      "calc-00032",
+      "calc-00021",
+      "calc-00029"
+    ],
+    "counts": [
+      "calc-00011",
+      "calc-00012",
+      "calc-00013",
+      "calc-00016",
+      "calc-00019",
+      "calc-00020",
+      "calc-00021",
+      "calc-00026",
+      "calc-00028",
+      "calc-00029",
+      "calc-00030",
+      "calc-00031",
+      "calc-00032",
+      "calc-00033",
+      "calc-00034",
+      "calc-00035",
+      "calc-00036",
+      "err-00002",
+      "err-00006",
+      "err-00010",
+      "err-00023",
+      "ph-00003",
+      "ph-00007",
+      "ph-00018",
+      "misc-00014"
+    ]
+  },
+  "n_test": 200,
+  "variants": {
+    "full": {
+      "accuracy": 0.71,
+      "exact_match": 0.71,
+      "exact_count": 142,
+      "num_rules": 36,
+      "tokens": 3267,
+      "token_reduction_vs_full": 0.0
+    },
+    "low_lcb": {
+      "accuracy": 0.71,
+      "exact_match": 0.71,
+      "exact_count": 142,
+      "num_rules": 24,
+      "tokens": 2287,
+      "token_reduction_vs_full": 0.29996939087848173,
+      "vs_full": {
+        "diff": 0.0,
+        "ci_low": -0.035,
+        "ci_high": 0.035,
+        "wins": 6,
+        "losses": 6
+      },
+      "exact_vs_full": {
+        "diff": 0.0,
+        "ci_low": -0.035,
+        "ci_high": 0.035,
+        "wins": 6,
+        "losses": 6
+      }
+    },
+    "high_lcb": {
+      "accuracy": 0.69,
+      "exact_match": 0.69,
+      "exact_count": 138,
+      "num_rules": 24,
+      "tokens": 2086,
+      "token_reduction_vs_full": 0.3614937251300888,
+      "vs_full": {
+        "diff": -0.02,
+        "ci_low": -0.055,
+        "ci_high": 0.015,
+        "wins": 5,
+        "losses": 9
+      },
+      "exact_vs_full": {
+        "diff": -0.02,
+        "ci_low": -0.055,
+        "ci_high": 0.015,
+        "wins": 5,
+        "losses": 9
+      }
+    },
+    "random": {
+      "accuracy": 0.745,
+      "exact_match": 0.745,
+      "exact_count": 149,
+      "num_rules": 24,
+      "tokens": 2162,
+      "token_reduction_vs_full": 0.33823079277624735,
+      "vs_full": {
+        "diff": 0.035,
+        "ci_low": -0.005,
+        "ci_high": 0.075,
+        "wins": 12,
+        "losses": 5
+      },
+      "exact_vs_full": {
+        "diff": 0.035,
+        "ci_low": -0.005,
+        "ci_high": 0.075,
+        "wins": 12,
+        "losses": 5
+      }
+    },
+    "counts": {
+      "accuracy": 0.72,
+      "exact_match": 0.72,
+      "exact_count": 144,
+      "num_rules": 11,
+      "tokens": 1149,
+      "token_reduction_vs_full": 0.6483011937557392,
+      "vs_full": {
+        "diff": 0.01,
+        "ci_low": -0.035,
+        "ci_high": 0.055,
+        "wins": 12,
+        "losses": 10
+      },
+      "exact_vs_full": {
+        "diff": 0.01,
+        "ci_low": -0.035,
+        "ci_high": 0.055,
+        "wins": 12,
+        "losses": 10
+      }
+    }
+  }
+}

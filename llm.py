@@ -78,7 +78,7 @@ def timed_llm_call(client, api_provider, model, prompt, role, call_id, max_token
             # Add JSON mode if requested
             if use_json_mode:
                 api_params["response_format"] = {"type": "json_object"}
-            # Disable hidden thinking on LongCat by default to avoid None content & excessive token burn
+            # Disable hidden thinking on LongCat/vLLM by default to avoid None content & excessive token burn
             if api_provider == "longcat" and os.getenv("LONGCAT_ENABLE_THINKING", "0") != "1":
                 api_params["extra_body"] = {"thinking": {"type": "disabled"}}
             elif api_provider == "vllm" and os.getenv("VLLM_ENABLE_THINKING", "0") != "1":

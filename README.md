@@ -4,7 +4,7 @@
 
 ### 🔬 核心文档与复现战绩
 * 📊 **全量实验总报告（4 模型金融矩阵 + PR2/PR3 检索 + 6 开源模型 AppWorld 消融）**：[docs/EXPERIMENTS.md](docs/EXPERIMENTS.md)
-* ✂️ **反事实规则剪枝实验报告（PR #3，RACE 风格 UCB+LCB）**：见 PR #3 分支 `docs/PRUNING_EXPERIMENTS.md`
+* ✂️ **反事实规则剪枝实验报告（PR #3，RACE 风格 UCB+LCB）**：[docs/PRUNING_EXPERIMENTS.md](docs/PRUNING_EXPERIMENTS.md)
 * 🧠 **实证瓶颈诊断 & 2026 后续工作模块级调研**：[docs/ACE_LIMITATIONS_AND_SURVEY.md](docs/ACE_LIMITATIONS_AND_SURVEY.md)
 * 📂 **结构化结果目录**：[results/finance/](results/finance/)（4 模型金融）、[results/open_models_ablation/](results/open_models_ablation/)（6 模型 AppWorld）
 * 🛠️ **复现辅助脚本**：[scripts/prepare_subset.py](scripts/prepare_subset.py)（固定随机种子抽样）、[scripts/summarize_run.py](scripts/summarize_run.py)（Token 与准确率统计）

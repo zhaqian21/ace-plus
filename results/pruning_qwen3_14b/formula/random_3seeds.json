@@ -1,0 +1,39 @@
+{
+  "seed_42": {
+    "accuracy": 0.745,
+    "correct": 149,
+    "vs_full": {
+      "diff": 0.035,
+      "ci_low": -0.005,
+      "ci_high": 0.075,
+      "wins": 12,
+      "losses": 5
+    }
+  },
+  "seed_123": {
+    "tokens": 2264,
+    "accuracy": 0.685,
+    "correct": 137,
+    "vs_full": {
+      "diff": -0.025,
+      "ci_low": -0.065,
+      "ci_high": 0.015,
+      "wins": 6,
+      "losses": 11
+    },
+    "elapsed_s": 28.2
+  },
+  "seed_2026": {
+    "tokens": 2090,
+    "accuracy": 0.725,
+    "correct": 145,
+    "vs_full": {
+      "diff": 0.015,
+      "ci_low": -0.03,
+      "ci_high": 0.06,
+      "wins": 12,
+      "losses": 9
+    },
+    "elapsed_s": 27.1
+  }
+}
